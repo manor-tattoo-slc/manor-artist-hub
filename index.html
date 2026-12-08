@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist Hub — The Manor Tattoo SLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e5; --card:#fffdf7; --ink:#211c12; --ink-soft:#4c4636;
+    --line:#ddd1b8; --dark:#16120a; --dark-2:#221c11;
+    --gold:#c9a24b; --gold-deep:#a37e2a; --gold-soft:#f0e3c2;
+    --burg:#6e2434; --good:#1d7a4c; --bad:#b3372a; --bad-bg:#fbe9e4;
+    --radius:14px; --shadow:0 14px 34px rgba(30,22,8,.16);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+  button{font:inherit;cursor:pointer;min-height:2.75rem}
+  input,select,textarea{font:inherit;color:var(--ink)}
+  img{display:block;max-width:100%}
+  .beta{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(201,162,75,.22);color:#7a5b12;border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:2px 7px;white-space:nowrap;vertical-align:2px}
+
+  /* ---------- Header — the public site's lockup, verbatim ---------- */
+  .site-header{background:var(--dark);color:#f2ead6;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .lockup{display:flex;align-items:center;gap:16px;max-width:1160px;margin:0 auto;padding:9px 20px 7px}
+  .lockup .badge{flex:0 0 auto;width:76px;height:76px;border-radius:50%;display:block}
+  .badge-link{flex:0 0 auto;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0;min-height:0}
+  .badge-link:hover .badge{box-shadow:0 0 0 2px rgba(201,162,75,.55)}
+  .lockup-id{flex:1 1 auto;text-align:center;min-width:0}
+  .site-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(21px,3.4vw,29px);color:#f6efdc;line-height:1.1;letter-spacing:.01em}
+  .contact-line{margin-top:2px;font-size:13.5px;color:#cfc39f;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center}
+  .contact-line a{color:var(--gold);text-decoration:none;font-weight:600}
+  .contact-line a:hover{text-decoration:underline}
+  .contact-line a.addr{color:#cfc39f;font-weight:400}
+  .contact-line a.addr:hover{color:var(--gold)}
+  .contact-line .dot{opacity:.45}
+  .top-menu{border-top:1px solid rgba(201,162,75,.28)}
+  .top-menu-in{max-width:1160px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;gap:16px}
+  .top-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
+  .nav-link{border:1px solid transparent;background:transparent;color:#e9e0c6;border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px;min-height:2.5rem;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav-link[aria-current="page"]{background:var(--gold);color:#221a05}
+  .nav-link[aria-current="page"]:hover{background:#d8b45e}
+  .nav-count{background:var(--burg);color:#fff;border-radius:999px;font-size:11.5px;line-height:1;padding:3px 7px;font-weight:800}
+  .nav-link[aria-current="page"] .nav-count{background:#221a05;color:var(--gold)}
+  .more-wrap{position:relative}
+  .more-btn{gap:6px}
+  .more-btn .caret{font-size:11px;line-height:1;transition:transform .15s ease}
+  .more-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .more-btn.has-current{background:var(--gold);color:#221a05;border-color:var(--gold)}
+  .more-menu{position:absolute;top:calc(100% + 9px);right:0;min-width:218px;background:var(--dark-2);border:1px solid rgba(201,162,75,.45);border-radius:13px;padding:6px;box-shadow:0 18px 38px rgba(0,0,0,.42);z-index:80}
+  .more-menu .nav-link{display:flex;width:100%;justify-content:space-between;padding:9px 12px}
+  .more-menu .mobile-more-item{display:none}
+  .session-tools{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .mobile-session{display:none;background:var(--dark-2);color:#f2ead6;border-bottom:1px solid rgba(201,162,75,.25)}
+  .mobile-session-in{max-width:1160px;margin:0 auto;padding:6px 14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .hub-label{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#ffe1a1;font-size:16px;margin-right:auto}
+  .role-switch{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:3px;gap:3px}
+  .role-switch button{border:0;background:transparent;color:#e9e0c6;font-weight:700;font-size:13.5px;padding:5px 14px;border-radius:999px;min-height:2.25rem}
+  .role-switch button[aria-pressed="true"]{background:var(--gold);color:#221a05}
+  .who{display:flex;align-items:center;gap:8px;font-size:14px;color:#e9e0c6}
+  .who img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+  .signout{border:1px solid rgba(201,162,75,.5);background:transparent;color:#e9e0c6;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600;min-height:2.25rem}
+  .signout:hover{background:rgba(255,255,255,.09)}
+
+  /* ---------- Sign-in ---------- */
+  .signin-wrap{min-height:100vh;background:var(--dark)}
+  .signin-body{display:flex;align-items:flex-start;justify-content:center;padding:36px 16px calc(28px + max(env(safe-area-inset-bottom,0px),0px))}
+  .signin-card{width:100%;max-width:400px;text-align:center;color:#f2ead6}
+  .signin-card h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:24px;color:#ffe1a1}
+  .signin-form{background:var(--dark-2);border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:22px;margin-top:22px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .signin-form label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#cfc39f;margin:0 0 6px}
+  .signin-form input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(201,162,75,.45);background:#16120a;color:#f6efdc;margin-bottom:16px;font-size:16px}
+  .signin-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .btn-gold{width:100%;border:0;background:var(--gold);color:#221a05;font-weight:800;font-size:16.5px;border-radius:10px;padding:12px}
+  .btn-gold:hover{background:#d8b45e}
+  .signin-note{font-size:13px;color:#a99c76;margin-top:14px;text-align:center}
+  .how-box{margin-top:22px;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,75,.25);border-radius:14px;padding:16px 18px}
+  .how-box h2{font-size:17px;color:#f6efdc;margin-bottom:8px}
+  .how-box p{margin:0 0 8px;font-size:14px;color:#cfc39f}
+  .how-box p:last-child{margin-bottom:0}
+  .how-box strong{color:#ffe1a1}
+
+  /* ---------- Hub layout ---------- */
+  .layout{max-width:1240px;margin:0 auto}
+  main{padding:24px 20px 60px;min-width:0}
+  .view-head{margin-bottom:18px}
+  .view-head h1{font-size:clamp(26px,4vw,34px)}
+  .view-head p{color:var(--ink-soft);margin:6px 0 0;max-width:640px}
+
+  /* ---------- Cards & dashboard ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 4px 14px rgba(30,22,8,.06);text-align:left;width:100%}
+  button.stat{cursor:pointer}
+  button.stat:hover{border-color:var(--gold)}
+  .stat .k{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
+  .stat .v{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:700;margin-top:2px}
+  .stat .d{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 14px rgba(30,22,8,.06);margin-bottom:18px}
+  .panel h2{font-size:21px;margin-bottom:4px}
+  .panel .sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+  .appt-row{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+  .appt-row:first-of-type{border-top:0;padding-top:2px}
+  .appt-row:hover .appt-title{color:var(--gold-deep)}
+  .appt-time{flex:0 0 84px;font-weight:800;font-size:14.5px}
+  .appt-main{flex:1;min-width:0}
+  .appt-title{font-weight:700;font-size:16.5px}
+  .appt-meta{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- Flags & chips ---------- */
+  .flag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .flag.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #eec2b8}
+  .flag.ok{background:#e5f3ea;color:var(--good);border:1px solid #bfe0cc}
+  .flag.neutral{background:var(--gold-soft);color:#7a5b12;border:1px solid #e2d194}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{background:var(--gold-soft);border:1px solid #e2d194;color:#5c4405;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+
+  /* ---------- Calendar ---------- */
+  .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .cal-day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px}
+  .cal-day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .cal-day h3{font-size:12.5px;font-family:"Source Sans 3",sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .cal-day .dnum{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:700}
+  .cal-day .today-tag{font-size:11px;font-weight:800;color:var(--gold-deep);text-transform:uppercase;letter-spacing:.05em}
+  .cal-appt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--gold);background:#fffaf0;border-radius:8px;padding:8px 9px;margin-top:8px;min-height:0}
+  .cal-appt:hover{border-color:var(--gold-deep)}
+  .cal-appt .t{font-size:12.5px;font-weight:800}
+  .cal-appt .n{font-size:13.5px;font-weight:700;line-height:1.25}
+  .cal-appt .s{font-size:12px;color:var(--ink-soft);line-height:1.3}
+  .cal-appt.unsigned{border-left-color:var(--bad);background:#fdf3f0}
+  .cal-empty{font-size:12.5px;color:#a99c76;margin-top:8px}
+  .cal-day-head{display:block;width:100%;text-align:left;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+  .cal-day-head:hover .dnum{color:var(--gold-deep)}
+  .cal-day.selected{border-color:var(--burg);box-shadow:0 0 0 1px var(--burg)}
+  /* Calendar toolbar / view switcher */
+  .cal-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .cal-seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+  .cal-seg button{border:0;background:transparent;border-radius:999px;padding:7px 18px;font-weight:700;font-size:14.5px;min-height:2.4rem}
+  .cal-seg button[aria-pressed="true"]{background:var(--dark);color:#f6efdc}
+  .cal-nav{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cal-nav .btn{padding:8px 14px;min-height:2.6rem;font-size:14.5px}
+  .cal-range{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;width:100%}
+  /* Office calendar artist filter */
+  .cal-filter{position:relative;margin-bottom:14px}
+  .cal-filter-btn{gap:8px}
+  .cal-filter-btn .caret{font-size:11px;line-height:1}
+  .cal-filter-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:10px;min-width:236px;max-width:calc(100vw - 32px);max-height:60vh;overflow:auto}
+  .cal-filter-hint{margin:2px 6px 6px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .cal-filter-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-weight:600;cursor:pointer;min-height:2.75rem}
+  .cal-filter-opt:hover{background:#fbf5e6}
+  .cal-filter-opt input{width:19px;height:19px;accent-color:var(--burg);flex:0 0 auto;margin:0}
+  .cal-filter-actions{display:flex;gap:8px;margin-top:8px}
+  .cal-filter-actions .btn{flex:1;padding-left:8px;padding-right:8px}
+  /* Month grid */
+  .cal-mhead{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:6px}
+  .cal-mhead span{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+  .cal-month{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .cal-mday{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:86px;cursor:pointer}
+  .cal-mday:hover{border-color:var(--gold-deep)}
+  .cal-mday.out{opacity:.35}
+  .cal-mday.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .cal-mday.selected{border-color:var(--burg);box-shadow:0 0 0 1px var(--burg)}
+  .cal-mday .md-num{font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:700}
+  .cal-mday .md-today{font-size:10.5px;font-weight:800;color:var(--gold-deep);text-transform:uppercase;letter-spacing:.05em}
+  .md-dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px;min-height:7px}
+  .md-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-deep)}
+  .md-dot.bad{background:var(--bad)}
+  .md-count{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-top:4px;line-height:1.25}
+  .md-count.bad{color:var(--bad)}
+  @media (max-width:560px){
+    .cal-mday{min-height:64px;padding:6px}
+    .cal-mday .md-num{font-size:14.5px}
+    .md-count{font-size:10.5px}
+    .cal-seg button{padding:7px 13px}
+  }
+
+  /* ---------- Job panel / sheets ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(16,12,4,.62);z-index:90;display:none;align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .sheet{background:var(--paper);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 22px calc(26px + max(env(safe-area-inset-bottom,0px),0px));box-shadow:var(--shadow)}
+  .sheet-head{display:flex;align-items:flex-start;gap:12px}
+  .sheet-head h2{font-size:25px;flex:1}
+  .x-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:19px;line-height:1;min-height:42px}
+  .sheet h3.sec{font-size:15px;font-family:"Source Sans 3",sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);margin:20px 0 8px}
+  .kv{display:grid;grid-template-columns:132px 1fr;gap:4px 12px;font-size:15px;margin:0}
+  .kv dt{color:var(--ink-soft);font-weight:600}
+  .kv dd{margin:0;font-weight:600}
+  .kv dd a{color:var(--burg);font-weight:700}
+  .ref-photos{display:flex;gap:10px;flex-wrap:wrap}
+  .ref-photos img{width:104px;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .release-box{border-radius:12px;padding:14px 16px;margin-top:6px}
+  .release-box.ok{background:#e5f3ea;border:1px solid #bfe0cc}
+  .release-box.bad{background:var(--bad-bg);border:1px solid #eec2b8}
+  .release-box .rt{font-weight:800;font-size:16.5px}
+  .release-box p{margin:4px 0 0;font-size:14.5px}
+  .sig{font-family:"Caveat",cursive;font-size:34px;color:#2a2113;line-height:1.1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:2.9rem;text-decoration:none}
+  .btn:hover{border-color:var(--gold-deep)}
+  .btn.primary{background:var(--dark);color:#f6efdc;border-color:var(--dark)}
+  .btn.primary:hover{background:var(--dark-2)}
+  .btn.burg{background:var(--burg);border-color:var(--burg);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  /* ---------- Requests ---------- */
+  .req-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,22,8,.05)}
+  .req-top{display:flex;gap:14px;align-items:flex-start}
+  .req-top img{width:76px;height:76px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:0 0 auto}
+  .req-top .no-pic{width:76px;height:76px;border-radius:10px;flex:0 0 auto;background:var(--gold-soft);border:1px dashed var(--gold-deep);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--gold-deep)}
+  .req-main{flex:1;min-width:0}
+  .req-main h3{font-size:19px}
+  .req-meta{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .req-note{font-size:14.5px;margin-top:6px}
+  .req-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .closed-note{background:#efe9da;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-top:10px}
+  .locked-note{display:flex;gap:8px;align-items:flex-start;background:#fbf7ec;border:1px dashed #cbbd8f;border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--ink-soft);margin-top:12px;line-height:1.4}
+  .locked-note .lock{flex:0 0 auto;font-size:14px;line-height:1.3}
+  .locked-note strong{color:var(--ink)}
+  .bid-form{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:none}
+  .bid-form.open{display:block}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+  .field textarea{min-height:74px;resize:vertical}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:2.75rem}
+  .seg button[aria-pressed="true"]{background:var(--dark);color:#f6efdc;border-color:var(--dark)}
+  .sent-note{background:#e5f3ea;border:1px solid #bfe0cc;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:600;margin-top:12px}
+
+  /* ---------- Payment form ---------- */
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pay-line{display:flex;gap:8px;margin-bottom:8px}
+  .pay-line select{flex:1.2}
+  .pay-line input{flex:1}
+  .pay-line select,.pay-line input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;min-width:0}
+  .pay-line .rm{flex:0 0 auto;width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--bad)}
+  .due-box{border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .due-box.owed{background:var(--bad-bg);border:1px solid #eec2b8}
+  .due-box.balanced{background:#e5f3ea;border:1px solid #bfe0cc}
+  .due-box.over{background:var(--gold-soft);border:1px solid #e2d194}
+  .due-box .amt{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700}
+  .due-box .lbl{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+  .due-box .hint{font-size:14px;color:var(--ink-soft);width:100%}
+  .recorded{margin:8px 0 0;padding-left:20px}
+  .recorded li{margin-bottom:6px;font-size:15px}
+
+  /* ---------- My Earnings ---------- */
+  .earn-day{display:grid;grid-template-columns:118px 1fr 92px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+  .earn-day:first-of-type{border-top:0;padding-top:2px}
+  .earn-day .dl{font-weight:800;font-size:14.5px;line-height:1.25}
+  .earn-day .dc{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .earn-track{height:10px;background:#f1ead8;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .earn-fill{height:100%;background:var(--gold);border-radius:999px;min-width:0}
+  .earn-day .da{text-align:right;font-weight:800;font-size:15.5px;white-space:nowrap}
+  .earn-amt{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:700;white-space:nowrap}
+  @media (max-width:560px){ .earn-day{grid-template-columns:88px 1fr 78px;gap:9px} }
+
+  /* ---------- Touch-ups / My page / Office ---------- */
+  .tu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,22,8,.05)}
+  .tu-card h3{font-size:18.5px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+  .gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .page-preview-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .page-preview-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+  .tagline{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold-deep);font-size:16.5px}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+  th{text-align:left;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:8px 10px;border-bottom:2px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pipe-col{background:#fbf7ec;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .pipe-col h3{font-size:14px;font-family:"Source Sans 3",sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:10px}
+  .pipe-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;margin-bottom:8px}
+  .pipe-item .t{font-weight:700}
+  .pipe-item .s{color:var(--ink-soft);font-size:13px}
+  .content-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .content-row:first-of-type{border-top:0}
+  .content-row img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  .content-row .nm{font-weight:700}
+  .content-row .ds{font-size:13.5px;color:var(--ink-soft)}
+  .content-row .btn{margin-left:auto;padding:7px 14px;min-height:2.5rem;font-size:14px}
+  .foot-note{font-size:13.5px;color:var(--ink-soft);margin-top:10px}
+  .artist-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+
+  /* ---------- Drill-down rows & release detail ---------- */
+  tr.row-link{cursor:pointer}
+  tr.row-link:hover td{background:#fbf5e6}
+  tr.row-link:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-2px}
+  .pdf-ph{border:1px dashed var(--gold-deep);border-radius:12px;background:#fffdf7;padding:16px;margin-top:12px}
+  .pdf-ph .ph-t{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:700}
+  .id-card{border:1px solid var(--line);border-radius:12px;background:#fbf7ec;padding:14px 16px;margin-top:12px;max-width:360px}
+  .id-card .id-h{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
+  .id-card .id-photo{width:64px;height:80px;border:1px dashed var(--gold-deep);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-soft);text-align:center;margin:8px 0;padding:4px}
+
+  /* ---------- Office messages ---------- */
+  .msg-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
+  .msg-list{padding:8px}
+  .msg-row{display:flex;gap:11px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 9px;min-height:0;border-radius:10px}
+  .msg-row:last-child{border-bottom:0}
+  .msg-row:hover{background:#fbf5e6}
+  .msg-row[aria-current="true"]{background:var(--gold-soft)}
+  .msg-avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--dark);color:#ffe1a1;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700}
+  .msg-main{flex:1;min-width:0}
+  .msg-top{display:flex;align-items:baseline;gap:8px}
+  .msg-name{font-weight:800;font-size:16px}
+  .msg-time{margin-left:auto;font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+  .msg-topic{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-deep);margin-top:1px}
+  .msg-preview{display:block;font-size:14px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+  .unread-dot{flex:0 0 auto;min-width:22px;height:22px;border-radius:999px;background:var(--burg);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px;margin-top:2px}
+  .thread-panel{padding:0;overflow:hidden}
+  .thread-head{padding:17px 20px 13px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .thread-head h2{font-size:23px}
+  .thread-head .sub{margin:2px 0 0}
+  .thread-head .flag{margin-left:auto}
+  .thread-context{margin:14px 20px 0;background:var(--gold-soft);border:1px solid #e2d194;border-radius:11px;padding:11px 14px;font-size:14.5px}
+  .thread-context .ctx-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:2px}
+  .bubbles{display:grid;gap:10px;padding:18px 20px 8px}
+  .bubble{max-width:78%;padding:10px 13px;border-radius:15px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+  .bubble.in{background:#f1ead8;border:1px solid var(--line);justify-self:start;border-bottom-left-radius:5px}
+  .bubble.out{background:var(--dark);color:#f6efdc;justify-self:end;border-bottom-right-radius:5px}
+  .bubble .mtime{display:block;font-size:11.5px;opacity:.68;margin-top:4px}
+  .reply-box{border-top:1px solid var(--line);padding:14px 20px 18px;display:flex;gap:10px;align-items:flex-end}
+  .reply-box textarea{flex:1;min-height:52px;max-height:110px;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+  .reply-box .btn{flex:0 0 auto}
+  .job-chat{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-top:6px}
+  .job-chat-head{padding:12px 14px;background:var(--gold-soft);border-bottom:1px solid #e2d194;font-size:14px}
+  .job-chat-head strong{font-size:15px}
+  .job-chat-bubbles{display:grid;gap:9px;padding:14px;background:#fffdf7;max-height:340px;overflow:auto}
+  .job-chat-empty{font-size:14.5px;color:var(--ink-soft);padding:6px 2px}
+  .job-chat-form{display:flex;gap:9px;align-items:flex-end;padding:12px 14px 14px;border-top:1px solid var(--line);background:#fff}
+  .job-chat-form textarea{flex:1;min-height:50px;max-height:100px;resize:vertical;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+  .chat-only-note{font-size:13.5px;color:var(--ink-soft);background:#fbf7ec;border:1px dashed #cbbd8f;border-radius:10px;padding:9px 12px;margin-top:10px;line-height:1.4}
+
+
+  @media (min-width:861px){
+    .overlay{align-items:center;padding:24px}
+    .sheet{border-radius:18px}
+  }
+  @media (max-width:1100px){
+    .session-tools .who span{display:none}
+    .session-tools .role-switch button{padding:5px 10px}
+    .session-tools .signout{padding:5px 10px}
+  }
+  @media (max-width:860px){
+    main{padding:16px 16px 56px}
+    .top-menu-in{padding:6px 10px;gap:0}
+    .top-nav{width:100%;justify-content:space-between;gap:2px}
+    .top-nav .nav-link{padding:7px 7px;font-size:13px;min-height:2.45rem;gap:5px}
+    .top-nav .more-btn{border-color:rgba(201,162,75,.78);padding-left:10px;padding-right:10px}
+    .top-nav .more-btn.has-current{border-color:var(--gold)}
+    .top-nav.office-nav .primary-payroll{display:none}
+    .top-nav.office-nav .more-menu .mobile-more-item{display:flex}
+    .top-nav.office-nav[data-current="o-payroll"] .more-btn{background:var(--gold);color:#221a05;border-color:var(--gold)}
+    .top-nav.artist-nav .primary-dashboard{display:none}
+    .top-nav.artist-nav .more-menu .mobile-more-item{display:flex}
+    .top-nav.artist-nav[data-current="dashboard"] .more-btn{background:var(--gold);color:#221a05;border-color:var(--gold)}
+    .thread-context{margin-left:14px;margin-right:14px}
+    .nav-count{font-size:11px;padding:2px 6px}
+    .msg-layout{grid-template-columns:1fr}
+    .bubble{max-width:88%}
+    .reply-box{padding:14px 14px 16px}
+    .bubbles{padding-left:14px;padding-right:14px}
+    .thread-head{padding-left:14px;padding-right:14px}
+    .session-tools{display:none}
+    .mobile-session{display:block}
+    .mobile-session .who span{display:none}
+    .mobile-session .role-switch button{padding:5px 10px}
+    .cal-week{grid-template-columns:1fr}
+    .cal-day{min-height:0}
+    .pipe{grid-template-columns:1fr}
+    .pay-grid,.field-row{grid-template-columns:1fr}
+    .kv{grid-template-columns:112px 1fr}
+    table{min-width:0}
+  }
+  @media (max-width:560px){
+    .lockup{gap:11px;padding:8px 14px 6px}
+    .lockup .badge{width:56px;height:56px}
+    .site-title{font-size:20px}
+    .contact-line{font-size:12px}
+    .top-nav .nav-link{padding-left:6px;padding-right:6px;font-size:12.5px}
+    .top-nav .more-btn{padding-left:9px;padding-right:9px}
+    .mobile-session-in{padding:6px 10px}
+    .mobile-session .signout{padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SIGN-IN ================= -->
+<div class="signin-wrap" id="signinView">
+  <header class="site-header">
+    <div class="lockup">
+      <button type="button" class="badge-link" id="signinBadge" aria-label="The Manor Tattoo SLC"><img class="badge" src="assets/manor-logo.png" alt="" width="76" height="76"></button>
+      <div class="lockup-id">
+        <div class="site-title">The Manor Tattoo SLC</div>
+        <div class="contact-line">
+          <a class="addr" href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a><span class="dot">·</span>
+          <a href="tel:+13856454072">(385) 645-4072</a><span class="dot">·</span>
+          <a href="https://themanortattoo.com">themanortattoo.com</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="signin-body">
+  <div class="signin-card">
+    <h1>Artist &amp; Office Hub</h1>
+    <form class="signin-form" id="signinForm">
+      <label for="siEmail">Office / artist login</label>
+      <input id="siEmail" type="text" autocomplete="username" placeholder="Your existing shop login" required>
+      <label for="siPass">Password</label>
+      <input id="siPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <button class="btn-gold" type="submit">Sign in</button>
+      <p class="signin-note">Preview build — any login and password signs you in as Luz (artist). Use the Artist / Office switch at the top to preview the office side too.</p>
+      <p class="signin-note">In the live version you'll sign in with the same office / artist login you already use for the shop's systems — the office login used to see the shop's text messages, and the existing artist accounts — not a Google account. No new password.</p>
+    </form>
+    <div class="how-box">
+      <h2>How the doors work</h2>
+      <p><strong>Public site</strong> — no sign-in. Anyone can browse artists, articles, and gift cards.</p>
+      <p><strong>Clients</strong> — no account, no password. A personal link from their text or email is the key to their own appointment and release form.</p>
+      <p><strong>Artists &amp; office</strong> — this hub. A real sign-in: an artist sees only their own calendar, requests, and pay; the office sees everything.</p>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ================= HUB ================= -->
+<div id="hubView" hidden>
+  <header class="site-header">
+    <div class="lockup">
+      <button type="button" class="badge-link" id="hubBadge" aria-label="The Manor Tattoo SLC — back to the hub home"><img class="badge" src="assets/manor-logo.png" alt="" width="76" height="76"></button>
+      <div class="lockup-id">
+        <div class="site-title">The Manor Tattoo SLC</div>
+        <div class="contact-line">
+          <a class="addr" href="https://www.google.com/maps/search/?api=1&query=145+South+400+East%2C+Salt+Lake+City%2C+UT+84111" target="_blank" rel="noopener">145 South 400 East, Salt Lake City, UT 84111</a><span class="dot">·</span>
+          <a href="tel:+13856454072">(385) 645-4072</a><span class="dot">·</span>
+          <a href="https://themanortattoo.com">themanortattoo.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="top-menu">
+      <div class="top-menu-in">
+        <nav class="top-nav" id="topNav" aria-label="Hub sections"></nav>
+        <div class="session-tools">
+          <span class="who who-chip"><img src="assets/portraits/luz.jpg" alt="Portrait of Luz"><span>Signed in as <strong>Luz</strong></span></span>
+          <div class="role-switch" role="group" aria-label="Preview role">
+            <button type="button" data-role-btn="artist" aria-pressed="true">Artist view</button>
+            <button type="button" data-role-btn="office" aria-pressed="false">Office view</button>
+          </div>
+          <button type="button" class="signout signout-action">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-session" aria-label="Signed-in controls">
+    <div class="mobile-session-in">
+      <span class="hub-label hub-label-text">Artist Hub</span>
+      <span class="who who-chip"><img src="assets/portraits/luz.jpg" alt="Portrait of Luz"><span>Signed in as <strong>Luz</strong></span></span>
+      <div class="role-switch" role="group" aria-label="Preview role">
+        <button type="button" data-role-btn="artist" aria-pressed="true">Artist view</button>
+        <button type="button" data-role-btn="office" aria-pressed="false">Office view</button>
+      </div>
+      <button type="button" class="signout signout-action">Sign out</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main id="viewRoot"></main>
+  </div>
+</div>
+
+<!-- ================= JOB PANEL ================= -->
+<div class="overlay" id="jobOverlay" role="dialog" aria-modal="true" aria-labelledby="jobTitle">
+  <div class="sheet" id="jobSheet"></div>
+</div>
+
+<!-- ================= RELEASE VIEWER ================= -->
+<div class="overlay" id="releaseOverlay" role="dialog" aria-modal="true" aria-labelledby="relTitle">
+  <div class="sheet" id="releaseSheet"></div>
+</div>
+
+<!-- ================= EARNINGS FORM VIEWER ================= -->
+<div class="overlay" id="earnOverlay" role="dialog" aria-modal="true" aria-labelledby="earnTitle">
+  <div class="sheet" id="earnSheet"></div>
+</div>
+
+<script>
+"use strict";
+/* ================= Sample data (invented clients — no real client info) ================= */
+var ARTIST_NAMES = ["Box","Fabio","Hans","Luz","Melissa","Nyx","Rafael","Stivens","Tyco"];
+var TAGLINES = { Box:"Dark Illustrative Surrealism", Fabio:"Master Tattoo Artist", Hans:"Traditional Realism",
+  Luz:"Delicate fine line and watercolor tattoos", Melissa:"Illustrative Realism", Nyx:"Dark Illustrative Surrealism",
+  Rafael:"Fine Line Tattoo Master", Stivens:"Fine Line Blackwork", Tyco:"Abstract / Avant Garde / Freehand" };
+var LUZ_BIO = "Tattoo artist specializing in floral and botanical pieces. My work blends fine lines and delicate details with a romantic, symbolic vision of nature. Inspired by flowers, birds, and forest life, I aim to capture the emotional beauty of the natural world in every tattoo.";
+var LUZ_STYLES = ["Floral","Fine line","Color"];
+
+/* Luz's week: Mon Dec 7 – Sun Dec 13, 2026. release: "signed" | "unsigned" | "na" */
+var APPTS = [
+  { id:"a1", day:0, time:"10:00 AM", dur:"3 hrs", client:"Maya R.", phone:"(801) 555-0142", email:"maya.r@example.com",
+    title:"Floral forearm piece — session 1", type:"Tattoo session", placement:"Left forearm", size:"About 6 inches",
+    color:"Color", design:"Wildflower arrangement — orchid, daffodil and lily — wrapping the forearm. First session: linework and the main blooms.",
+    refs:["assets/work/luz-1.jpg","assets/work/luz-4.jpg"], deposit:"$100 deposit paid (Stripe)", quoted:"$450 quoted",
+    release:"signed", signedOn:"Dec 5, 2026", notes:"Client prefers morning appointments. Allergic to latex — use nitrile gloves." },
+  { id:"a2", day:0, time:"2:30 PM", dur:"1 hr", client:"Priya S.", phone:"(801) 555-0117", email:"priya.s@example.com",
+    title:"Fine-line ankle sprig", type:"Tattoo session", placement:"Right ankle", size:"About 2.5 inches",
+    color:"Black & grey", design:"Single fine-line lavender sprig above the ankle bone.",
+    refs:["assets/work/luz-2.jpg"], deposit:"$50 deposit paid (Stripe)", quoted:"$150 quoted",
+    release:"unsigned", signedOn:"", notes:"First tattoo. Release form link was texted with the booking confirmation." },
+  { id:"a3", day:1, time:"11:00 AM", dur:"2.5 hrs", client:"Elena M.", phone:"(801) 555-0163", email:"elena.m@example.com",
+    title:"Botanical shoulder piece", type:"Tattoo session", placement:"Left shoulder cap", size:"About 5 inches",
+    color:"Color", design:"Field mouse nestled in florals, sitting on the shoulder cap.",
+    refs:["assets/work/luz-3.jpg"], deposit:"$100 deposit paid (Clover)", quoted:"$400 quoted",
+    release:"signed", signedOn:"Dec 6, 2026", notes:"Returning client — second piece with Luz." },
+  { id:"a4", day:2, time:"1:00 PM", dur:"20 min", client:"Grace T.", phone:"(801) 555-0129", email:"grace.t@example.com",
+    title:"Text consultation — floral sternum idea", type:"Consultation (text)", placement:"Sternum", size:"To be decided",
+    color:"Black & grey", design:"Client is deciding between a fine-line floral sternum piece and a smaller collarbone piece. Consultation by text, per Luz's booking setup.",
+    refs:[], deposit:"No deposit — consultation", quoted:"—",
+    release:"na", signedOn:"", notes:"Luz consults by text only." },
+  { id:"a5", day:3, time:"10:30 AM", dur:"2 hrs", client:"Nina K.", phone:"(801) 555-0188", email:"nina.k@example.com",
+    title:"Floral hip piece", type:"Tattoo session", placement:"Right hip", size:"About 4 inches",
+    color:"Color", design:"Stained-glass dragonfly with small florals at the wing tips.",
+    refs:["assets/work/luz-6.jpg"], deposit:"$75 deposit paid (Stripe)", quoted:"$320 quoted",
+    release:"signed", signedOn:"Dec 6, 2026", notes:"" },
+  { id:"a6", day:3, time:"3:00 PM", dur:"1 hr", client:"Rosa D.", phone:"(801) 555-0135", email:"rosa.d@example.com",
+    title:"Fine-line wrist vine", type:"Tattoo session", placement:"Left wrist", size:"About 3 inches",
+    color:"Black & grey", design:"Delicate vine with tiny leaves circling the wrist.",
+    refs:["assets/work/luz-2.jpg"], deposit:"$50 deposit paid (Stripe)", quoted:"$140 quoted",
+    release:"unsigned", signedOn:"", notes:"Release form link texted Dec 6 — not completed yet." },
+  { id:"a7", day:4, time:"12:00 PM", dur:"4 hrs", client:"Ava L.", phone:"(801) 555-0191", email:"ava.l@example.com",
+    title:"Large floral back piece — session 2", type:"Tattoo session", placement:"Upper back", size:"About 10 inches",
+    color:"Color", design:"Continuation of the lioness-and-florals back piece. Session 2: color on the left side.",
+    refs:["assets/work/luz-5.jpg"], deposit:"Deposit on file from session 1", quoted:"$600 per session",
+    release:"signed", signedOn:"Nov 20, 2026", notes:"Release signed at session 1 covers this project." },
+  { id:"a8", day:5, time:"11:00 AM", dur:"2.5 hrs", client:"Lena W.", phone:"(801) 555-0156", email:"lena.w@example.com",
+    title:"Color floral calf piece", type:"Tattoo session", placement:"Left calf", size:"About 5 inches",
+    color:"Color", design:"Orchid and lily arrangement flowing down the calf.",
+    refs:["assets/work/luz-1.jpg"], deposit:"$100 deposit paid (Stripe)", quoted:"$380 quoted",
+    release:"signed", signedOn:"Dec 7, 2026", notes:"" }
+];
+var DAYS = [ ["Mon","Dec 7"],["Tue","Dec 8"],["Wed","Dec 9"],["Thu","Dec 10"],["Fri","Dec 11"],["Sat","Dec 12"],["Sun","Dec 13"] ];
+
+var REQUESTS = [
+  { id:"r1", title:"Floral forearm piece", placement:"Forearm", size:"About 5 inches", color:"Color",
+    img:"assets/work/luz-2.jpg", note:"Wildflowers with a small bee, wrapping slightly toward the wrist. Open to the artist's flower choices.",
+    when:"Today, 9:12 AM", status:"open" },
+  { id:"r2", title:"Black & grey tiger — upper arm", placement:"Upper arm", size:"About 6 inches", color:"Black & grey",
+    img:"assets/work/fabio-1.jpg", note:"Realism tiger head. Wants it to flow into a small existing piece above the elbow.",
+    when:"Yesterday", status:"open" },
+  { id:"r3", title:"Fine-line script — collarbone", placement:"Collarbone", size:"About 3 inches", color:"Black & grey",
+    img:"", note:"One word in fine-line script along the collarbone. First tattoo — needs design help choosing the lettering style.",
+    when:"Yesterday", status:"open" },
+  { id:"r4", title:"Botanical thigh piece", placement:"Thigh", size:"About 7 inches", color:"Black & grey",
+    img:"assets/work/luz-3.jpg", note:"Peonies and ferns with soft shading, front of thigh.",
+    when:"Monday", status:"open" },
+  { id:"r5", title:"Geometric mandala — sternum", placement:"Sternum", size:"About 4 inches", color:"Black & grey",
+    img:"assets/work/rafael-1.jpg", note:"Dotwork mandala, symmetrical, centered on the sternum.",
+    when:"Last week", status:"closed" }
+];
+
+var TOUCHUPS = [
+  { id:"t1", client:"Clara B.", piece:"Fine-line marigolds — forearm", done:"October 14, 2026",
+    note:"A couple of lines on the stem faded while healing. The rest healed clean.", status:"pending", img:"assets/work/luz-2.jpg" },
+  { id:"t2", client:"June P.", piece:"Orchid & lily color piece — shoulder", done:"September 30, 2026",
+    note:"One petal lost a little color. Everything else looks great.", status:"pending", img:"assets/work/luz-1.jpg" }
+];
+
+/* ---- Office sample data ---- */
+var TODAY_ALL = [
+  { time:"9:30 AM", artist:"Fabio", client:"Tom W.", title:"Tiger sleeve — session 3", release:"signed" },
+  { time:"10:00 AM", artist:"Box", client:"Derek H.", title:"Blackwork back piece — session 2", release:"unsigned" },
+  { time:"10:00 AM", artist:"Luz", client:"Maya R.", title:"Floral forearm piece — session 1", release:"signed" },
+  { time:"10:00 AM", artist:"Stivens", client:"Hugo M.", title:"Blackwork eagle — forearm", release:"signed" },
+  { time:"11:00 AM", artist:"Melissa", client:"Fern G.", title:"Fairy garden piece — calf", release:"signed" },
+  { time:"12:00 PM", artist:"Nyx", client:"Omar F.", title:"Custom sleeve — session 1", release:"signed" },
+  { time:"1:00 PM", artist:"Hans", client:"Ivy C.", title:"Watercolor koi — shoulder", release:"signed" },
+  { time:"2:00 PM", artist:"Tyco", client:"Sam J.", title:"Flash piece — blackwork spider", release:"unsigned" },
+  { time:"2:30 PM", artist:"Luz", client:"Priya S.", title:"Fine-line ankle sprig", release:"unsigned" },
+  { time:"3:00 PM", artist:"Rafael", client:"Lucia V.", title:"Fine-line daffodils — wrist (prefers Spanish)", release:"signed" }
+];
+var OUTSTANDING = [
+  { when:"Today, 10:00 AM", artist:"Box", client:"Derek H.", appt:"Blackwork back piece — session 2" },
+  { when:"Today, 2:00 PM", artist:"Tyco", client:"Sam J.", appt:"Flash piece — blackwork spider" },
+  { when:"Today, 2:30 PM", artist:"Luz", client:"Priya S.", appt:"Fine-line ankle sprig" },
+  { when:"Thu Dec 10, 3:00 PM", artist:"Luz", client:"Rosa D.", appt:"Fine-line wrist vine" }
+];
+var PAYROLL = [
+  { artist:"Box", collected:1860, payments:7 }, { artist:"Hans", collected:940, payments:4 },
+  { artist:"Luz", collected:1240, payments:6 }, { artist:"Melissa", collected:1105, payments:5 },
+  { artist:"Nyx", collected:2150, payments:6 }, { artist:"Rafael", collected:780, payments:4 },
+  { artist:"Stivens", collected:690, payments:3 }, { artist:"Tyco", collected:520, payments:3 }
+];
+/* Luz's submitted payment forms for this payroll week (Mon Dec 7 – Sun Dec 13, 2026).
+   Costs + tips sum to $1,240 across 6 forms — the same Luz line the office sees in Payroll. */
+var EARNINGS_FORMS = [
+  { id:"e1", day:0, dateLabel:"Mon, Dec 7", client:"Maya R.", service:"Tattoo",
+    piece:"Floral forearm piece — session 1 (linework & main blooms)", cost:180, tip:20,
+    methods:"Clover — $200", submitted:"Mon Dec 7, 1:12 PM" },
+  { id:"e2", day:0, dateLabel:"Mon, Dec 7", client:"Priya S.", service:"Tattoo",
+    piece:"Fine-line lavender sprig — ankle", cost:130, tip:20,
+    methods:"Cash — $100 · Venmo — $50", submitted:"Mon Dec 7, 3:41 PM" },
+  { id:"e3", day:1, dateLabel:"Tue, Dec 8", client:"Elena M.", service:"Tattoo",
+    piece:"Botanical shoulder piece — field mouse & florals", cost:200, tip:30,
+    methods:"Clover — $230", submitted:"Tue Dec 8, 1:58 PM" },
+  { id:"e4", day:3, dateLabel:"Thu, Dec 10", client:"Nina K.", service:"Tattoo",
+    piece:"Floral hip piece — stained-glass dragonfly", cost:180, tip:20,
+    methods:"Stripe — $200", submitted:"Thu Dec 10, 12:47 PM" },
+  { id:"e5", day:3, dateLabel:"Thu, Dec 10", client:"Rosa D.", service:"Tattoo",
+    piece:"Fine-line vine — wrist", cost:120, tip:20,
+    methods:"Cash — $140", submitted:"Thu Dec 10, 4:05 PM" },
+  { id:"e6", day:4, dateLabel:"Fri, Dec 11", client:"Ava L.", service:"Tattoo",
+    piece:"Large floral back piece — session 2 (color, left side)", cost:280, tip:40,
+    methods:"Clover — $320", submitted:"Fri Dec 11, 4:22 PM" }
+];
+var EARNINGS_LAST_WEEK = { total:1085, forms:5, label:"Nov 30 – Dec 6" };
+/* Every other payroll artist's submitted payment forms for the same week.
+   Each artist's costs + tips sum to their Payroll line and the counts match,
+   so Office Payroll and each artist's own earnings view are the same numbers. */
+var PAYROLL_FORMS = {
+  Box: [
+    { id:"box1", day:0, dateLabel:"Mon, Dec 7", client:"Derek H.", service:"Tattoo", piece:"Blackwork back piece — session 2", cost:320, tip:40, methods:"Clover — $360", submitted:"Mon Dec 7, 1:05 PM" },
+    { id:"box2", day:0, dateLabel:"Mon, Dec 7", client:"Jules P.", service:"Tattoo", piece:"Blackwork moth — forearm", cost:240, tip:20, methods:"Cash — $260", submitted:"Mon Dec 7, 4:40 PM" },
+    { id:"box3", day:1, dateLabel:"Tue, Dec 8", client:"Andre B.", service:"Tattoo", piece:"Dark illustrative chest piece — session 1", cost:300, tip:30, methods:"Clover — $330", submitted:"Tue Dec 8, 2:15 PM" },
+    { id:"box4", day:2, dateLabel:"Wed, Dec 9", client:"Noor A.", service:"Tattoo", piece:"Surreal moth — sternum", cost:210, tip:30, methods:"Stripe — $240", submitted:"Wed Dec 9, 12:30 PM" },
+    { id:"box5", day:3, dateLabel:"Thu, Dec 10", client:"Chris D.", service:"Tattoo", piece:"Blackwork sleeve — session 3", cost:280, tip:20, methods:"Clover — $300", submitted:"Thu Dec 10, 3:50 PM" },
+    { id:"box6", day:4, dateLabel:"Fri, Dec 11", client:"Petra L.", service:"Tattoo", piece:"Illustrative raven — shoulder", cost:190, tip:20, methods:"Venmo — $210", submitted:"Fri Dec 11, 1:20 PM" },
+    { id:"box7", day:5, dateLabel:"Sat, Dec 12", client:"Sam K.", service:"Tattoo", piece:"Blackwork flash — spider", cost:140, tip:20, methods:"Cash — $160", submitted:"Sat Dec 12, 11:45 AM" }
+  ],
+  Hans: [
+    { id:"hans1", day:0, dateLabel:"Mon, Dec 7", client:"Ivy C.", service:"Tattoo", piece:"Watercolor koi — shoulder", cost:260, tip:40, methods:"Clover — $300", submitted:"Mon Dec 7, 2:05 PM" },
+    { id:"hans2", day:1, dateLabel:"Tue, Dec 8", client:"Ben T.", service:"Tattoo", piece:"Traditional rose — forearm", cost:180, tip:20, methods:"Cash — $200", submitted:"Tue Dec 8, 12:10 PM" },
+    { id:"hans3", day:3, dateLabel:"Thu, Dec 10", client:"Cole M.", service:"Tattoo", piece:"Traditional eagle — chest, session 1", cost:240, tip:30, methods:"Clover — $270", submitted:"Thu Dec 10, 1:35 PM" },
+    { id:"hans4", day:5, dateLabel:"Sat, Dec 12", client:"Ruth E.", service:"Tattoo", piece:"Traditional swallows — pair", cost:150, tip:20, methods:"Venmo — $170", submitted:"Sat Dec 12, 10:55 AM" }
+  ],
+  Melissa: [
+    { id:"mel1", day:0, dateLabel:"Mon, Dec 7", client:"Fern G.", service:"Tattoo", piece:"Fairy garden piece — calf", cost:230, tip:25, methods:"Clover — $255", submitted:"Mon Dec 7, 1:30 PM" },
+    { id:"mel2", day:1, dateLabel:"Tue, Dec 8", client:"Opal S.", service:"Tattoo", piece:"Illustrative moth & moon — upper arm", cost:190, tip:20, methods:"Cash — $210", submitted:"Tue Dec 8, 3:15 PM" },
+    { id:"mel3", day:2, dateLabel:"Wed, Dec 9", client:"Tess W.", service:"Tattoo", piece:"Illustrative botanical snake — thigh", cost:210, tip:30, methods:"Stripe — $240", submitted:"Wed Dec 9, 2:45 PM" },
+    { id:"mel4", day:4, dateLabel:"Fri, Dec 11", client:"Gia R.", service:"Tattoo", piece:"Illustrative realism portrait — session 2", cost:260, tip:40, methods:"Clover — $300", submitted:"Fri Dec 11, 4:05 PM" },
+    { id:"mel5", day:5, dateLabel:"Sat, Dec 12", client:"Hope D.", service:"Tattoo", piece:"Illustrative bee & florals — ankle", cost:90, tip:10, methods:"Cash — $100", submitted:"Sat Dec 12, 12:20 PM" }
+  ],
+  Nyx: [
+    { id:"nyx1", day:0, dateLabel:"Mon, Dec 7", client:"Omar F.", service:"Tattoo", piece:"Custom sleeve — session 1", cost:380, tip:50, methods:"Clover — $430", submitted:"Mon Dec 7, 3:25 PM" },
+    { id:"nyx2", day:1, dateLabel:"Tue, Dec 8", client:"Vera N.", service:"Tattoo", piece:"Dark illustrative back piece — session 3", cost:340, tip:40, methods:"Clover — $380", submitted:"Tue Dec 8, 4:10 PM" },
+    { id:"nyx3", day:2, dateLabel:"Wed, Dec 9", client:"Dante R.", service:"Tattoo", piece:"Surreal skull & florals — upper arm", cost:300, tip:30, methods:"Stripe — $330", submitted:"Wed Dec 9, 1:50 PM" },
+    { id:"nyx4", day:3, dateLabel:"Thu, Dec 10", client:"Milo K.", service:"Tattoo", piece:"Blackwork ornamental chest piece", cost:290, tip:30, methods:"Clover — $320", submitted:"Thu Dec 10, 2:30 PM" },
+    { id:"nyx5", day:4, dateLabel:"Fri, Dec 11", client:"Sage P.", service:"Tattoo", piece:"Dark illustrative thigh piece", cost:330, tip:40, methods:"Clover — $370", submitted:"Fri Dec 11, 3:40 PM" },
+    { id:"nyx6", day:5, dateLabel:"Sat, Dec 12", client:"Iris F.", service:"Tattoo", piece:"Illustrative raven & moon — shoulder", cost:280, tip:40, methods:"Venmo — $320", submitted:"Sat Dec 12, 2:15 PM" }
+  ],
+  Rafael: [
+    { id:"raf1", day:0, dateLabel:"Mon, Dec 7", client:"Lucia V.", service:"Tattoo", piece:"Fine-line daffodils — wrist", cost:170, tip:30, methods:"Clover — $200", submitted:"Mon Dec 7, 4:00 PM" },
+    { id:"raf2", day:1, dateLabel:"Tue, Dec 8", client:"Carmen D.", service:"Tattoo", piece:"Fine-line floral — spine", cost:190, tip:20, methods:"Cash — $210", submitted:"Tue Dec 8, 1:25 PM" },
+    { id:"raf3", day:3, dateLabel:"Thu, Dec 10", client:"Pablo S.", service:"Tattoo", piece:"Fine-line script — forearm", cost:150, tip:20, methods:"Venmo — $170", submitted:"Thu Dec 10, 12:15 PM" },
+    { id:"raf4", day:4, dateLabel:"Fri, Dec 11", client:"Ana M.", service:"Tattoo", piece:"Fine-line botanical — ankle", cost:180, tip:20, methods:"Clover — $200", submitted:"Fri Dec 11, 2:50 PM" }
+  ],
+  Stivens: [
+    { id:"sti1", day:0, dateLabel:"Mon, Dec 7", client:"Hugo M.", service:"Tattoo", piece:"Blackwork eagle — forearm", cost:240, tip:30, methods:"Clover — $270", submitted:"Mon Dec 7, 12:40 PM" },
+    { id:"sti2", day:2, dateLabel:"Wed, Dec 9", client:"Diego F.", service:"Tattoo", piece:"Blackwork ornamental — hand", cost:190, tip:20, methods:"Cash — $210", submitted:"Wed Dec 9, 3:05 PM" },
+    { id:"sti3", day:4, dateLabel:"Fri, Dec 11", client:"Marco T.", service:"Tattoo", piece:"Blackwork geometric wolf — calf", cost:190, tip:20, methods:"Stripe — $210", submitted:"Fri Dec 11, 1:45 PM" }
+  ],
+  Tyco: [
+    { id:"tyc1", day:0, dateLabel:"Mon, Dec 7", client:"Sam J.", service:"Tattoo", piece:"Flash piece — blackwork spider", cost:130, tip:20, methods:"Cash — $150", submitted:"Mon Dec 7, 3:30 PM" },
+    { id:"tyc2", day:2, dateLabel:"Wed, Dec 9", client:"Remy A.", service:"Tattoo", piece:"Abstract freehand — forearm", cost:170, tip:30, methods:"Venmo — $200", submitted:"Wed Dec 9, 4:20 PM" },
+    { id:"tyc3", day:5, dateLabel:"Sat, Dec 12", client:"Jo F.", service:"Tattoo", piece:"Avant-garde line piece — wrist", cost:150, tip:20, methods:"Cash — $170", submitted:"Sat Dec 12, 1:10 PM" }
+  ]
+};
+/* All releases for upcoming appointments — the unsigned four mirror OUTSTANDING
+   (which drives the nav badge); signed ones are on file with the office. */
+var RELEASE_RECORDS = [
+  { id:"rel-u1", status:"unsigned", artist:"Box", client:"Derek H.", appt:"Blackwork back piece — session 2", rowWhen:"Today 10:00 AM", whenLabel:"Monday, December 7, 2026 · 10:00 AM", apptId:"" },
+  { id:"rel-u2", status:"unsigned", artist:"Tyco", client:"Sam J.", appt:"Flash piece — blackwork spider", rowWhen:"Today 2:00 PM", whenLabel:"Monday, December 7, 2026 · 2:00 PM", apptId:"" },
+  { id:"rel-u3", status:"unsigned", artist:"Luz", client:"Priya S.", appt:"Fine-line ankle sprig", rowWhen:"Today 2:30 PM", whenLabel:"Monday, December 7, 2026 · 2:30 PM", apptId:"a2" },
+  { id:"rel-u4", status:"unsigned", artist:"Luz", client:"Rosa D.", appt:"Fine-line wrist vine", rowWhen:"Thu 3:00 PM", whenLabel:"Thursday, December 10, 2026 · 3:00 PM", apptId:"a6" },
+  { id:"rel-s1", status:"signed", artist:"Luz", client:"Maya R.", appt:"Floral forearm piece — session 1", rowWhen:"Today 10:00 AM", whenLabel:"Monday, December 7, 2026 · 10:00 AM", signedOn:"Dec 5, 2026", apptId:"a1" },
+  { id:"rel-s2", status:"signed", artist:"Fabio", client:"Tom W.", appt:"Tiger sleeve — session 3", rowWhen:"Today 9:30 AM", whenLabel:"Monday, December 7, 2026 · 9:30 AM", signedOn:"Dec 4, 2026", apptId:"" },
+  { id:"rel-s3", status:"signed", artist:"Stivens", client:"Hugo M.", appt:"Blackwork eagle — forearm", rowWhen:"Today 10:00 AM", whenLabel:"Monday, December 7, 2026 · 10:00 AM", signedOn:"Dec 6, 2026", apptId:"" },
+  { id:"rel-s4", status:"signed", artist:"Melissa", client:"Fern G.", appt:"Fairy garden piece — calf", rowWhen:"Today 11:00 AM", whenLabel:"Monday, December 7, 2026 · 11:00 AM", signedOn:"Dec 6, 2026", apptId:"" },
+  { id:"rel-s5", status:"signed", artist:"Nyx", client:"Omar F.", appt:"Custom sleeve — session 1", rowWhen:"Today 12:00 PM", whenLabel:"Monday, December 7, 2026 · 12:00 PM", signedOn:"Dec 5, 2026", apptId:"" },
+  { id:"rel-s6", status:"signed", artist:"Hans", client:"Ivy C.", appt:"Watercolor koi — shoulder", rowWhen:"Today 1:00 PM", whenLabel:"Monday, December 7, 2026 · 1:00 PM", signedOn:"Dec 6, 2026", apptId:"" },
+  { id:"rel-s7", status:"signed", artist:"Rafael", client:"Lucia V.", appt:"Fine-line daffodils — wrist", rowWhen:"Today 3:00 PM", whenLabel:"Monday, December 7, 2026 · 3:00 PM", signedOn:"Dec 6, 2026", apptId:"" },
+  { id:"rel-s8", status:"signed", artist:"Luz", client:"Elena M.", appt:"Botanical shoulder piece", rowWhen:"Tue 11:00 AM", whenLabel:"Tuesday, December 8, 2026 · 11:00 AM", signedOn:"Dec 6, 2026", apptId:"a3" },
+  { id:"rel-s9", status:"signed", artist:"Luz", client:"Nina K.", appt:"Floral hip piece", rowWhen:"Thu 10:30 AM", whenLabel:"Thursday, December 10, 2026 · 10:30 AM", signedOn:"Dec 6, 2026", apptId:"a5" },
+  { id:"rel-s10", status:"signed", artist:"Luz", client:"Ava L.", appt:"Large floral back piece — session 2", rowWhen:"Fri 12:00 PM", whenLabel:"Friday, December 11, 2026 · 12:00 PM", signedOn:"Nov 20, 2026", apptId:"a7" },
+  { id:"rel-s11", status:"signed", artist:"Luz", client:"Lena W.", appt:"Color floral calf piece", rowWhen:"Sat 11:00 AM", whenLabel:"Saturday, December 12, 2026 · 11:00 AM", signedOn:"Dec 7, 2026", apptId:"a8" }
+];
+var PIPELINE = {
+  "New": [
+    { t:"Fine-line script — collarbone", s:"No picture yet · received yesterday" },
+    { t:"Botanical thigh piece", s:"Received Monday · no bids yet" },
+    { t:"Watercolor koi — half sleeve", s:"Received today · no bids yet" } ],
+  "Bidding": [
+    { t:"Floral forearm piece", s:"2 bids in · open" },
+    { t:"Black & grey tiger — upper arm", s:"3 bids in · open" },
+    { t:"Fine-line giraffe — ankle", s:"1 bid in · consultation booked, still open for bids" },
+    { t:"Blackwork spider — chest", s:"2 bids in · open" } ],
+  "Booked with deposit": [
+    { t:"Geometric mandala — sternum", s:"Deposit paid · closed to bids" },
+    { t:"Large floral back piece", s:"Deposit paid · session 2 Friday" },
+    { t:"Traditional rose — forearm", s:"Deposit paid · booked Saturday" } ]
+};
+var ARTICLES = [
+  "More Than Ink: Tattooing as Ritual, Witness, and Healing — with Nyx",
+  "Drawing Your Way In: How to Build a Portfolio for a Tattoo Apprenticeship",
+  "Tattooing in Utah: History, Culture & Haunted Lore",
+  "Is The Manor Haunted?"
+];
+/* Sample text-message inbox — invented first-name-only conversations. */
+var MESSAGE_THREADS = [
+  { id:"m1", name:"Maya", time:"8:42 AM", topic:"Booking question", unread:1,
+    messages:[
+      { from:"client", text:"Hi! I sent in an estimate for a floral forearm piece and had one question — can it wrap a little toward my wrist?", time:"8:36 AM" },
+      { from:"shop", text:"Hi Maya — yes, that can usually work. Luz will confirm the flow when she reviews the request.", time:"8:39 AM" },
+      { from:"client", text:"Perfect. It's about five inches and I added a photo of the flowers I like.", time:"8:42 AM" }
+    ] },
+  { id:"m2", name:"Jordan", time:"8:17 AM", topic:"Running late", unread:1,
+    messages:[
+      { from:"client", text:"Morning — I'm running about 15 minutes late for my 10 AM. Is that still okay?", time:"8:17 AM" }
+    ] },
+  { id:"m3", name:"Priya", time:"Yesterday", topic:"Deposit follow-up", unread:1,
+    messages:[
+      { from:"shop", text:"Hi Priya — your appointment is penciled in for today at 2:30. The deposit link is in the booking message when you're ready.", time:"Yesterday" },
+      { from:"client", text:"Thank you! I saw the booking note — do I pay the deposit before I fill out the release form?", time:"Yesterday" }
+    ] },
+  { id:"m4", name:"Sam", time:"Yesterday", topic:"Release form", unread:0,
+    messages:[
+      { from:"client", text:"I tried the release link and it opened fine. Do I sign it now or when I come in?", time:"Yesterday" },
+      { from:"shop", text:"You can sign it now — that saves time at check-in. Bring your photo ID with you either way.", time:"Yesterday" }
+    ] },
+  { id:"m5", name:"Elena", time:"Monday", topic:"Aftercare question", unread:0,
+    messages:[
+      { from:"client", text:"Hi, my shoulder piece is peeling a little. Is that normal at this stage?", time:"Monday" },
+      { from:"shop", text:"A little peeling can be part of healing. Keep following the aftercare sheet, and send a photo if it starts looking irritated.", time:"Monday" }
+    ] }
+];
+/* Luz's own client threads — booked clients only, each tied to its appointment/project. */
+var ARTIST_THREADS = [
+  { id:"am1", name:"Maya", artist:"Luz", time:"8:42 AM", topic:"Design chat — before today's session", unread:1,
+    context:"Chat opened — booked appointment · Floral forearm piece — session 1 · Today, 10:00 AM · 3 hrs · $100 deposit paid · Release signed",
+    messages:[
+      { from:"client", text:"Morning! Before today's session — can the wildflowers wrap a little toward my wrist? I added a photo of the orchid I like to my request.", time:"7:58 AM" },
+      { from:"shop", text:"Morning Maya! Yes — a soft wrap toward the wrist will flow nicely on the forearm. I'll have it sketched that way when you get in.", time:"8:05 AM" },
+      { from:"client", text:"Perfect — see you at 10!", time:"8:42 AM" }
+    ] },
+  { id:"am2", name:"Priya", artist:"Luz", time:"1:48 PM", topic:"Running late", unread:1,
+    context:"Chat opened — booked appointment · Fine-line ankle sprig · Today, 2:30 PM · 1 hr · $50 deposit paid · Release not signed yet",
+    messages:[
+      { from:"client", text:"Hi, I'm running about 10 minutes behind — traffic on 400 East. Still okay for my 2:30?", time:"1:48 PM" }
+    ] },
+  { id:"am3", name:"Clara", artist:"Luz", time:"Friday", topic:"Healed photo follow-up", unread:0,
+    context:"Chat opened — booked appointment · Fine-line marigolds — forearm · Tattooed October 14, 2026 · Healed check-in",
+    messages:[
+      { from:"shop", text:"Hi Clara — checking in now that the marigolds have had time to heal. How are they looking? A healed photo helps me see if anything needs a touch-up.", time:"Friday" },
+      { from:"client", text:"They healed great! One stem line faded a little — sending a photo now.", time:"Friday" },
+      { from:"shop", text:"Thanks for the photo — I can see the stem line. I'll confirm the touch-up time from your touch-up request.", time:"Friday" }
+    ] },
+  { id:"am4", name:"Grace", artist:"Luz", time:"Yesterday", topic:"Text consultation — floral sternum idea", unread:0,
+    context:"Chat opened — booked consultation · Text consultation · Wed Dec 9, 1:00 PM · 20 min · No deposit — consultation",
+    messages:[
+      { from:"client", text:"Hi Luz — thanks for the text consultation. I'm deciding between a fine-line floral sternum piece and a smaller collarbone piece.", time:"Yesterday" },
+      { from:"shop", text:"Hi Grace — happy to talk it through here. The sternum gives us more room for the floral flow; the collarbone would be smaller and simpler. Do you have a preference on size?", time:"Yesterday" },
+      { from:"client", text:"I think I'm leaning sternum — I'll send a photo of the style I like.", time:"Yesterday" }
+    ] }
+];
+
+/* ================= State & helpers ================= */
+var role = "artist";           /* "artist" | "office" */
+var view = "dashboard";
+var bidState = {};             /* requestId -> {mode, sent} */
+var recordedPayments = [];     /* payment-form records this session */
+var activeThread = "m1";       /* office message thread currently open */
+var activeArtistThread = "am1"; /* artist message thread currently open */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function money(n){ return "$" + n.toLocaleString("en-US"); }
+function releaseFlag(a){
+  if (a.release === "signed") return '<span class="flag ok">Release: Signed</span>';
+  if (a.release === "unsigned") return '<span class="flag bad">⚠ Release not signed</span>';
+  return '<span class="flag neutral">Consultation</span>';
+}
+function openRequests(){ return REQUESTS.filter(function(r){ return r.status === "open" && !(bidState[r.id] && bidState[r.id].sent); }); }
+function pendingTouchups(){ return TOUCHUPS.filter(function(t){ return t.status === "pending"; }); }
+function unreadMessages(){ return MESSAGE_THREADS.concat(ARTIST_THREADS).reduce(function(s,t){ return s + t.unread; }, 0); }
+function unreadArtistMessages(){ return ARTIST_THREADS.reduce(function(s,t){ return s + t.unread; }, 0); }
+function allOfficeThreads(){ return MESSAGE_THREADS.concat(ARTIST_THREADS); }
+function activeMessageThread(){ return allOfficeThreads().filter(function(t){ return t.id === activeThread; })[0] || MESSAGE_THREADS[0]; }
+function activeArtistMessageThread(){ return ARTIST_THREADS.filter(function(t){ return t.id === activeArtistThread; })[0] || ARTIST_THREADS[0]; }
+function markActiveThreadRead(){ var t = activeMessageThread(); if (t) t.unread = 0; }
+
+/* ================= Navigation ================= */
+var ARTIST_PRIMARY = [
+  ["dashboard","Dashboard","primary-dashboard"],["calendar","Calendar"],["requests","Bids"],["messages","Messages"],["payment","Payment Form"]
+];
+var ARTIST_MORE = [ ["dashboard","Dashboard","mobile-more-item"],["touchups","Touch-Ups"],["mypage","My Page"],["earnings","My Earnings"] ];
+var OFFICE_PRIMARY = [
+  ["o-messages","Messages"],["o-today","Calendar"],["o-pipeline","Requests"],["o-releases","Releases"],["o-payroll","Payroll","primary-payroll"]
+];
+var OFFICE_MORE = [ ["o-payroll","Payroll","mobile-more-item"],["o-content","Content"] ];
+function navBadge(viewName){
+  if (viewName === "requests" && role === "artist") return '<span class="nav-count" aria-label="' + openRequests().length + ' requests awaiting a bid">' + openRequests().length + "</span>";
+  if (viewName === "messages" && role === "artist" && unreadArtistMessages()) return '<span class="nav-count" aria-label="' + unreadArtistMessages() + ' unread messages">' + unreadArtistMessages() + "</span>";
+  if (viewName === "o-messages" && role === "office" && unreadMessages()) return '<span class="nav-count" aria-label="' + unreadMessages() + ' unread messages">' + unreadMessages() + "</span>";
+  if (viewName === "o-releases" && role === "office") return '<span class="nav-count" aria-label="' + OUTSTANDING.length + ' outstanding releases">' + OUTSTANDING.length + "</span>";
+  return "";
+}
+function navButton(n){
+  return '<button type="button" class="nav-link' + (n[2] ? " " + n[2] : "") + '" data-view="' + n[0] + '"' + (view === n[0] ? ' aria-current="page"' : "") + "><span>" + n[1] + "</span>" + navBadge(n[0]) + "</button>";
+}
+function closeMoreMenu(){
+  var btn = $("moreBtn"), menu = $("moreMenu");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+  if (menu) menu.hidden = true;
+}
+function renderNav(){
+  var primary = role === "artist" ? ARTIST_PRIMARY : OFFICE_PRIMARY;
+  var more = role === "artist" ? ARTIST_MORE : OFFICE_MORE;
+  var moreCurrent = more.some(function(n){ return view === n[0] && n[2] !== "mobile-more-item"; });
+  $("topNav").className = "top-nav " + (role === "office" ? "office-nav" : "artist-nav");
+  $("topNav").setAttribute("data-current", view);
+  $("topNav").innerHTML = primary.map(navButton).join("") +
+    '<div class="more-wrap"><button type="button" class="nav-link more-btn' + (moreCurrent ? " has-current" : "") + '" id="moreBtn" aria-haspopup="true" aria-expanded="false">More <span class="caret" aria-hidden="true">▾</span></button>' +
+    '<div class="more-menu" id="moreMenu" role="menu" hidden>' + more.map(navButton).join("") + "</div></div>";
+  document.querySelectorAll("[data-view]").forEach(function(b){
+    b.addEventListener("click", function(){ view = b.getAttribute("data-view"); payrollArtist = null; if (view === "o-messages") markActiveThreadRead(); if (view === "messages"){ var at = activeArtistMessageThread(); if (at) at.unread = 0; } closeMoreMenu(); renderNav(); renderView(); window.scrollTo(0,0); });
+  });
+  $("moreBtn").addEventListener("click", function(){
+    var menu = $("moreMenu");
+    var opening = menu.hidden;
+    menu.hidden = !opening;
+    $("moreBtn").setAttribute("aria-expanded", String(opening));
+  });
+  document.querySelectorAll(".who-chip").forEach(function(chip){ chip.style.display = role === "artist" ? "" : "none"; });
+  document.querySelectorAll(".hub-label-text").forEach(function(label){ label.textContent = role === "artist" ? "Artist Hub" : "Office Hub"; });
+}
+document.addEventListener("click", function(e){
+  if (!e.target.closest(".more-wrap")) closeMoreMenu();
+});
+function go(v){ view = v; renderNav(); renderView(); window.scrollTo(0,0); }
+
+/* ================= Artist: Dashboard ================= */
+function viewDashboard(){
+  var today = APPTS.filter(function(a){ return a.day === 0; });
+  var rows = today.map(function(a){
+    return '<button type="button" class="appt-row" data-appt="' + a.id + '">' +
+      '<span class="appt-time">' + a.time + '</span>' +
+      '<span class="appt-main"><span class="appt-title">' + esc(a.title) + '</span><br>' +
+      '<span class="appt-meta">' + esc(a.client) + " · " + esc(a.dur) + " · " + esc(a.deposit) + '</span></span>' +
+      releaseFlag(a) + "</button>";
+  }).join("");
+  var unsigned = APPTS.filter(function(a){ return a.release === "unsigned"; });
+  return '<div class="view-head"><h1>Good morning, Luz</h1>' +
+    "<p>Monday, December 7, 2026 · The Manor Tattoo SLC · Open 9 AM – 10 PM. Here's your day at a glance.</p></div>" +
+    '<div class="stat-grid">' +
+      '<button type="button" class="stat" data-go="calendar"><span class="k">Today</span><div class="v">' + today.length + ' appointments</div><div class="d">First at 10:00 AM · last ends 3:30 PM</div></button>' +
+      '<button type="button" class="stat" data-go="requests"><span class="k">Requests &amp; Bids</span><div class="v">' + openRequests().length + ' awaiting a bid</div><div class="d">Newest: Floral forearm piece, today 9:12 AM</div></button>' +
+      '<button type="button" class="stat" data-go="touchups"><span class="k">Touch-Ups</span><div class="v">' + pendingTouchups().length + ' to respond to</div><div class="d">Oldest waiting since Friday</div></button>' +
+      '<button type="button" class="stat" data-go="payment"><span class="k">This week</span><div class="v">' + money(1240 + recordedPayments.reduce(function(s,p){return s+p.total;},0)) + '</div><div class="d">Collected so far · payroll runs Sunday</div></button>' +
+    "</div>" +
+    '<section class="panel"><h2>Today\'s appointments</h2><p class="sub">Tap an appointment to open the full job — the client chat lives right inside it, along with the design, deposit, and release form. No separate texts to chase.</p>' + rows + "</section>" +
+    (unsigned.length ? '<section class="panel"><h2>Release forms still needed</h2><p class="sub">These upcoming appointments don\'t have a signed release yet. The flag rides on the calendar block until it\'s signed.</p>' +
+      unsigned.map(function(a){
+        return '<button type="button" class="appt-row" data-appt="' + a.id + '"><span class="appt-time">' + DAYS[a.day][0] + " " + a.time + '</span><span class="appt-main"><span class="appt-title">' + esc(a.title) + '</span><br><span class="appt-meta">' + esc(a.client) + '</span></span>' + releaseFlag(a) + "</button>";
+      }).join("") + "</section>" : "");
+}
+
+/* ================= Calendar: shared switcher helpers ================= */
+var CAL_TODAY = new Date(2026, 11, 7); /* Monday, Dec 7, 2026 — "today" in this demo */
+var calMode = "week";                  /* artist calendar: "day" | "week" | "month" */
+var calCursor = new Date(2026, 11, 7); /* artist calendar selected day */
+var oCalMode = "day";                  /* office calendar: "day" | "week" | "month" */
+var oCalCursor = new Date(2026, 11, 7);
+var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function calSameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function calAddDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+function calMondayOf(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); return x; }
+function calParseTime(t){
+  var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t || "");
+  if (!m) return 0;
+  var h = (+m[1]) % 12; if (/pm/i.test(m[3])) h += 12;
+  return h * 60 + (+m[2]);
+}
+function calFmtDay(d){ return DAY_NAMES[d.getDay()] + ", " + MONTH_NAMES[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+function calRangeLabel(mode, cursor){
+  if (mode === "day") return calFmtDay(cursor);
+  if (mode === "month") return MONTH_NAMES[cursor.getMonth()] + " " + cursor.getFullYear();
+  var mon = calMondayOf(cursor), sun = calAddDays(mon, 6);
+  if (mon.getMonth() === sun.getMonth()) return MONTH_NAMES[mon.getMonth()] + " " + mon.getDate() + " – " + sun.getDate() + ", " + sun.getFullYear();
+  return MONTH_NAMES[mon.getMonth()] + " " + mon.getDate() + " – " + MONTH_NAMES[sun.getMonth()] + " " + sun.getDate() + ", " + sun.getFullYear();
+}
+function calToolbarHTML(scope, mode, cursor){
+  var unit = mode === "day" ? "day" : mode === "month" ? "month" : "week";
+  return '<div class="cal-toolbar">' +
+    '<div class="cal-seg" role="group" aria-label="Calendar view">' +
+      ["day","week","month"].map(function(m){
+        return '<button type="button" data-cal-mode="' + m + '" data-cal-scope="' + scope + '" aria-pressed="' + String(mode === m) + '">' + m.charAt(0).toUpperCase() + m.slice(1) + "</button>";
+      }).join("") + "</div>" +
+    '<div class="cal-nav">' +
+      '<button type="button" class="btn" data-cal-nav="-1" data-cal-scope="' + scope + '" aria-label="Previous ' + unit + '">‹ Prev</button>' +
+      '<button type="button" class="btn" data-cal-today="1" data-cal-scope="' + scope + '">Today</button>' +
+      '<button type="button" class="btn" data-cal-nav="1" data-cal-scope="' + scope + '" aria-label="Next ' + unit + '">Next ›</button>' +
+    "</div>" +
+    '<div class="cal-range">' + esc(calRangeLabel(mode, cursor)) + "</div></div>";
+}
+function calMonthGridHTML(scope, cursor, selected, infoFor){
+  var year = cursor.getFullYear(), month = cursor.getMonth();
+  var first = new Date(year, month, 1);
+  var start = calMondayOf(first);
+  var head = '<div class="cal-mhead">' + ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){ return "<span>" + d + "</span>"; }).join("") + "</div>";
+  var cells = "";
+  for (var i = 0; i < 42; i++){
+    var d = calAddDays(start, i);
+    var info = infoFor(d);
+    var dots = "";
+    for (var k = 0; k < info.count; k++) dots += '<span class="md-dot' + (k < info.unsigned ? " bad" : "") + '"></span>';
+    cells += '<button type="button" class="cal-mday' + (d.getMonth() !== month ? " out" : "") + (calSameDay(d, CAL_TODAY) ? " today" : "") + (calSameDay(d, selected) ? " selected" : "") + '"' +
+      ' data-cal-goto="' + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + '" data-cal-scope="' + scope + '" aria-label="' + calFmtDay(d) + (info.count ? ", " + info.count + " appointment" + (info.count === 1 ? "" : "s") : ", no appointments") + '">' +
+      '<span class="md-num">' + d.getDate() + "</span>" + (calSameDay(d, CAL_TODAY) ? ' <span class="md-today">Today</span>' : "") +
+      '<span class="md-dots">' + dots + "</span>" +
+      (info.count ? '<span class="md-count">' + info.count + " appt" + (info.count === 1 ? "" : "s") + "</span>" : "") +
+      (info.unsigned ? '<span class="md-count bad">⚠ ' + info.unsigned + " unsigned</span>" : "") +
+      "</button>";
+  }
+  return head + '<div class="cal-month">' + cells + "</div>";
+}
+function wireCalControls(scope, getState, setState){
+  document.querySelectorAll('[data-cal-mode][data-cal-scope="' + scope + '"]').forEach(function(b){
+    b.addEventListener("click", function(){ var s = getState(); s.mode = b.getAttribute("data-cal-mode"); setState(s); renderView(); });
+  });
+  document.querySelectorAll('[data-cal-nav][data-cal-scope="' + scope + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = getState(), dir = +b.getAttribute("data-cal-nav");
+      if (s.mode === "day") s.cursor = calAddDays(s.cursor, dir);
+      else if (s.mode === "week") s.cursor = calAddDays(s.cursor, dir * 7);
+      else s.cursor = new Date(s.cursor.getFullYear(), s.cursor.getMonth() + dir, 1);
+      setState(s); renderView();
+    });
+  });
+  document.querySelectorAll('[data-cal-today][data-cal-scope="' + scope + '"]').forEach(function(b){
+    b.addEventListener("click", function(){ var s = getState(); s.cursor = new Date(CAL_TODAY.getTime()); setState(s); renderView(); });
+  });
+  document.querySelectorAll('[data-cal-goto][data-cal-scope="' + scope + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-cal-goto").split("-");
+      var s = getState(); s.cursor = new Date(+p[0], +p[1], +p[2]); s.mode = "day";
+      setState(s); renderView(); window.scrollTo(0, 0);
+    });
+  });
+}
+
+/* ================= Artist: Calendar ================= */
+function apptsForDate(d){
+  var diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 7)) / 86400000);
+  if (diff < 0 || diff > 6) return [];
+  return APPTS.filter(function(a){ return a.day === diff; }).slice().sort(function(x, y){ return calParseTime(x.time) - calParseTime(y.time); });
+}
+function calApptBlock(a){
+  return '<button type="button" class="cal-appt' + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '">' +
+    '<span class="t">' + a.time + '</span><br><span class="n">' + esc(a.client) + '</span><br>' +
+    '<span class="s">' + esc(a.title) + "</span>" +
+    (a.release === "unsigned" ? '<br><span class="flag bad" style="margin-top:5px">⚠ Release not signed</span>' : "") +
+    (a.release === "signed" ? '<br><span class="flag ok" style="margin-top:5px">Release: Signed</span>' : "") +
+    (a.release === "na" ? '<br><span class="flag neutral" style="margin-top:5px">Consultation</span>' : "") +
+    "</button>";
+}
+function viewCalendar(){
+  var head = '<div class="view-head"><h1>My Calendar</h1><p>Tap any appointment to open the full job — the conversation with that client lives right inside the appointment, along with everything from the original request and the release form. All of your client conversations are here, in your calendar.</p></div>' +
+    calToolbarHTML("artist", calMode, calCursor);
+  var body = "";
+  if (calMode === "day"){
+    var list = apptsForDate(calCursor);
+    var rows = list.length ? list.map(function(a){
+      return '<button type="button" class="appt-row" data-appt="' + a.id + '">' +
+        '<span class="appt-time">' + a.time + '</span>' +
+        '<span class="appt-main"><span class="appt-title">' + esc(a.title) + '</span><br>' +
+        '<span class="appt-meta">' + esc(a.client) + " · " + esc(a.dur) + " · " + esc(a.deposit) + '</span></span>' +
+        releaseFlag(a) + "</button>";
+    }).join("") : '<p class="cal-empty" style="font-size:14.5px;margin:4px 0 2px">No appointments on this day.</p>';
+    body = '<section class="panel"><h2>' + esc(calFmtDay(calCursor)) + '</h2><p class="sub">' + list.length + (list.length === 1 ? " appointment" : " appointments") + ' · in time order. Tap one to open the full job.</p>' + rows + "</section>";
+  } else if (calMode === "month"){
+    body = calMonthGridHTML("artist", calCursor, calCursor, function(d){
+      var l = apptsForDate(d);
+      return { count: l.length, unsigned: l.filter(function(a){ return a.release === "unsigned"; }).length };
+    }) + '<p class="foot-note">Tap a day to open it. Dots mark appointments — a red dot (and ⚠ count) means an unsigned release that day.</p>';
+  } else {
+    var mon = calMondayOf(calCursor);
+    var days = "";
+    for (var i = 0; i < 7; i++){
+      (function(d){
+        var list = apptsForDate(d);
+        var blocks = list.length ? list.map(calApptBlock).join("") : '<p class="cal-empty">No appointments</p>';
+        days += '<div class="cal-day' + (calSameDay(d, CAL_TODAY) ? " today" : "") + (calSameDay(d, calCursor) ? " selected" : "") + '">' +
+          '<button type="button" class="cal-day-head" data-cal-goto="' + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + '" data-cal-scope="artist" aria-label="Open ' + calFmtDay(d) + ' in Day view"><h3>' + DAY_SHORT[d.getDay()] + '</h3><span class="dnum">' + d.getDate() + "</span>" +
+          (calSameDay(d, CAL_TODAY) ? ' <span class="today-tag">Today</span>' : "") + "</button>" + blocks + "</div>";
+      })(calAddDays(mon, i));
+    }
+    body = '<div class="cal-week">' + days + "</div>" +
+      '<p class="foot-note">An unsigned release shows as a red flag on the calendar block and stays there until the client signs. Tap a day\'s date to jump to its Day view.</p>';
+  }
+  return head + body;
+}
+function wireCalendar(){
+  wireCalControls("artist",
+    function(){ return { mode: calMode, cursor: calCursor }; },
+    function(s){ calMode = s.mode; calCursor = s.cursor; });
+}
+
+/* ================= Job panel & release viewer ================= */
+var JOB_EXTRA_THREADS = {};
+function firstNameOf(client){ return String(client || "").split(" ")[0]; }
+function threadForAppt(a){
+  var fn = firstNameOf(a.client);
+  var found = ARTIST_THREADS.filter(function(t){ return t.name === fn; })[0];
+  if (found) return found;
+  if (!JOB_EXTRA_THREADS[a.id]){
+    JOB_EXTRA_THREADS[a.id] = { id:"job-" + a.id, name:fn, artist:"Luz", time:"", topic:a.title, unread:0,
+      context:"Chat opened — booked " + (a.release === "na" ? "consultation" : "appointment") + " · " + a.title,
+      messages:[] };
+  }
+  return JOB_EXTRA_THREADS[a.id];
+}
+function jobChatHTML(a){
+  var thread = threadForAppt(a);
+  var bubbles = thread.messages.length ? thread.messages.map(function(m){
+    var who = m.from === "client" ? esc(thread.name) : "Luz";
+    return '<div class="bubble ' + (m.from === "client" ? "in" : "out") + '">' + esc(m.text) + '<span class="mtime">' + who + " · " + esc(m.time) + "</span></div>";
+  }).join("") : '<p class="job-chat-empty">No messages yet — say hello here. ' + esc(thread.name) + ' will get it as a text from the shop number and can reply right back into this thread.</p>';
+  return '<div class="job-chat" aria-label="Chat with ' + esc(a.client) + '">' +
+    '<div class="job-chat-head"><strong>Chat with ' + esc(a.client) + '</strong> · inside this booking<br><span style="color:var(--ink-soft)">' + esc(thread.context || thread.topic) + '</span></div>' +
+    '<div class="job-chat-bubbles" id="jobChatBubbles">' + bubbles + '</div>' +
+    '<form class="job-chat-form" id="jobChatForm"><label style="flex:1;margin:0"><span style="display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px">Message ' + esc(thread.name) + '</span>' +
+    '<textarea id="jobChatText" placeholder="Type your message — it goes to ' + esc(thread.name) + ' as a text from the shop…"></textarea></label>' +
+    '<button type="submit" class="btn burg">Send</button></form>' +
+    '<p class="foot-note" style="padding:0 14px 12px;margin:0">This is the same thread as in Messages — one conversation, in the calendar where you work. Preview only — messages stay in this demo.</p></div>' +
+    '<div class="chat-only-note">All client messages live here — contact details stay with the office. No need to bounce between your texts and your calendar.</div>';
+}
+function openJob(id){
+  var a = APPTS.filter(function(x){ return x.id === id; })[0];
+  if (!a) return;
+  var refs = a.refs.length ? '<h3 class="sec">Reference photos — from the original request</h3><div class="ref-photos">' +
+      a.refs.map(function(r){ return '<img src="' + r + '" alt="Reference photo for ' + esc(a.title) + '">'; }).join("") + "</div>"
+    : '<h3 class="sec">Reference photos</h3><p style="margin:0">None attached — this started as a text consultation.</p>';
+  var rel;
+  if (a.release === "signed"){
+    rel = '<div class="release-box ok"><span class="rt">Release: Signed</span><p>Signed ' + a.signedOn + '. The signed copy — with the client\'s photo ID and signature on the PDF — is on file with the office.</p>' +
+      '<div class="btn-row"><button type="button" class="btn" id="viewReleaseBtn">View signed release</button></div></div>';
+  } else if (a.release === "unsigned"){
+    var resendMsg = role === "office" ? 'Release link re-sent to ' + esc(a.phone) + '.' : 'Release link re-sent to ' + esc(a.client) + ' by text — it will show in the chat above.';
+    rel = '<div class="release-box bad"><span class="rt">⚠ RELEASE NOT SIGNED</span><p>This appointment cannot start until the release is signed. The client got the link with their booking confirmation — you can re-send it, or they can sign on the shop tablet when they arrive.</p>' +
+      '<div class="btn-row"><button type="button" class="btn burg" id="resendBtn">Re-send release link by text</button></div><p id="resendNote" style="display:none;font-weight:700;color:var(--good)">' + resendMsg + '</p></div>';
+  } else {
+    rel = '<div class="release-box ok" style="background:var(--gold-soft);border-color:#e2d194"><span class="rt">No release needed</span><p>Consultations don\'t need a release form. One is collected when the tattoo session is booked.</p></div>';
+  }
+  var isOffice = role === "office";
+  var clientBlock = isOffice ?
+    '<h3 class="sec">Client — contact info</h3><dl class="kv">' +
+    "<dt>Name</dt><dd>" + esc(a.client) + "</dd>" +
+    '<dt>Phone</dt><dd><a href="tel:' + a.phone.replace(/[^0-9]/g,"") + '">' + a.phone + '</a></dd>' +
+    '<dt>Email</dt><dd><a href="mailto:' + a.email + '">' + a.email + "</a></dd></dl>"
+    :
+    '<h3 class="sec">Client</h3><dl class="kv"><dt>Name</dt><dd>' + esc(a.client) + '</dd></dl>' +
+    '<h3 class="sec">Messages — chat with ' + esc(a.client) + '</h3>' + jobChatHTML(a);
+  $("jobSheet").innerHTML =
+    '<div class="sheet-head"><h2 id="jobTitle">' + esc(a.title) + '</h2><button type="button" class="x-btn" data-close aria-label="Close">✕</button></div>' +
+    "<p style=\"margin:2px 0 0;color:var(--ink-soft)\">" + DAYS[a.day][0] + ", " + DAYS[a.day][1] + ", 2026 · " + a.time + " · " + a.dur + " · with Luz</p>" +
+    clientBlock +
+    (a.notes ? '<p style="margin:8px 0 0;font-size:14.5px"><strong>Note:</strong> ' + esc(a.notes) + "</p>" : "") +
+    '<h3 class="sec">Booking</h3><dl class="kv">' +
+    "<dt>Type</dt><dd>" + esc(a.type) + "</dd><dt>Deposit</dt><dd>" + esc(a.deposit) + "</dd><dt>Price</dt><dd>" + esc(a.quoted) + "</dd></dl>" +
+    '<h3 class="sec">Design &amp; project</h3><dl class="kv">' +
+    "<dt>Placement</dt><dd>" + esc(a.placement) + "</dd><dt>Size</dt><dd>" + esc(a.size) + "</dd><dt>Color</dt><dd>" + esc(a.color) + "</dd></dl>" +
+    '<p style="margin:8px 0 0">' + esc(a.design) + "</p>" + refs +
+    '<h3 class="sec">Release form</h3>' + rel;
+  $("jobOverlay").classList.add("open");
+  var rb = $("viewReleaseBtn");
+  if (rb) rb.addEventListener("click", function(){ openRelease(a); });
+  var rs = $("resendBtn");
+  if (rs) rs.addEventListener("click", function(){ rs.disabled = true; rs.textContent = "Link sent"; $("resendNote").style.display = "block"; });
+  var chatForm = $("jobChatForm");
+  if (chatForm) chatForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var txtEl = $("jobChatText");
+    var txt = txtEl ? txtEl.value.trim() : "";
+    if (!txt) return;
+    var th = threadForAppt(a);
+    th.messages.push({ from:"shop", text:txt, time:"Now" });
+    th.time = "Now";
+    if (th.unread) th.unread = 0;
+    openJob(a.id);
+    renderNav();
+  });
+  var jb = $("jobChatBubbles");
+  if (jb) jb.scrollTop = jb.scrollHeight;
+}
+function openRelease(a){
+  $("releaseSheet").innerHTML =
+    '<div class="sheet-head"><h2 id="relTitle">Tattoo Release Form</h2><button type="button" class="x-btn" data-close aria-label="Close">✕</button></div>' +
+    "<p style=\"margin:2px 0 0;color:var(--ink-soft)\">The Manor Tattoo SLC · 145 South 400 East, Salt Lake City, UT 84111</p>" +
+    '<h3 class="sec">Client</h3><dl class="kv"><dt>Name</dt><dd>' + esc(a.client) + "</dd><dt>Appointment</dt><dd>" + esc(a.title) + " — " + DAYS[a.day][1] + ", " + a.time + "</dd><dt>Artist</dt><dd>Luz</dd></dl>" +
+    '<h3 class="sec">Acknowledgment</h3><p style="margin:0">The client confirmed they are 18 or older, presented photo ID, and agreed to the shop\'s standard release terms covering the procedure, aftercare, and photo use. The filed PDF carries the client\'s photo ID image and signature image, sized to the page.</p>' +
+    '<h3 class="sec">Signature</h3><p class="sig">' + esc(a.client) + '</p><p style="margin:0;font-size:14px;color:var(--ink-soft)">Signed ' + a.signedOn + ' · Photo ID on file · Copy emailed to the client and the shop</p>' +
+    '<div class="btn-row"><button type="button" class="btn primary" data-close>Done</button></div>';
+  $("releaseOverlay").classList.add("open");
+}
+function closeOverlays(){ document.querySelectorAll(".overlay").forEach(function(o){ o.classList.remove("open"); }); }
+document.querySelectorAll(".overlay").forEach(function(o){
+  o.addEventListener("click", function(e){ if (e.target === o) closeOverlays(); });
+});
+document.addEventListener("click", function(e){
+  if (e.target.closest("[data-close]")) closeOverlays();
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeOverlays(); closeMoreMenu(); } });
+</script>
+
+<script>
+"use strict";
+/* ================= Artist: Requests & Bids ================= */
+function viewRequests(){
+  var lockedNote = '<div class="locked-note"><span class="lock" aria-hidden="true">🔒</span><span><strong>Messaging locked.</strong> Messaging opens when this client books a consultation or appointment with you.</span></div>';
+  var cards = REQUESTS.map(function(r){
+    var st = bidState[r.id] || {};
+    var head = '<div class="req-top">' +
+      (r.img ? '<img src="' + r.img + '" alt="Reference photo for ' + esc(r.title) + '">' : '<span class="no-pic" aria-hidden="true">✎</span>') +
+      '<div class="req-main"><h3>' + esc(r.title) + '</h3>' +
+      '<p class="req-meta">' + esc(r.placement) + " · " + esc(r.size) + " · " + esc(r.color) + " · Received " + esc(r.when) + "</p>" +
+      (!r.img ? '<p style="margin-top:6px"><span class="flag neutral">No picture yet — client needs design help</span></p>' : "") +
+      '<p class="req-note">' + esc(r.note) + "</p></div></div>";
+    if (r.status === "closed"){
+      return '<article class="req-card">' + head + '<div class="closed-note">Closed — the client booked with a deposit, so this request is no longer open for bids.</div></article>';
+    }
+    if (st.sent){
+      return '<article class="req-card">' + head + '<div class="sent-note">' +
+        (st.mode === "bid" ? "Your bid is in: " + money(st.price) + " · " + esc(st.time) + ". The office sends it to the client — if they book with a deposit, it lands on your calendar."
+                            : "You asked to talk first. The office will set up a consultation" + (st.note ? " — your note: “" + esc(st.note) + "”" : "") + ".") +
+        "</div>" + lockedNote + "</article>";
+    }
+    return '<article class="req-card">' + head +
+      '<div class="req-actions"><button type="button" class="btn primary" data-bid="' + r.id + '">Bid on this request</button>' +
+      '<span style="font-size:13.5px;color:var(--ink-soft)">No client contact info here — bidding is blind. When they book with you, chat opens inside the booking — contact details stay with the office.</span></div>' + lockedNote +
+      '<form class="bid-form" id="bid-' + r.id + '">' +
+        '<div class="field"><label>How do you want to answer?</label><div class="seg">' +
+          '<button type="button" data-mode="bid" aria-pressed="true">Bid — price &amp; time</button>' +
+          '<button type="button" data-mode="talk" aria-pressed="false">Talk first / consultation</button></div></div>' +
+        '<div class="bid-fields"><div class="field-row">' +
+          '<div class="field"><label for="price-' + r.id + '">Your price ($)</label><input id="price-' + r.id + '" type="number" min="0" step="10" placeholder="e.g. 350"></div>' +
+          '<div class="field"><label for="time-' + r.id + '">Time needed</label><select id="time-' + r.id + '"><option>About 1 hour</option><option>About 1.5 hours</option><option>About 2 hours</option><option>About 2.5 hours</option><option>About 3 hours</option><option>About 4 hours</option><option>Multiple sessions</option></select></div>' +
+        "</div></div>" +
+        '<div class="field"><label for="note-' + r.id + '">Note to the client</label><textarea id="note-' + r.id + '" placeholder="Anything they should know — ideas, prep, timing…"></textarea></div>' +
+        '<div class="btn-row" style="margin-top:2px"><button type="submit" class="btn burg">Send to the office</button></div>' +
+      "</form></article>";
+  }).join("");
+  return '<div class="view-head"><h1>Requests &amp; Bids</h1><p>New tattoo requests open for bids. A request stays open while the client is deciding — it only closes when someone books with a deposit. There is no chat or contact option here: you reach a client only through your bid until they book a consultation or appointment with you.</p></div>' + cards;
+}
+function wireRequests(){
+  document.querySelectorAll("[data-bid]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = $("bid-" + b.getAttribute("data-bid"));
+      f.classList.toggle("open");
+    });
+  });
+  document.querySelectorAll(".bid-form").forEach(function(f){
+    var id = f.id.replace("bid-","");
+    var mode = "bid";
+    f.querySelectorAll("[data-mode]").forEach(function(mb){
+      mb.addEventListener("click", function(){
+        mode = mb.getAttribute("data-mode");
+        f.querySelectorAll("[data-mode]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === mb)); });
+        f.querySelector(".bid-fields").style.display = mode === "bid" ? "" : "none";
+      });
+    });
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      bidState[id] = { mode: mode, sent: true,
+        price: parseFloat(($("price-" + id) || {}).value) || 0,
+        time: ($("time-" + id) || {}).value || "",
+        note: ($("note-" + id) || {}).value || "" };
+      renderNav(); renderView();
+    });
+  });
+}
+
+/* ================= Artist: Payment Form ================= */
+var PAY_METHODS = ["Cash","Clover","Venmo","Gift Card","Deposit","Stripe"];
+var payLines = [ { method:"Cash", amount:"" } ];
+function payTotal(){ return payLines.reduce(function(s,l){ return s + (parseFloat(l.amount) || 0); }, 0); }
+function viewPayment(){
+  var lines = payLines.map(function(l, i){
+    var opts = PAY_METHODS.map(function(m){ return '<option' + (m === l.method ? " selected" : "") + ">" + m + "</option>"; }).join("");
+    return '<div class="pay-line"><select data-paymethod="' + i + '" aria-label="Payment method">' + opts + '</select>' +
+      '<input type="number" min="0" step="0.01" placeholder="0.00" data-payamount="' + i + '" value="' + esc(l.amount) + '" aria-label="Payment amount">' +
+      (payLines.length > 1 ? '<button type="button" class="rm" data-payrm="' + i + '" aria-label="Remove payment">✕</button>' : "") + "</div>";
+  }).join("");
+  var rec = recordedPayments.length ? '<div class="panel recorded"><h2>Recorded today</h2><ul class="recorded">' +
+    recordedPayments.map(function(p){ return "<li><strong>" + esc(p.client) + "</strong> — " + esc(p.service) + ", " + money(p.total) + " (" + esc(p.methods) + ")</li>"; }).join("") + "</ul></div>" : "";
+  return '<div class="view-head"><h1>Payment Form <span class="beta">Beta</span></h1>' +
+    "<p>The back-end form for settling up after a session — it lives here in the hub, not on the public site. The payments have to add up to the cost before it can be recorded, and recording feeds payroll.</p></div>" +
+    '<form class="panel" id="payForm">' +
+      '<div class="pay-grid">' +
+        '<div class="field"><label>Artist</label><input type="text" value="Luz" readonly></div>' +
+        '<div class="field"><label for="payClient">Client first name</label><input id="payClient" type="text" placeholder="e.g. Maya"></div>' +
+        '<div class="field"><label>Service</label><div class="seg" id="payService">' +
+          '<button type="button" data-svc="Tattoo" aria-pressed="true">Tattoo</button>' +
+          '<button type="button" data-svc="Piercing" aria-pressed="false">Piercing</button>' +
+          '<button type="button" data-svc="Deposit Forfeit" aria-pressed="false">Deposit Forfeit</button></div></div>' +
+        '<div class="field"><label for="payCost">Total cost of the service ($)</label><input id="payCost" type="number" min="0" step="0.01" placeholder="0.00"></div>' +
+      "</div>" +
+      '<div class="field" style="margin-top:4px"><label>Payments received</label><div id="payLines">' + lines + "</div>" +
+      '<button type="button" class="btn" id="addPayBtn">+ Add a payment</button></div>' +
+      '<div class="due-box owed" id="dueBox"><span class="lbl">Payment Due</span><span class="amt" id="dueAmt">$0.00</span><span class="hint" id="dueHint">Enter the total cost, then add the payments the client made.</span></div>' +
+      '<div class="btn-row"><button type="submit" class="btn burg" id="recordBtn" disabled>Record payment</button></div>' +
+    "</form>" + rec;
+}
+var payService = "Tattoo";
+function updateDue(){
+  var cost = parseFloat(($("payCost") || {}).value) || 0;
+  var paid = payTotal();
+  var due = Math.round((cost - paid) * 100) / 100;
+  var box = $("dueBox"), amt = $("dueAmt"), hint = $("dueHint"), btn = $("recordBtn");
+  if (!box) return;
+  amt.textContent = "$" + Math.abs(due).toFixed(2);
+  box.className = "due-box " + (cost === 0 ? "owed" : due > 0 ? "owed" : due < 0 ? "over" : "balanced");
+  if (cost === 0){ hint.textContent = "Enter the total cost, then add the payments the client made."; }
+  else if (due > 0){ hint.textContent = money(paid) + " collected so far — " + "$" + due.toFixed(2) + " still due before this can be recorded."; }
+  else if (due < 0){ hint.textContent = "Payments are " + "$" + Math.abs(due).toFixed(2) + " over the cost — check the amounts."; }
+  else { hint.textContent = "Balanced. The payments add up to the full cost."; }
+  btn.disabled = !(cost > 0 && due === 0);
+}
+function wirePayment(){
+  payService = "Tattoo";
+  document.querySelectorAll("#payService [data-svc]").forEach(function(b){
+    b.addEventListener("click", function(){
+      payService = b.getAttribute("data-svc");
+      document.querySelectorAll("#payService [data-svc]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+  function sync(){
+    document.querySelectorAll("[data-paymethod]").forEach(function(s){ payLines[+s.getAttribute("data-paymethod")].method = s.value; });
+    document.querySelectorAll("[data-payamount]").forEach(function(s){ payLines[+s.getAttribute("data-payamount")].amount = s.value; });
+  }
+  document.querySelectorAll("[data-paymethod],[data-payamount]").forEach(function(el){
+    el.addEventListener("input", function(){ sync(); updateDue(); });
+    el.addEventListener("change", function(){ sync(); updateDue(); });
+  });
+  document.querySelectorAll("[data-payrm]").forEach(function(b){
+    b.addEventListener("click", function(){ sync(); payLines.splice(+b.getAttribute("data-payrm"), 1); renderView(); });
+  });
+  $("addPayBtn").addEventListener("click", function(){ sync(); payLines.push({ method:"Cash", amount:"" }); renderView(); });
+  $("payCost").addEventListener("input", updateDue);
+  $("payForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var cost = parseFloat($("payCost").value) || 0;
+    recordedPayments.push({ client: $("payClient").value.trim() || "Client", service: payService, total: cost,
+      methods: payLines.filter(function(l){ return parseFloat(l.amount) > 0; }).map(function(l){ return l.method; }).join(" + ") });
+    payLines = [ { method:"Cash", amount:"" } ];
+    renderView();
+  });
+  updateDue();
+}
+
+/* ================= Artist: Touch-Ups ================= */
+function viewTouchups(){
+  var cards = TOUCHUPS.map(function(t){
+    var body = t.status === "pending" ?
+      '<form class="tu-form" id="tu-' + t.id + '" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">' +
+        '<div class="field"><label>Healed check</label><div class="seg">' +
+          '<button type="button" data-healed="yes" aria-pressed="true">Fully healed — ready</button>' +
+          '<button type="button" data-healed="no" aria-pressed="false">Needs more heal time</button></div></div>' +
+        '<div class="field"><label for="tutime-' + t.id + '">Time needed for the touch-up</label><select id="tutime-' + t.id + '"><option>About 15 minutes</option><option>About 30 minutes</option><option>About 45 minutes</option><option>About 1 hour</option></select></div>' +
+        '<div class="field"><label for="tunote-' + t.id + '">Note to the client</label><textarea id="tunote-' + t.id + '" placeholder="Optional — anything they should know before booking"></textarea></div>' +
+        '<div class="btn-row" style="margin-top:2px"><button type="submit" class="btn burg">Send response</button></div></form>'
+      : '<div class="sent-note">Response sent — ' + (t.healed === "yes" ? "confirmed healed, " + esc(t.timeNeeded) + " needed. The office will book it in." : "asked for more heal time before booking.") + "</div>";
+    return '<article class="tu-card"><div class="req-top"><img src="' + t.img + '" alt="Photo of the healed piece: ' + esc(t.piece) + '">' +
+      '<div class="req-main"><h3>' + esc(t.piece) + '</h3><p class="req-meta">' + esc(t.client) + " · Tattooed " + t.done + '</p>' +
+      '<p class="req-note">“' + esc(t.note) + '”</p></div></div>' + body + "</article>";
+  }).join("");
+  return '<div class="view-head"><h1>Touch-Ups</h1><p>Touch-up requests for your healed work. Confirm the piece is healed, say how long you need, and the office books it — the client never has to re-enter anything.</p></div>' + cards;
+}
+function wireTouchups(){
+  document.querySelectorAll(".tu-form").forEach(function(f){
+    var healed = "yes";
+    f.querySelectorAll("[data-healed]").forEach(function(b){
+      b.addEventListener("click", function(){
+        healed = b.getAttribute("data-healed");
+        f.querySelectorAll("[data-healed]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      });
+    });
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var id = f.id.replace("tu-","");
+      var t = TOUCHUPS.filter(function(x){ return x.id === id; })[0];
+      t.status = "done"; t.healed = healed; t.timeNeeded = $("tutime-" + id).value;
+      renderNav(); renderView();
+    });
+  });
+}
+
+/* ================= Artist: My Page ================= */
+function viewMyPage(){
+  var gallery = ["luz-1","luz-2","luz-3","luz-4","luz-5","luz-6"].map(function(p, i){
+    return '<img src="assets/work/' + p + '.jpg" alt="Tattoo work by Luz, piece ' + (i + 1) + '">';
+  }).join("");
+  return '<div class="view-head"><h1>My Page</h1><p>This is how your page looks on the public website. The office keeps pages up to date — send them new healed photos or a bio change and they\'ll post it.</p></div>' +
+    '<section class="panel"><div class="page-preview-head"><img src="assets/portraits/luz.jpg" alt="Portrait of Luz">' +
+      '<div><h2 style="font-size:27px">Luz</h2><span class="tagline">' + TAGLINES.Luz + '</span>' +
+      '<div class="chips">' + LUZ_STYLES.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("") + '<span class="chip">Text consultations only</span></div></div></div>' +
+      '<p style="margin:16px 0 0">' + LUZ_BIO + "</p>" +
+      '<h3 class="sec" style="font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);margin:20px 0 0">Gallery — work photos</h3>' +
+      '<div class="gallery">' + gallery + "</div>" +
+      '<p class="foot-note">Your portrait sits at the top of your page so clients can recognize you when they come in. The gallery stays work-only.</p></section>';
+}
+
+/* ================= Artist: My Earnings ================= */
+function earningsForms(){
+  var session = recordedPayments.map(function(p, i){
+    return { id:"sess" + i, day:0, dateLabel:"Mon, Dec 7", client:p.client, service:p.service,
+      piece:"Submitted from the Payment Form", cost:p.total, tip:0,
+      methods:p.methods, submitted:"Just now · this session" };
+  });
+  return session.concat(EARNINGS_FORMS);
+}
+function formTotal(f){ return f.cost + f.tip; }
+function viewEarnings(){
+  var forms = earningsForms();
+  var total = forms.reduce(function(s, f){ return s + formTotal(f); }, 0);
+  var tips = forms.reduce(function(s, f){ return s + f.tip; }, 0);
+  var diff = total - EARNINGS_LAST_WEEK.total;
+  var diffText = diff === 0 ? "Even with last week" :
+    (diff > 0 ? money(diff) + " ahead of last week" : money(Math.abs(diff)) + " behind last week");
+  var dayRows = "", maxDay = 0, dayTotals = [];
+  for (var d = 0; d < 7; d++){
+    var dt = forms.filter(function(f){ return f.day === d; }).reduce(function(s, f){ return s + formTotal(f); }, 0);
+    dayTotals.push(dt); if (dt > maxDay) maxDay = dt;
+  }
+  for (var i = 0; i < 7; i++){
+    var count = forms.filter(function(f){ return f.day === i; }).length;
+    dayRows += '<div class="earn-day"><span class="dl">' + DAYS[i][0] + " " + DAYS[i][1] +
+      (i === 6 ? '<span class="dc">Payroll runs</span>' : '<span class="dc">' + count + (count === 1 ? " form" : " forms") + "</span>") + '</span>' +
+      '<span class="earn-track" aria-hidden="true"><span class="earn-fill" style="display:block;width:' + (maxDay ? Math.round(dayTotals[i] / maxDay * 100) : 0) + '%"></span></span>' +
+      '<span class="da">' + (dayTotals[i] ? money(dayTotals[i]) : "—") + "</span></div>";
+  }
+  var formRows = forms.map(function(f){
+    return '<button type="button" class="appt-row" data-earn="' + f.id + '">' +
+      '<span class="appt-time">' + f.dateLabel + '</span>' +
+      '<span class="appt-main"><span class="appt-title">' + esc(f.piece) + '</span><br>' +
+      '<span class="appt-meta">' + esc(f.client) + " · " + esc(f.service) + " · Cost " + money(f.cost) + " · Tip " + money(f.tip) + '</span></span>' +
+      '<span class="earn-amt">' + money(formTotal(f)) + "</span></button>";
+  }).join("");
+  return '<div class="view-head"><h1>My Earnings</h1>' +
+    "<p>Your pay, built from the payment forms you've submitted — nothing else feeds it. The payroll week runs Monday to Sunday and payroll is run on Sunday. You only ever see your own numbers here.</p></div>" +
+    '<div class="stat-grid">' +
+      '<div class="stat"><span class="k">This week · Dec 7 – 13</span><div class="v">' + money(total) + '</div><div class="d">Payroll runs Sunday, Dec 13</div></div>' +
+      '<div class="stat"><span class="k">Forms submitted</span><div class="v">' + forms.length + '</div><div class="d">Including ' + money(tips) + ' in tips</div></div>' +
+      '<div class="stat"><span class="k">Last week · ' + EARNINGS_LAST_WEEK.label + '</span><div class="v">' + money(EARNINGS_LAST_WEEK.total) + '</div><div class="d">' + EARNINGS_LAST_WEEK.forms + " forms · " + diffText + '</div></div>' +
+    "</div>" +
+    '<section class="panel"><h2>By day</h2><p class="sub">What you\'ve collected each day this week, from your submitted forms.</p>' + dayRows + "</section>" +
+    '<section class="panel"><h2>Payment forms you submitted</h2><p class="sub">Tap a form to see it exactly as you submitted it.</p>' + formRows + "</section>" +
+    '<p class="foot-note">These are the same numbers the office sees for you in Payroll — what you submit is what payroll pays from. If a session is missing here, its form hasn\'t been submitted yet: send it from Payment Form and it appears in both places.</p>';
+}
+function openEarning(id){
+  var f = earningsForms().filter(function(x){ return x.id === id; })[0];
+  if (!f) return;
+  showFormDetail(f, "Luz");
+}
+/* Shared by My Earnings and the office Payroll drill-down — the same form, both sides. */
+function showFormDetail(f, artistName){
+  $("earnSheet").innerHTML =
+    '<div class="sheet-head"><h2 id="earnTitle">Payment Form — as submitted</h2><button type="button" class="x-btn" data-close aria-label="Close">✕</button></div>' +
+    "<p style=\"margin:2px 0 0;color:var(--ink-soft)\">Submitted " + esc(f.submitted) + " · Shown exactly as submitted — this is the record payroll pays from.</p>" +
+    '<h3 class="sec">Session</h3><dl class="kv">' +
+    "<dt>Artist</dt><dd>" + esc(artistName) + "</dd>" +
+    "<dt>Client</dt><dd>" + esc(f.client) + "</dd>" +
+    "<dt>Service</dt><dd>" + esc(f.service) + "</dd>" +
+    "<dt>Piece</dt><dd>" + esc(f.piece) + "</dd></dl>" +
+    '<h3 class="sec">Amounts</h3><dl class="kv">' +
+    "<dt>Cost</dt><dd>" + money(f.cost) + "</dd>" +
+    "<dt>Tip</dt><dd>" + money(f.tip) + "</dd>" +
+    "<dt>Total</dt><dd>" + money(formTotal(f)) + "</dd>" +
+    "<dt>Paid by</dt><dd>" + esc(f.methods) + "</dd></dl>" +
+    '<div class="btn-row"><button type="button" class="btn primary" data-close>Done</button></div>';
+  $("earnOverlay").classList.add("open");
+}
+function wireEarnings(){
+  document.querySelectorAll("[data-earn]").forEach(function(b){
+    b.addEventListener("click", function(){ openEarning(b.getAttribute("data-earn")); });
+  });
+}
+
+/* ================= Office views ================= */
+function msgListHTML(threads, activeId, attr){
+  return threads.map(function(t){
+    var last = t.messages[t.messages.length - 1];
+    var who = t.artist ? (role === "artist" ? "" : " · with " + t.artist) : (role === "office" ? " · Office" : "");
+    return '<button type="button" class="msg-row" ' + attr + '="' + t.id + '"' + (t.id === activeId ? ' aria-current="true"' : "") + ">" +
+      '<span class="msg-avatar" aria-hidden="true">' + esc(t.name.charAt(0)) + '</span>' +
+      '<span class="msg-main"><span class="msg-top"><span class="msg-name">' + esc(t.name) + '</span><span class="msg-time">' + esc(t.time) + '</span></span>' +
+      '<span class="msg-topic">' + esc(t.topic) + who + '</span>' +
+      '<span class="msg-preview">' + esc(last.text) + "</span></span>" +
+      (t.unread ? '<span class="unread-dot" aria-label="' + t.unread + ' unread">' + t.unread + "</span>" : "") +
+      "</button>";
+  }).join("");
+}
+function msgPanelHTML(thread){
+  var outLabel = thread.artist ? thread.artist : "Shop";
+  var bubbles = thread.messages.map(function(m){
+    var who = m.from === "client" ? esc(thread.name) : (m.from === "office" ? "Office" : outLabel);
+    return '<div class="bubble ' + (m.from === "client" ? "in" : "out") + '">' + esc(m.text) + '<span class="mtime">' + who + " · " + esc(m.time) + "</span></div>";
+  }).join("");
+  var sub = esc(thread.topic) + (thread.artist ? (role === "artist" ? " · Your booked client" : " · " + thread.artist + " ↔ client") : " · Office") + " · Text thread";
+  return '<section class="panel thread-panel" aria-label="Open text conversation">' +
+    '<div class="thread-head"><span class="msg-avatar" aria-hidden="true">' + esc(thread.name.charAt(0)) + '</span>' +
+      '<div><h2>' + esc(thread.name) + '</h2><p class="sub">' + sub + '</p></div>' +
+      (thread.unread ? '<span class="flag neutral">' + thread.unread + ' unread</span>' : '<span class="flag ok">Read</span>') + "</div>" +
+    (thread.context ? '<div class="thread-context"><span class="ctx-k">Attached to</span>' + esc(thread.context) + "</div>" : "") +
+    '<div class="bubbles">' + bubbles + "</div>" +
+    '<form class="reply-box" id="msgReplyForm"><label class="field" style="flex:1;margin:0"><span style="display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px">Reply by text</span>' +
+      '<textarea id="msgReplyText" placeholder="Type a reply to ' + esc(thread.name) + '…"></textarea></label>' +
+      '<button type="submit" class="btn burg">Add reply</button></form>' +
+    (thread.artist ? '<p class="foot-note" style="padding:0 20px 6px;margin:0">' + esc(thread.name) + ' sees these as regular texts from the shop number, (385) 645-4072 — ' + (role === "artist" ? "your" : thread.artist + "'s") + ' personal number is never exposed, and the thread stays on the project record where the office can see it.</p>' : "") +
+    '<p class="foot-note" style="padding:0 20px 16px;margin:0">Preview only — replies stay in this demo and are not sent.</p>' +
+  "</section>";
+}
+/* Opening a thread lands at the newest message, with the reply box right there. */
+function scrollThreadToBottom(){
+  requestAnimationFrame(function(){
+    var form = $("msgReplyForm");
+    if (form) form.scrollIntoView({ block:"end" });
+    else {
+      var bubbles = document.querySelector(".thread-panel .bubbles");
+      if (bubbles && bubbles.lastElementChild) bubbles.lastElementChild.scrollIntoView({ block:"end" });
+    }
+  });
+}
+function viewMessages(){
+  var thread = activeMessageThread();
+  return '<div class="view-head"><h1>Messages</h1><p>The shop\'s text-message inbox — the first stop when the office sits down. Office and artist threads are all here; sample conversations are shown in this preview.</p></div>' +
+    '<div class="msg-layout">' +
+      '<section class="panel msg-list" aria-label="Text conversations">' + msgListHTML(allOfficeThreads(), thread.id, "data-thread") + "</section>" +
+      msgPanelHTML(thread) +
+    "</div>";
+}
+function wireMessages(){
+  document.querySelectorAll("[data-thread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      activeThread = b.getAttribute("data-thread");
+      var t = activeMessageThread();
+      if (t) t.unread = 0;
+      renderNav(); renderView();
+    });
+  });
+  var form = $("msgReplyForm");
+  if (form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = $("msgReplyText").value.trim();
+    if (!text) return;
+    var t = activeMessageThread();
+    t.messages.push({ from: (t.artist ? "office" : "shop"), text:text, time:"Now" });
+    t.time = "Now";
+    renderNav(); renderView();
+  });
+}
+
+/* ================= Artist: Messages ================= */
+function viewArtistMessages(){
+  var thread = activeArtistMessageThread();
+  return '<div class="view-head"><h1>Messages</h1><p>Text threads with your own booked clients only — chat opens when a client books a consultation (including a text consultation) or an appointment with you, so no client gets messages from artists they haven\'t booked with. Each thread is attached to its appointment or project, and the same thread is inside that appointment on your calendar — this is just the across-clients view of it. You never need a client\'s phone or email: chat is the only channel, clients text the one shop number, the system routes replies to you, your personal number is never exposed, and the office can see every thread.</p></div>' +
+    '<div class="msg-layout">' +
+      '<section class="panel msg-list" aria-label="Your client text conversations">' + msgListHTML(ARTIST_THREADS, thread.id, "data-athread") + "</section>" +
+      msgPanelHTML(thread) +
+    "</div>";
+}
+function wireArtistMessages(){
+  document.querySelectorAll("[data-athread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      activeArtistThread = b.getAttribute("data-athread");
+      var t = activeArtistMessageThread();
+      if (t) t.unread = 0;
+      renderNav(); renderView();
+    });
+  });
+  var form = $("msgReplyForm");
+  if (form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = $("msgReplyText").value.trim();
+    if (!text) return;
+    var t = activeArtistMessageThread();
+    t.messages.push({ from:"shop", text:text, time:"Now" });
+    t.time = "Now";
+    renderNav(); renderView();
+  });
+}
+var oCalFilter = ARTIST_NAMES.slice(); /* office calendar: artists currently shown (all by default) */
+var oCalFilterOpen = false;
+function officeApptsForDate(d){
+  if (!calSameDay(d, CAL_TODAY)) return [];
+  return TODAY_ALL.filter(function(r){ return oCalFilter.indexOf(r.artist) >= 0; }).slice().sort(function(x, y){ return calParseTime(x.time) - calParseTime(y.time); });
+}
+function officeFilterAll(){ return oCalFilter.length === ARTIST_NAMES.length; }
+function officeFilterLabel(){
+  if (officeFilterAll()) return "All Artists";
+  if (!oCalFilter.length) return "No artists selected";
+  return oCalFilter.join(", ");
+}
+function officeFilterHTML(){
+  var btnLabel = officeFilterAll() ? "All artists" :
+    (!oCalFilter.length ? "None" : (oCalFilter.length <= 2 ? oCalFilter.join(", ") : oCalFilter.length + " artists"));
+  var opts = ARTIST_NAMES.map(function(n){
+    return '<label class="cal-filter-opt"><input type="checkbox" data-cal-artist="' + n + '"' + (oCalFilter.indexOf(n) >= 0 ? " checked" : "") + "><span>" + n + "</span></label>";
+  }).join("");
+  return '<div class="cal-filter"><button type="button" class="btn cal-filter-btn" id="oCalFilterBtn" aria-haspopup="true" aria-expanded="' + String(oCalFilterOpen) + '">Artists: <strong>' + esc(btnLabel) + '</strong> <span class="caret" aria-hidden="true">▾</span></button>' +
+    '<div class="cal-filter-panel" id="oCalFilterPanel" role="group" aria-label="Choose which artists\' calendars to show"' + (oCalFilterOpen ? "" : " hidden") + ">" +
+    '<p class="cal-filter-hint">Show calendars for</p>' + opts +
+    '<div class="cal-filter-actions"><button type="button" class="btn" id="oCalFilterAll">Show all artists</button>' +
+    '<button type="button" class="btn" id="oCalFilterNone">Hide all artists</button></div>' +
+    "</div></div>";
+}
+function officeDayPanel(d){
+  var list = officeApptsForDate(d);
+  var rows = list.map(function(r){
+    return "<tr><td><strong>" + r.time + "</strong></td><td>" + r.artist + "</td><td>" + esc(r.client) + "</td><td>" + esc(r.title) + "</td><td>" +
+      (r.release === "signed" ? '<span class="flag ok">Release: Signed</span>' : '<span class="flag bad">⚠ Release not signed</span>') + "</td></tr>";
+  }).join("");
+  var table = list.length ? '<div class="table-scroll"><table><thead><tr><th>Time</th><th>Artist</th><th>Client</th><th>Appointment</th><th>Release</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+    : '<p class="cal-empty" style="font-size:14.5px;margin:4px 0 2px">No appointments on this day.</p>';
+  var scopeTxt = officeFilterAll() ? "Every station, one calendar" : "Showing " + esc(officeFilterLabel());
+  return '<section class="panel"><h2>' + esc(calFmtDay(d)) + '</h2><p class="sub">' + scopeTxt + ' · ' + list.length + (list.length === 1 ? " appointment" : " appointments") + ' on the books.</p>' + table +
+    '<p class="foot-note">Unsigned releases are flagged here and on each artist\'s own calendar until they\'re signed.</p></section>';
+}
+function viewOfficeToday(){
+  var head = '<div class="view-head"><h1>Office Calendar — ' + esc(officeFilterLabel()) + '</h1><p>Every station, one calendar — the same Day / Week / Month switcher as the artist calendar. Use the artist selector to show one calendar, a few, or all of them.</p></div>' +
+    calToolbarHTML("office", oCalMode, oCalCursor) + officeFilterHTML();
+  if (!oCalFilter.length) return head + '<section class="panel"><p style="font-size:15px;margin:4px 0 2px">No calendars selected — open the Artists dropdown and pick who to show.</p><p class="foot-note">Tip: Hide all, then check one artist to see only their calendar; Show all brings everyone back.</p></section>';
+  if (oCalMode === "day") return head + officeDayPanel(oCalCursor);
+  if (oCalMode === "month"){
+    return head + calMonthGridHTML("office", oCalCursor, oCalCursor, function(d){
+      var l = officeApptsForDate(d);
+      return { count: l.length, unsigned: l.filter(function(r){ return r.release === "unsigned"; }).length };
+    }) + '<p class="foot-note">Tap a day to open it. Dots mark appointments — a red dot (and ⚠ count) means an unsigned release that day.</p>';
+  }
+  var mon = calMondayOf(oCalCursor);
+  var days = "";
+  for (var i = 0; i < 7; i++){
+    (function(d){
+      var list = officeApptsForDate(d);
+      var blocks = list.length ? list.map(function(r){
+        return '<div class="cal-appt' + (r.release === "unsigned" ? " unsigned" : "") + '" style="cursor:default">' +
+          '<span class="t">' + r.time + '</span><br><span class="n">' + esc(r.client) + '</span><br>' +
+          '<span class="s">' + esc(r.artist) + " · " + esc(r.title) + "</span>" +
+          (r.release === "unsigned" ? '<br><span class="flag bad" style="margin-top:5px">⚠ Release not signed</span>' : '<br><span class="flag ok" style="margin-top:5px">Release: Signed</span>') +
+          "</div>";
+      }).join("") : '<p class="cal-empty">No appointments</p>';
+      days += '<div class="cal-day' + (calSameDay(d, CAL_TODAY) ? " today" : "") + (calSameDay(d, oCalCursor) ? " selected" : "") + '">' +
+        '<button type="button" class="cal-day-head" data-cal-goto="' + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + '" data-cal-scope="office" aria-label="Open ' + calFmtDay(d) + ' in Day view"><h3>' + DAY_SHORT[d.getDay()] + '</h3><span class="dnum">' + d.getDate() + "</span>" +
+        (calSameDay(d, CAL_TODAY) ? ' <span class="today-tag">Today</span>' : "") + "</button>" + blocks + "</div>";
+    })(calAddDays(mon, i));
+  }
+  return head + '<div class="cal-week">' + days + "</div>" +
+    '<p class="foot-note">Tap a day\'s date to jump to its Day view.</p>';
+}
+function wireOfficeToday(){
+  wireCalControls("office",
+    function(){ return { mode: oCalMode, cursor: oCalCursor }; },
+    function(s){ oCalMode = s.mode; oCalCursor = s.cursor; });
+  var fb = $("oCalFilterBtn");
+  if (fb) fb.addEventListener("click", function(e){ e.stopPropagation(); oCalFilterOpen = !oCalFilterOpen; renderView(); });
+  document.querySelectorAll("[data-cal-artist]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var n = cb.getAttribute("data-cal-artist");
+      if (cb.checked){ if (oCalFilter.indexOf(n) < 0) oCalFilter.push(n); }
+      else { oCalFilter = oCalFilter.filter(function(x){ return x !== n; }); }
+      oCalFilter = ARTIST_NAMES.filter(function(x){ return oCalFilter.indexOf(x) >= 0; });
+      oCalFilterOpen = true;
+      renderView();
+    });
+  });
+  var fa = $("oCalFilterAll");
+  if (fa) fa.addEventListener("click", function(){ oCalFilter = ARTIST_NAMES.slice(); oCalFilterOpen = true; renderView(); });
+  var fn = $("oCalFilterNone");
+  if (fn) fn.addEventListener("click", function(){ oCalFilter = []; oCalFilterOpen = true; renderView(); });
+}
+document.addEventListener("click", function(e){
+  if (oCalFilterOpen && !e.target.closest(".cal-filter")){
+    oCalFilterOpen = false;
+    var p = $("oCalFilterPanel"); if (p) p.hidden = true;
+    var b = $("oCalFilterBtn"); if (b) b.setAttribute("aria-expanded", "false");
+  }
+});
+function viewPipeline(){
+  var cols = Object.keys(PIPELINE).map(function(k){
+    return '<div class="pipe-col"><h3>' + k + " (" + PIPELINE[k].length + ")</h3>" +
+      PIPELINE[k].map(function(it){ return '<div class="pipe-item"><span class="t">' + esc(it.t) + '</span><br><span class="s">' + esc(it.s) + "</span></div>"; }).join("") + "</div>";
+  }).join("");
+  return '<div class="view-head"><h1>Requests Pipeline</h1><p>Every estimate request, from new to booked. A request stays open for bids while a client is deciding — even if they book a consultation — and closes only when a deposit is paid.</p></div>' +
+    '<div class="pipe">' + cols + "</div>";
+}
+function viewReleases(){
+  function row(r){
+    return '<button type="button" class="appt-row" data-release="' + r.id + '">' +
+      '<span class="appt-time">' + esc(r.rowWhen) + '</span>' +
+      '<span class="appt-main"><span class="appt-title">' + esc(r.appt) + '</span><br>' +
+      '<span class="appt-meta">' + esc(r.client) + " · with " + esc(r.artist) + (r.status === "signed" ? " · Signed " + esc(r.signedOn) : "") + '</span></span>' +
+      (r.status === "signed" ? '<span class="flag ok">Release: Signed</span>' : '<span class="flag bad">⚠ Not signed</span>') + "</button>";
+  }
+  var unsigned = RELEASE_RECORDS.filter(function(r){ return r.status === "unsigned"; });
+  var signed = RELEASE_RECORDS.filter(function(r){ return r.status === "signed"; });
+  return '<div class="view-head"><h1>Releases</h1><p>Every release for upcoming appointments — tap one to open it. A signed release opens with its PDF and the photo ID on file; an outstanding one opens with the option to re-send the link.</p></div>' +
+    '<section class="panel"><h2>Outstanding — not signed yet</h2><p class="sub">These appointments can\'t start until the release is signed. The artist can also re-send the link from the appointment, or the client can sign on the shop tablet at check-in.</p>' +
+    unsigned.map(row).join("") + "</section>" +
+    '<section class="panel"><h2>Signed — on file</h2><p class="sub">Signed copies filed with the office — each PDF carries the client\'s photo ID image and signature image, sized to the page.</p>' +
+    signed.map(row).join("") + "</section>";
+}
+function openReleaseRecord(id){
+  var r = RELEASE_RECORDS.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  var body = "";
+  if (r.status === "signed"){
+    body = '<h3 class="sec">Status</h3><p style="margin:0"><span class="flag ok">Release: Signed</span></p>' +
+      '<p style="margin:8px 0 0;font-size:14.5px">Signed ' + esc(r.signedOn) + '. The signed copy — with the client\'s photo ID and signature on the PDF — is on file with the office, and a copy was emailed to the client and the shop.</p>' +
+      '<h3 class="sec">Signature</h3><p class="sig">' + esc(r.client) + '</p>' +
+      '<div class="btn-row"><button type="button" class="btn primary" id="relPdfBtn" aria-expanded="false">View release PDF</button>' +
+      '<button type="button" class="btn" id="relIdBtn" aria-expanded="false">View photo ID on file</button></div>' +
+      '<div class="pdf-ph" id="relPdfPh" hidden><span class="ph-t">Release PDF — preview</span>' +
+      '<p style="margin:6px 0 0;font-size:14.5px">Demo placeholder for the filed PDF: the Manor release form for ' + esc(r.client) + ' with ' + esc(r.artist) + ' — the signed acknowledgment, the client\'s photo ID image, and their signature image, sized to the page. Signed ' + esc(r.signedOn) + '.</p></div>' +
+      '<div class="id-card" id="relIdPh" hidden><span class="id-h">Photo ID on file — demo placeholder</span>' +
+      '<div class="id-photo">ID photo<br>on file</div>' +
+      '<dl class="kv" style="grid-template-columns:86px 1fr"><dt>Name</dt><dd>' + esc(r.client) + '</dd><dt>ID</dt><dd>Utah driver license · on file</dd><dt>Checked</dt><dd>At signing · ' + esc(r.signedOn) + '</dd></dl></div>';
+  } else {
+    body = '<h3 class="sec">Status</h3><p style="margin:0"><span class="flag bad">⚠ Release not signed</span></p>' +
+      '<p style="margin:8px 0 0;font-size:14.5px">This appointment cannot start until the release is signed. The client got the link with their booking confirmation — re-send it here, or they can sign on the shop tablet when they arrive.</p>' +
+      '<div class="btn-row"><button type="button" class="btn burg" id="relResendBtn">Resend release link</button></div>' +
+      '<p id="relResendNote" style="display:none;font-weight:700;color:var(--good)">Release link re-sent to ' + esc(r.client) + ' by text.</p>';
+  }
+  if (r.apptId){
+    body += '<div class="btn-row"><button type="button" class="btn" id="relOpenAppt">Open the appointment</button></div>';
+  }
+  $("releaseSheet").innerHTML =
+    '<div class="sheet-head"><h2 id="relTitle">Release — ' + esc(r.client) + '</h2><button type="button" class="x-btn" data-close aria-label="Close">✕</button></div>' +
+    "<p style=\"margin:2px 0 0;color:var(--ink-soft)\">The Manor Tattoo SLC · the release form for this appointment</p>" +
+    '<h3 class="sec">Appointment</h3><dl class="kv">' +
+    "<dt>Client</dt><dd>" + esc(r.client) + "</dd>" +
+    "<dt>Artist</dt><dd>" + esc(r.artist) + "</dd>" +
+    "<dt>Appointment</dt><dd>" + esc(r.appt) + "</dd>" +
+    "<dt>When</dt><dd>" + esc(r.whenLabel) + "</dd></dl>" + body +
+    '<div class="btn-row"><button type="button" class="btn" data-close>Close</button></div>';
+  $("releaseOverlay").classList.add("open");
+  var pb = $("relPdfBtn");
+  if (pb) pb.addEventListener("click", function(){ var p = $("relPdfPh"); p.hidden = !p.hidden; pb.setAttribute("aria-expanded", String(!p.hidden)); });
+  var ib = $("relIdBtn");
+  if (ib) ib.addEventListener("click", function(){ var p = $("relIdPh"); p.hidden = !p.hidden; ib.setAttribute("aria-expanded", String(!p.hidden)); });
+  var rb = $("relResendBtn");
+  if (rb) rb.addEventListener("click", function(){ rb.disabled = true; rb.textContent = "Link sent"; $("relResendNote").style.display = "block"; });
+  var oa = $("relOpenAppt");
+  if (oa) oa.addEventListener("click", function(){ $("releaseOverlay").classList.remove("open"); openJob(r.apptId); });
+}
+function wireReleases(){
+  document.querySelectorAll("[data-release]").forEach(function(b){
+    b.addEventListener("click", function(){ openReleaseRecord(b.getAttribute("data-release")); });
+  });
+}
+var payrollArtist = null; /* office payroll: artist whose forms are open, or null for the summary */
+function payrollFormsFor(artist){
+  if (artist === "Luz") return earningsForms();
+  return PAYROLL_FORMS[artist] || [];
+}
+function viewPayroll(){
+  if (payrollArtist) return viewPayrollArtist(payrollArtist);
+  var total = PAYROLL.reduce(function(s,p){ return s + p.collected; }, 0);
+  var rows = PAYROLL.map(function(p){
+    return '<tr class="row-link" data-partist="' + p.artist + '" tabindex="0" title="See ' + p.artist + '\'s payment forms"><td><strong>' + p.artist + '</strong></td><td>' + p.payments + ' payments</td><td><strong>' + money(p.collected) + '</strong></td><td style="text-align:right;color:var(--gold-deep);font-weight:700;white-space:nowrap">Forms ›</td></tr>';
+  }).join("");
+  return '<div class="view-head"><h1>Payroll Summary</h1><p>Week of December 7 – 13, 2026 · collected through the payment form. Payroll runs Sunday. Tap an artist to open their individual payment-form submissions for the week.</p></div>' +
+    '<section class="panel"><div class="table-scroll"><table><thead><tr><th>Artist</th><th>Payments recorded</th><th>Collected this week</th><th></th></tr></thead><tbody>' + rows +
+    '<tr><td><strong>Shop total</strong></td><td></td><td><strong>' + money(total) + "</strong></td><td></td></tr></tbody></table></div>" +
+    '<p class="foot-note">Fabio works independently and is not on shop payroll, so he doesn\'t appear here. Gift card redemptions are checked against the gift-card ledger before payroll is finalized.</p></section>';
+}
+function viewPayrollArtist(artist){
+  var forms = payrollFormsFor(artist);
+  var total = forms.reduce(function(s, f){ return s + formTotal(f); }, 0);
+  var tips = forms.reduce(function(s, f){ return s + f.tip; }, 0);
+  var formRows = forms.map(function(f){
+    return '<button type="button" class="appt-row" data-pform="' + f.id + '">' +
+      '<span class="appt-time">' + f.dateLabel + '</span>' +
+      '<span class="appt-main"><span class="appt-title">' + esc(f.piece) + '</span><br>' +
+      '<span class="appt-meta">' + esc(f.client) + " · " + esc(f.service) + " · Cost " + money(f.cost) + " · Tip " + money(f.tip) + '</span></span>' +
+      '<span class="earn-amt">' + money(formTotal(f)) + "</span></button>";
+  }).join("");
+  return '<div class="view-head"><button type="button" class="btn" id="payrollBack" style="margin-bottom:12px">‹ All artists</button>' +
+    '<h1>Payroll — ' + esc(artist) + '</h1>' +
+    "<p>Every payment form " + esc(artist) + " submitted this week — the same forms and the same totals " + esc(artist) + " sees in My Earnings. Tap a form to see it exactly as submitted.</p></div>" +
+    '<div class="stat-grid">' +
+      '<div class="stat"><span class="k">Collected this week · Dec 7 – 13</span><div class="v">' + money(total) + '</div><div class="d">Payroll runs Sunday, Dec 13</div></div>' +
+      '<div class="stat"><span class="k">Forms submitted</span><div class="v">' + forms.length + '</div><div class="d">Including ' + money(tips) + ' in tips</div></div>' +
+    "</div>" +
+    '<section class="panel"><h2>Payment forms — ' + esc(artist) + '</h2><p class="sub">Tap a form to see it exactly as submitted.</p>' + formRows + "</section>";
+}
+function openPayrollForm(id){
+  var f = payrollFormsFor(payrollArtist).filter(function(x){ return x.id === id; })[0];
+  if (f) showFormDetail(f, payrollArtist);
+}
+function wirePayroll(){
+  document.querySelectorAll("[data-partist]").forEach(function(r){
+    function open(){ payrollArtist = r.getAttribute("data-partist"); renderView(); window.scrollTo(0,0); }
+    r.addEventListener("click", open);
+    r.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+  });
+  var back = $("payrollBack");
+  if (back) back.addEventListener("click", function(){ payrollArtist = null; renderView(); window.scrollTo(0,0); });
+  document.querySelectorAll("[data-pform]").forEach(function(b){
+    b.addEventListener("click", function(){ openPayrollForm(b.getAttribute("data-pform")); });
+  });
+}
+function viewContent(){
+  var artists = ARTIST_NAMES.map(function(n){
+    var hasPortrait = n !== "Tyco";
+    return '<div class="content-row">' + (hasPortrait ? '<img src="assets/portraits/' + n.toLowerCase() + '.jpg" alt="Portrait of ' + n + '" onerror="this.style.display=\'none\'">' : "") +
+      '<div><span class="nm">' + n + '</span> <span class="ds">· ' + TAGLINES[n] + "</span><br>" +
+      '<span class="ds">' + (hasPortrait ? "Portrait + gallery live" : "Gallery live · no portrait on file") + ' · Page published</span></div>' +
+      '<button type="button" class="btn" data-edit="' + n + '">Edit</button></div>';
+  }).join("");
+  var arts = ARTICLES.map(function(t){
+    return '<div class="content-row"><div><span class="nm">' + esc(t) + '</span><br><span class="ds">Article · Published</span></div>' +
+      '<button type="button" class="btn" data-edit="article">Edit</button></div>';
+  }).join("");
+  return '<div class="view-head"><h1>Website Content <span class="beta">Beta</span></h1><p>The public site\'s artist pages and articles, fed from these records — edit here and the website follows. Artists are listed by first or artist name only.</p></div>' +
+    '<section class="panel"><h2>Artists</h2><p class="sub">Alphabetical, the same order the public site shows.</p>' + artists + "</section>" +
+    '<section class="panel"><h2>Articles</h2><p class="sub">Published on themanortattoo.com.</p>' + arts + "</section>";
+}
+
+/* ================= Render & wiring ================= */
+function renderView(){
+  var html = "", wire = null;
+  if (role === "artist"){
+    if (view === "dashboard"){ html = viewDashboard(); }
+    else if (view === "calendar"){ html = viewCalendar(); wire = wireCalendar; }
+    else if (view === "requests"){ html = viewRequests(); wire = wireRequests; }
+    else if (view === "messages"){ html = viewArtistMessages(); wire = wireArtistMessages; }
+    else if (view === "payment"){ html = viewPayment(); wire = wirePayment; }
+    else if (view === "touchups"){ html = viewTouchups(); wire = wireTouchups; }
+    else if (view === "mypage"){ html = viewMyPage(); }
+    else if (view === "earnings"){ html = viewEarnings(); wire = wireEarnings; }
+  } else {
+    if (view === "o-messages"){ html = viewMessages(); wire = wireMessages; }
+    else if (view === "o-today"){ html = viewOfficeToday(); wire = wireOfficeToday; }
+    else if (view === "o-pipeline"){ html = viewPipeline(); }
+    else if (view === "o-releases"){ html = viewReleases(); wire = wireReleases; }
+    else if (view === "o-payroll"){ html = viewPayroll(); wire = wirePayroll; }
+    else if (view === "o-content"){ html = viewContent(); }
+  }
+  $("viewRoot").innerHTML = html;
+  document.querySelectorAll("[data-appt]").forEach(function(b){
+    b.addEventListener("click", function(){ openJob(b.getAttribute("data-appt")); });
+  });
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ go(b.getAttribute("data-go")); });
+  });
+  document.querySelectorAll("[data-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      b.textContent = "Opens in editor"; setTimeout(function(){ b.textContent = "Edit"; }, 1400);
+    });
+  });
+  if (wire) wire();
+  if (view === "messages" || view === "o-messages") scrollThreadToBottom();
+}
+function setRole(r){
+  role = r;
+  view = r === "artist" ? "dashboard" : "o-messages";
+  if (r === "office") markActiveThreadRead();
+  document.querySelectorAll("[data-role-btn]").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-role-btn") === r));
+  });
+  renderNav(); renderView(); window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-role-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ setRole(b.getAttribute("data-role-btn")); });
+});
+$("hubBadge").addEventListener("click", function(){ go(role === "artist" ? "dashboard" : "o-messages"); });
+$("signinBadge").addEventListener("click", function(){ window.scrollTo(0,0); $("siEmail").focus(); });
+document.querySelectorAll(".signout-action").forEach(function(b){
+  b.addEventListener("click", function(){
+    closeMoreMenu();
+    $("hubView").hidden = true; $("signinView").style.display = ""; window.scrollTo(0,0);
+  });
+});
+$("signinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  $("signinView").style.display = "none"; $("hubView").hidden = false;
+  setRole("artist");
+});
+</script>
+</body>
+</html>

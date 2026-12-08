@@ -1,0 +1,13 @@
+# Render static-site blueprint for the Manor Artist Hub.
+# Lets this same repo deploy to Render later (as a static site) without rework.
+# GitHub Pages is the current staging host; nothing here affects it.
+services:
+  - type: web
+    name: manor-artist-hub
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
