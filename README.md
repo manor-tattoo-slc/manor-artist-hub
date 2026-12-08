@@ -6,6 +6,10 @@ sample data only (no real logins or client info):
 - **Artist view:** Dashboard, Calendar (Day/Week/Month, release baked into
   each appointment, chat inside the booking), Requests & Bids, Messages,
   Payment Form, Touch-Ups, My Page, My Earnings.
+- **Payment Form** is the real connected form (ported from the payment-form
+  build), running in TEST mode: submissions file to a TEST copy of the
+  payroll sheet and emails go to the office only. TEST labeling stays on
+  the page until the live cutover.
 - **Office view:** Messages, Calendar (all artists, filterable), Requests,
   Releases, Payroll, Content.
 

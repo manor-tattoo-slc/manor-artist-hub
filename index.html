@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f6f1e5; --card:#fffdf7; --ink:#211c12; --ink-soft:#4c4636;
@@ -389,6 +390,146 @@
     .mobile-session-in{padding:6px 10px}
     .mobile-session .signout{padding:5px 9px}
   }
+  /* ---------- Connected payment form (scoped .pf) ---------- */
+  .pf { --bg: #f4f1ec; --surface: #fffdf9; --surface-2: #ece7dd; --ink: #1c1a17; --ink-soft: #57534b; --line: #d8d1c2; --accent: #9a6a1c; --accent-ink: #7c5512; --accent-soft: #f3e7cd; --good: #1e7a3c; --good-soft: #e0f0e4; --bad: #b3261e; --bad-soft: #f9e3e1; --warn: #8a5a00; --warn-soft: #f7ecd2; --due-bg: #1c1a17; --due-ink: #f7f2e7; --radius: 14px; color-scheme: light; }
+  .pf * { box-sizing: border-box; }
+  .pf { margin: 0; background: var(--bg); color: var(--ink); font-family: "Barlow", system-ui, sans-serif; font-size: 17px; line-height: 1.45; }
+  .pf .brand-header { text-align: center; margin-bottom: 20px; }
+  .pf .brand-badge { display: inline-block; border-radius: 50%; line-height: 0; -webkit-tap-highlight-color: transparent; }
+  .pf .brand-badge img { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(28, 26, 23, .18); }
+  .pf .brand-badge:hover img { box-shadow: 0 3px 14px rgba(28, 26, 23, .28); }
+  .pf .brand-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .pf .brand-name { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 21px; letter-spacing: .06em; text-transform: uppercase; margin-top: 10px; line-height: 1.1; }
+  .pf .brand-site { display: inline-flex; align-items: center; min-height: 40px; color: var(--accent-ink); font-weight: 600; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px; }
+  .pf .brand-site:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pf .proto-banner { border: 1.5px dashed var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin-bottom: 22px; }
+  .pf .proto-banner strong { color: var(--accent-ink); letter-spacing: .04em; }
+  .pf h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.02; letter-spacing: .01em; margin: 0 0 6px; text-transform: uppercase; }
+  .pf .lede { color: var(--ink-soft); margin: 0 0 8px; font-size: 17px; }
+  .pf .example-link { display: inline-flex; align-items: center; min-height: 40px; color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 4px 0; font: inherit; cursor: pointer; }
+  .pf section.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px 22px; margin-top: 22px; }
+  .pf .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+  .pf .step-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; flex: none; }
+  .pf h2 { font-family: "Barlow Condensed", sans-serif; font-size: 25px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+  .pf .step-note { color: var(--ink-soft); font-size: 15px; margin: -8px 0 14px; }
+  .pf .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pf .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 480px) {
+    .pf .grid { grid-template-columns: 1fr; }
+    .pf .grid .half { grid-column: auto; }
+  }
+  .pf label.field { display: block; }
+  .pf label.field > span, .pf .field-label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .pf .req { color: var(--bad); }
+  .pf .hint { display: block; font-weight: 400; font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+  .pf input[type="text"], .pf input[type="number"], .pf input[type="date"], .pf select, .pf textarea { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; appearance: none; }
+  .pf textarea { min-height: 84px; resize: vertical; }
+  .pf select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  .pf input:focus, .pf select:focus, .pf textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .pf input.invalid, .pf select.invalid { border-color: var(--bad); outline-color: var(--bad); }
+  .pf .money { position: relative; }
+  .pf .money::before { content: "$"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-weight: 600; pointer-events: none; }
+  .pf .money input { padding-left: 30px; font-variant-numeric: tabular-nums; }
+  .pf .toggle-row { margin-top: 18px; }
+  .pf .seg { display: flex; gap: 8px; }
+  .pf .seg label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 10px; border: 1.5px solid var(--line); border-radius: 10px; font-weight: 600; cursor: pointer; background: var(--surface); }
+  .pf .seg input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+  .pf .seg label:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pf .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pf .expand { margin-top: 12px; padding: 14px; background: var(--surface-2); border-radius: 10px; }
+  .pf .expand[hidden] { display: none; }
+  .pf .due-box { margin-top: 20px; background: var(--due-bg); color: var(--due-ink); border-radius: var(--radius); padding: 16px 18px; }
+  .pf .due-box .due-label { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+  .pf .due-box .due-amt { font-family: "IBM Plex Mono", monospace; font-size: 38px; font-weight: 600; line-height: 1.1; }
+  .pf .due-break { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; opacity: .8; margin-top: 4px; word-break: break-word; }
+  .pf .pay-row { border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
+  .pf .pay-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pf .pay-row-title { font-weight: 700; font-size: 15px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
+  .pf .remove-btn { min-height: 40px; min-width: 40px; padding: 6px 12px; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--bad); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .pf .remove-btn[hidden] { display: none; }
+  .pf .txid { margin-top: 10px; }
+  .pf .txid[hidden] { display: none; }
+  .pf .pay-stripe-note { margin: 12px 0 0; padding: 10px 12px; background: var(--accent-soft); color: var(--ink); border-radius: 10px; font-size: 14.5px; font-weight: 600; }
+  .pf .pay-amount:disabled { opacity: .5; }
+  .pf .venmo-panel { margin-top: 12px; padding: 16px 14px; background: #fff; color: #1c1a17; border: 1.5px solid var(--line); border-radius: 12px; text-align: center; }
+  .pf .venmo-panel[hidden] { display: none; }
+  .pf .venmo-panel .venmo-name { font-weight: 700; font-size: 18px; line-height: 1.2; }
+  .pf .venmo-panel .venmo-handle { color: #57534b; font-size: 15px; margin-top: 2px; }
+  .pf .venmo-qr-wrap { margin: 12px auto 4px; max-width: 280px; }
+  .pf .venmo-qr-wrap img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .pf .venmo-qr-wrap[hidden] { display: none; }
+  .pf .venmo-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 14px; margin-top: 8px; font-weight: 700; font-size: 17px; color: #0081c8; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+  .pf .venmo-hint { font-size: 14px; color: #57534b; margin: 6px 0 0; }
+  .pf .venmo-toggle-btn { margin-top: 10px; min-height: 44px; padding: 8px 16px; background: #1c1a17; color: #f7f2e7; border: 0; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .pf .add-btn { width: 100%; min-height: 54px; border: 1.5px dashed var(--accent); border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .pf .balance { margin-top: 16px; border-radius: 12px; padding: 14px 16px; font-size: 16px; }
+  .pf .balance .b-row { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; padding: 2px 0; }
+  .pf .balance .b-row.total { font-weight: 700; border-top: 1px solid currentColor; margin-top: 6px; padding-top: 8px; }
+  .pf .balance.ok { background: var(--good-soft); color: var(--good); }
+  .pf .balance.off { background: var(--warn-soft); color: var(--warn); }
+  .pf .balance.over { background: var(--bad-soft); color: var(--bad); }
+  .pf .balance .b-status { font-weight: 700; margin-top: 6px; }
+  .pf .stripe-block { margin-top: 22px; padding-top: 18px; border-top: 1.5px dashed var(--line); }
+  .pf .stripe-block.is-disabled { opacity: .72; }
+  .pf .stripe-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pf .stripe-title { font-weight: 700; font-size: 17px; }
+  .pf .stripe-badge { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--ink-soft); flex: none; }
+  .pf .stripe-sub { color: var(--ink-soft); font-size: 15px; margin: 6px 0 0; }
+  .pf .stripe-none-note { margin-top: 10px; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .pf .stripe-panel { margin-top: 14px; padding: 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+  .pf .stripe-panel[hidden] { display: none; }
+  .pf .stripe-amt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .pf .stripe-amt-label { font-weight: 600; font-size: 15px; }
+  .pf .stripe-amt-val { font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 600; }
+  .pf .stripe-card-el { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .pf .stripe-card-el label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+  .pf .stripe-card-el input { border: 0; padding: 2px 0; min-height: 0; background: transparent; font-family: "IBM Plex Mono", monospace; font-size: 16px; }
+  .pf .stripe-card-el input:focus { outline: none; }
+  .pf .stripe-card-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 10px; }
+  @media (max-width: 480px) {
+    .pf .stripe-card-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .pf .stripe-note { font-size: 13.5px; color: var(--ink-soft); margin: 12px 0 0; }
+  .pf .stripe-pay-btn { width: 100%; min-height: 54px; margin-top: 14px; background: var(--due-bg); color: var(--due-ink); border: 0; border-radius: 10px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; padding: 10px 14px; }
+  .pf .stripe-pay-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .pf .stripe-paid { margin-top: 14px; padding: 12px 14px; background: var(--good-soft); color: var(--good); border-radius: 10px; font-weight: 600; font-size: 15.5px; }
+  .pf .stripe-paid[hidden] { display: none; }
+  .pf .stripe-undo { margin-top: 10px; min-height: 44px; padding: 8px 14px; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .pf .submit-zone { margin-top: 26px; }
+  .pf .submit-btn { width: 100%; min-height: 60px; background: var(--accent); color: #fff; border: 0; border-radius: 12px; font: inherit; font-size: 19px; font-weight: 700; cursor: pointer; letter-spacing: .02em; }
+  .pf .submit-btn:active { transform: translateY(1px); }
+  .pf .submit-btn:disabled { opacity: .55; cursor: wait; }
+  .pf .test-tag { display: inline-block; vertical-align: middle; font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 999px; padding: 3px 10px; margin-left: 6px; }
+  .pf #filedLine a { color: var(--good); font-weight: 700; word-break: break-all; }
+  .pf .form-error { display: none; margin-top: 14px; padding: 14px 16px; background: var(--bad-soft); color: var(--bad); border-radius: 12px; font-weight: 600; font-size: 16px; }
+  .pf .form-error.show { display: block; }
+  .pf .form-error ul { margin: 6px 0 0; padding-left: 20px; font-weight: 500; }
+  .pf #result { margin-top: 26px; }
+  .pf #result[hidden] { display: none; }
+  .pf .success-card { background: var(--good-soft); color: var(--good); border-radius: var(--radius); padding: 18px; }
+  .pf .success-card h2 { color: var(--good); }
+  .pf .success-card p { margin: 6px 0 0; color: var(--ink); }
+  .pf .preview-card { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; overflow: hidden; }
+  .pf .preview-card h3 { font-family: "Barlow Condensed", sans-serif; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 4px; }
+  .pf .preview-card .p-note { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 14px; }
+  .pf table.row-preview { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .pf table.row-preview th, .pf table.row-preview td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pf table.row-preview tr:last-child th, .pf table.row-preview tr:last-child td { border-bottom: 0; }
+  .pf table.row-preview .col-letter { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--accent-ink); width: 34px; }
+  .pf table.row-preview .col-name { color: var(--ink-soft); width: 46%; }
+  .pf table.row-preview .col-val { font-family: "IBM Plex Mono", monospace; font-weight: 500; word-break: break-word; }
+  .pf table.row-preview .col-val.empty { color: var(--ink-soft); font-weight: 400; }
+  .pf table.row-preview tr.new-col td { background: var(--accent-soft); }
+  .pf table.row-preview .new-badge { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--accent); border-radius: 999px; padding: 1px 7px; color: var(--accent-ink); margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+  .pf .col-u-note { margin-top: 14px; padding: 12px 14px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 10px; font-size: 14.5px; color: var(--ink); }
+  .pf .col-u-note strong { color: var(--accent-ink); }
+  .pf .again-btn { width: 100%; min-height: 54px; margin-top: 18px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .pf .foot-note { color: var(--ink-soft); font-size: 14px; text-align: center; margin-top: 28px; }
+  .pf [hidden] { display: none !important; }
+  .pf .forfeit-note { margin-top: 14px; padding: 12px 14px; background: var(--warn-soft); color: var(--ink); border-radius: 10px; font-size: 15px; }
+  .pf .forfeit-note strong { color: var(--warn); }
+  .pf { max-width: 680px; margin: 0 auto; }
+
 </style>
 </head>
 <body>
@@ -1185,82 +1326,876 @@ function wireRequests(){
   });
 }
 
-/* ================= Artist: Payment Form ================= */
-var PAY_METHODS = ["Cash","Clover","Venmo","Gift Card","Deposit","Stripe"];
-var payLines = [ { method:"Cash", amount:"" } ];
-function payTotal(){ return payLines.reduce(function(s,l){ return s + (parseFloat(l.amount) || 0); }, 0); }
+/* ================= Artist: Payment Form (connected, TEST mode) =================
+   Ported from the connected payment form (tattoo-payment-form-prototype):
+   the full real form — date, client, service, artist roster, cost/tip,
+   deposit + gift card deductions, split payments with method panels
+   (Venmo QR, Stripe section), memo, submitted-by — submitting to the
+   TEST Apps Script backend (TEST payroll sheet, office-only emails). */
+var PF_MARKUP = `
+<div class="proto-banner">
+        <strong>TEST VERSION</strong> — submissions file to a TEST copy of the payroll sheet, not the real one. Emails go to the office only.
+      </div>
+
+      <h1>Tattoo Payment Form <span class="test-tag">Test</span></h1>
+      <p class="lede">One screen, start to finish. Split payments are added right here — no jumping back through payment pages.</p>
+      <button type="button" class="example-link" id="loadExample">Load the worked example (Amberly / Stivens — $200 card, no deposit) to try it →</button>
+
+      <form id="payForm" novalidate>
+        <!-- ============ 1 · SERVICE ============ -->
+        <section class="card" aria-labelledby="h-service">
+          <div class="step-head"><span class="step-num">1 / 4</span><h2 id="h-service">The service</h2></div>
+          <div class="grid">
+            <label class="field half">
+              <span>Date service was provided <span class="req">*</span></span>
+              <input type="date" id="fDate" required />
+            </label>
+            <label class="field half">
+              <span>Service <span class="req">*</span></span>
+              <select id="fSvc" required>
+                <option value="">Choose…</option>
+                <option value="Tat">Tattoo</option>
+                <option value="PRC">Piercing</option>
+                <option value="Dep FF">Deposit Forfeit</option>
+              </select>
+              <span class="hint">Payroll sees these as Tat, PRC and Dep FF — the form converts automatically.</span>
+            </label>
+            <label class="field">
+              <span>Client's first name <span class="req">*</span></span>
+              <input type="text" id="fFirst" autocomplete="off" required />
+            </label>
+            <label class="field">
+              <span>Client's last name <span class="req">*</span></span>
+              <input type="text" id="fLast" autocomplete="off" required />
+            </label>
+            <label class="field full">
+              <span>Artist <span class="req">*</span></span>
+              <select id="fArtist" required>
+                <option value="">Choose…</option>
+                <option>Box</option>
+                <option>Hans</option>
+                <option>Jake</option>
+                <option>Luz</option>
+                <option>Melissa</option>
+                <option>Rafael</option>
+                <option>Stivens</option>
+                <option>Tyco</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- ============ 2 · AMOUNTS ============ -->
+        <section class="card" aria-labelledby="h-amounts">
+          <div class="step-head"><span class="step-num">2 / 4</span><h2 id="h-amounts">Cost, tip &amp; deductions</h2></div>
+          <div class="grid">
+            <label class="field">
+              <span>Cost of service <span class="req">*</span></span>
+              <span class="money"><input type="number" id="fCost" inputmode="decimal" step="0.01" min="0" placeholder="0.00" required /></span>
+            </label>
+            <label class="field" id="tipField">
+              <span>Tip</span>
+              <span class="money"><input type="number" id="fTip" inputmode="decimal" step="0.01" min="0" value="0" /></span>
+              <span class="hint">Enter 0 if no tip, or if the tip went directly to the artist.</span>
+            </label>
+          </div>
+
+          <div class="forfeit-note" id="forfeitNote" hidden>
+            <strong>Deposit forfeit:</strong> Cost and Deposit are the same amount — enter it once and the other fills in. They cancel out, so Payment Due is $0 and no payment is needed below — just submit.
+          </div>
+
+          <div class="toggle-row">
+            <span class="field-label" id="depLabel">Is a deposit being applied to this service?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="depLabel">
+              <label><input type="radio" name="depToggle" value="no" checked />No</label>
+              <label><input type="radio" name="depToggle" value="yes" />Yes</label>
+            </div>
+            <div class="expand" id="depFields" hidden>
+              <div class="grid">
+                <label class="field">
+                  <span>Deposit number</span>
+                  <input type="text" id="fDepNum" inputmode="numeric" autocomplete="off" placeholder="e.g. 1812175482" />
+                </label>
+                <label class="field">
+                  <span>Deposit amount</span>
+                  <span class="money"><input type="number" id="fDepAmt" inputmode="decimal" step="0.01" placeholder="0.00" /></span>
+                  <span class="hint">Enter a positive amount — payroll records it as a negative number.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggle-row" id="gcRow">
+            <span class="field-label" id="gcLabel">Is a gift card being applied to this service?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="gcLabel">
+              <label><input type="radio" name="gcToggle" value="no" checked />No</label>
+              <label><input type="radio" name="gcToggle" value="yes" />Yes</label>
+            </div>
+            <div class="expand" id="gcFields" hidden>
+              <div class="grid">
+                <label class="field">
+                  <span>Gift card number</span>
+                  <input type="text" id="fGcNum" inputmode="numeric" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>Gift card amount</span>
+                  <span class="money"><input type="number" id="fGcAmt" inputmode="decimal" step="0.01" placeholder="0.00" /></span>
+                  <span class="hint">Enter a positive amount — payroll records it as a negative number.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="due-box" aria-live="polite">
+            <div class="due-label">Payment due</div>
+            <div class="due-amt" id="dueAmt">$0.00</div>
+            <div class="due-break" id="dueBreak">Cost + Tip − Deposit − Gift card</div>
+          </div>
+        </section>
+
+        <!-- ============ 3 · PAYMENTS ============ -->
+        <section class="card" aria-labelledby="h-payments">
+          <div class="step-head"><span class="step-num">3 / 4</span><h2 id="h-payments">How they paid</h2></div>
+          <p class="step-note">Split payment? Add each method right here, one under the other — the form never sends you back to the start. Pick <strong>Venmo</strong> as a method and the shop&rsquo;s Venmo QR code pops up right in that payment, so the client can scan and pay on the spot. Pick <strong>Stripe</strong> as a method and the form jumps down to the Stripe card section at the end of this step to collect it there.</p>
+          <div id="payList"></div>
+          <button type="button" class="add-btn" id="addPay">+ Add another payment</button>
+
+          <!-- Optional: collect the rest by card through Stripe (field / remote work) -->
+          <div class="stripe-block" id="stripeBlock">
+            <div class="stripe-head">
+              <span class="stripe-title">Or collect the rest by card — no terminal needed</span>
+              <span class="stripe-badge">Optional</span>
+            </div>
+            <p class="stripe-sub">Working away from the shop? Take a credit card right on this form through Stripe — no Clover terminal required. Totally optional: leave it off and record payments the normal way above. You can also pick Stripe as a payment method above — that switches this on and brings you straight here; either way there is just the one Stripe collection, counted once.</p>
+            <div class="toggle-row">
+              <span class="field-label" id="stripeLabel">Collect remaining balance by card through Stripe?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="stripeLabel">
+                <label><input type="radio" name="stripeToggle" value="no" checked />No</label>
+                <label><input type="radio" name="stripeToggle" value="yes" />Yes — collect by card</label>
+              </div>
+            </div>
+            <div class="stripe-none-note" id="stripeNoneNote" hidden>Nothing left to collect — the balance is already covered (or is $0, like a deposit forfeit), so Stripe is off for this entry.</div>
+            <div class="stripe-panel" id="stripePanel" hidden>
+              <div class="stripe-amt-row">
+                <span class="stripe-amt-label">Amount to collect through Stripe</span>
+                <span class="stripe-amt-val" id="stripeAmt">$0.00</span>
+              </div>
+              <div class="stripe-card-el" aria-label="Simulated Stripe card fields (disabled in prototype)">
+                <label for="stripeCardNum">Card number</label>
+                <input type="text" id="stripeCardNum" value="4242 4242 4242 4242" disabled autocomplete="off" />
+                <div class="stripe-card-grid">
+                  <div>
+                    <label for="stripeCardExp">Expiry</label>
+                    <input type="text" id="stripeCardExp" value="12 / 34" disabled autocomplete="off" />
+                  </div>
+                  <div>
+                    <label for="stripeCardCvc">CVC</label>
+                    <input type="text" id="stripeCardCvc" value="123" disabled autocomplete="off" />
+                  </div>
+                  <div>
+                    <label for="stripeCardZip">ZIP</label>
+                    <input type="text" id="stripeCardZip" value="84101" disabled autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+              <p class="stripe-note">In the live version this box is Stripe&rsquo;s secure card field — card details go straight to Stripe, never into this form or the payroll sheet. The amount above updates live if you change the cost, tip, deposit, gift card, or payments above. Stripe gets its own column in the payroll row (proposed new column U &ldquo;Stripe&rdquo;) — separate from Clover — so Nancy can tell Stripe payments from Clover payments: she can see all Clover payments directly, but she can&rsquo;t see Stripe ones.</p>
+              <button type="button" class="stripe-pay-btn" id="stripePayBtn">Pay $0.00 with Stripe — prototype, no real charge</button>
+              <div class="stripe-paid" id="stripePaidBox" hidden>
+                <span id="stripePaidText">✓ Collected through Stripe (simulated).</span>
+                <br /><button type="button" class="stripe-undo" id="stripeUndoBtn">Undo Stripe payment</button>
+              </div>
+              <p class="stripe-note"><strong>Prototype only — no real charge.</strong> Live version would run through Stripe (test mode first).</p>
+            </div>
+          </div>
+
+          <div class="balance off" id="balanceBox" aria-live="polite">
+            <div class="b-row"><span>Payment due</span><span id="bDue">$0.00</span></div>
+            <div class="b-row"><span>Payments entered</span><span id="bPaid">$0.00</span></div>
+            <div class="b-row" id="bStripeRow" hidden><span>Collected through Stripe (in form)</span><span id="bStripe">$0.00</span></div>
+            <div class="b-row total"><span>Remaining</span><span id="bRemain">$0.00</span></div>
+            <div class="b-status" id="bStatus"></div>
+          </div>
+        </section>
+
+        <!-- ============ 4 · NOTES ============ -->
+        <section class="card" aria-labelledby="h-notes">
+          <div class="step-head"><span class="step-num">4 / 4</span><h2 id="h-notes">Notes &amp; who&rsquo;s filing</h2></div>
+          <div class="grid">
+            <label class="field full">
+              <span>Memo / notes</span>
+              <textarea id="fMemo" placeholder="Optional — always note the reason here for a deposit forfeit."></textarea>
+            </label>
+            <label class="field full">
+              <span>Submitted by <span class="req">*</span></span>
+              <select id="fSubmittedBy" required>
+                <option value="">Choose…</option>
+                <option>Box</option>
+                <option>Hans</option>
+                <option>Jake</option>
+                <option>Luz</option>
+                <option>Melissa</option>
+                <option>Rafael</option>
+                <option>Stivens</option>
+                <option>Tyco</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <div class="submit-zone">
+          <button type="submit" class="submit-btn" id="submitBtn">Submit — files to the TEST payroll sheet</button>
+          <div class="form-error" id="formError" role="alert"></div>
+        </div>
+      </form>
+
+      <!-- ============ RESULT ============ -->
+      <div id="result" hidden>
+        <div class="success-card">
+          <h2>✓ That&rsquo;s a clean submission</h2>
+          <p id="successLine"></p>
+          <p id="filedLine"></p>
+          <p>Below is the exact row this entry added to the TEST sheet.</p>
+        </div>
+        <div class="preview-card">
+          <h3>Row preview — &ldquo;Copy of 2024&rdquo; · Totals tab</h3>
+          <p class="p-note">Columns A–T, in the sheet&rsquo;s own order, plus proposed new column U. Split payments are combined into their columns (L Cash, M C_C_ for Clover card only, N PayPal, O Venmo, Q Zettle), PayPal/Venmo transaction IDs land together in column P, and any amount collected through Stripe in this form lands in column U — never in C_C_.</p>
+          <p class="p-note" id="previewStripeNote" hidden style="font-weight:600;"></p>
+          <table class="row-preview" id="previewTable" aria-label="Preview of the payroll spreadsheet row"></table>
+          <div class="col-u-note"><strong>Proposed new column:</strong> Column U &ldquo;Stripe&rdquo; is new — it would be added to the spreadsheet when this goes live, so Nancy can tell Stripe payments from Clover payments (she can see Clover directly, not Stripe). Columns A–T stay exactly as they are.</div>
+        </div>
+        <button type="button" class="again-btn" id="againBtn">File another (clears the form)</button>
+      </div>
+
+      <p class="foot-note">Prototype for review — the live version would write this same row into the payroll sheet, with columns A–T unchanged and proposed new column U for Stripe.</p>
+    </div>
+`;
 function viewPayment(){
-  var lines = payLines.map(function(l, i){
-    var opts = PAY_METHODS.map(function(m){ return '<option' + (m === l.method ? " selected" : "") + ">" + m + "</option>"; }).join("");
-    return '<div class="pay-line"><select data-paymethod="' + i + '" aria-label="Payment method">' + opts + '</select>' +
-      '<input type="number" min="0" step="0.01" placeholder="0.00" data-payamount="' + i + '" value="' + esc(l.amount) + '" aria-label="Payment amount">' +
-      (payLines.length > 1 ? '<button type="button" class="rm" data-payrm="' + i + '" aria-label="Remove payment">✕</button>' : "") + "</div>";
-  }).join("");
-  var rec = recordedPayments.length ? '<div class="panel recorded"><h2>Recorded today</h2><ul class="recorded">' +
+  var rec = recordedPayments.length ? '<div class="panel recorded" style="max-width:680px;margin:18px auto 0"><h2>Recorded today</h2><ul class="recorded">' +
     recordedPayments.map(function(p){ return "<li><strong>" + esc(p.client) + "</strong> — " + esc(p.service) + ", " + money(p.total) + " (" + esc(p.methods) + ")</li>"; }).join("") + "</ul></div>" : "";
-  return '<div class="view-head"><h1>Payment Form <span class="beta">Beta</span></h1>' +
-    "<p>The back-end form for settling up after a session — it lives here in the hub, not on the public site. The payments have to add up to the cost before it can be recorded, and recording feeds payroll.</p></div>" +
-    '<form class="panel" id="payForm">' +
-      '<div class="pay-grid">' +
-        '<div class="field"><label>Artist</label><input type="text" value="Luz" readonly></div>' +
-        '<div class="field"><label for="payClient">Client first name</label><input id="payClient" type="text" placeholder="e.g. Maya"></div>' +
-        '<div class="field"><label>Service</label><div class="seg" id="payService">' +
-          '<button type="button" data-svc="Tattoo" aria-pressed="true">Tattoo</button>' +
-          '<button type="button" data-svc="Piercing" aria-pressed="false">Piercing</button>' +
-          '<button type="button" data-svc="Deposit Forfeit" aria-pressed="false">Deposit Forfeit</button></div></div>' +
-        '<div class="field"><label for="payCost">Total cost of the service ($)</label><input id="payCost" type="number" min="0" step="0.01" placeholder="0.00"></div>' +
-      "</div>" +
-      '<div class="field" style="margin-top:4px"><label>Payments received</label><div id="payLines">' + lines + "</div>" +
-      '<button type="button" class="btn" id="addPayBtn">+ Add a payment</button></div>' +
-      '<div class="due-box owed" id="dueBox"><span class="lbl">Payment Due</span><span class="amt" id="dueAmt">$0.00</span><span class="hint" id="dueHint">Enter the total cost, then add the payments the client made.</span></div>' +
-      '<div class="btn-row"><button type="submit" class="btn burg" id="recordBtn" disabled>Record payment</button></div>' +
-    "</form>" + rec;
-}
-var payService = "Tattoo";
-function updateDue(){
-  var cost = parseFloat(($("payCost") || {}).value) || 0;
-  var paid = payTotal();
-  var due = Math.round((cost - paid) * 100) / 100;
-  var box = $("dueBox"), amt = $("dueAmt"), hint = $("dueHint"), btn = $("recordBtn");
-  if (!box) return;
-  amt.textContent = "$" + Math.abs(due).toFixed(2);
-  box.className = "due-box " + (cost === 0 ? "owed" : due > 0 ? "owed" : due < 0 ? "over" : "balanced");
-  if (cost === 0){ hint.textContent = "Enter the total cost, then add the payments the client made."; }
-  else if (due > 0){ hint.textContent = money(paid) + " collected so far — " + "$" + due.toFixed(2) + " still due before this can be recorded."; }
-  else if (due < 0){ hint.textContent = "Payments are " + "$" + Math.abs(due).toFixed(2) + " over the cost — check the amounts."; }
-  else { hint.textContent = "Balanced. The payments add up to the full cost."; }
-  btn.disabled = !(cost > 0 && due === 0);
+  return '<div class="view-head"><h1>Payment Form <span class="beta">Test</span></h1>' +
+    "<p>The connected payment form, running in TEST mode here in the hub — submissions file to a TEST copy of the payroll sheet, not the real one, and emails go to the office only. Payments must balance the amount due exactly before the form can be submitted.</p></div>" +
+    '<div class="pf">' + PF_MARKUP + "</div>" + rec;
 }
 function wirePayment(){
-  payService = "Tattoo";
-  document.querySelectorAll("#payService [data-svc]").forEach(function(b){
-    b.addEventListener("click", function(){
-      payService = b.getAttribute("data-svc");
-      document.querySelectorAll("#payService [data-svc]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+  initConnectedPaymentForm();
+}
+
+function initConnectedPaymentForm(){
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var fDate = $("fDate"), fSvc = $("fSvc"), fFirst = $("fFirst"), fLast = $("fLast"),
+      fArtist = $("fArtist"), fCost = $("fCost"), fTip = $("fTip"),
+      fDepNum = $("fDepNum"), fDepAmt = $("fDepAmt"),
+      fGcNum = $("fGcNum"), fGcAmt = $("fGcAmt"),
+      fMemo = $("fMemo"), fSubmittedBy = $("fSubmittedBy"),
+      payList = $("payList");
+
+  function num(el) {
+    var v = parseFloat(el.value);
+    return isNaN(v) ? 0 : v;
+  }
+  function money(n) {
+    var sign = n < 0 ? "-$" : "$";
+    return sign + Math.abs(n).toFixed(2);
+  }
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  /* default date = today (local) */
+  function setToday() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    fDate.value = d.getFullYear() + "-" + m + "-" + day;
+  }
+  setToday();
+
+  /* ---------- expand-in-place toggles ---------- */
+  var state = { dep: false, gc: false };
+  function bindToggle(name, boxId, key) {
+    var radios = document.querySelectorAll('input[name="' + name + '"]');
+    var box = $(boxId);
+    function sync() {
+      state[key] = document.querySelector('input[name="' + name + '"]:checked').value === "yes";
+      box.hidden = !state[key];
+      recalc();
+    }
+    radios.forEach(function (r) { r.addEventListener("change", sync); });
+    sync();
+  }
+  bindToggle("depToggle", "depFields", "dep");
+  bindToggle("gcToggle", "gcFields", "gc");
+  function depOn() { return state.dep; }
+  function gcOn() { return state.gc; }
+
+  /* ---------- Stripe (prototype mock — no real charge) ---------- */
+  var stripeOn = false, stripePaid = false, stripePaidAmt = 0;
+  var stripeBlock = $("stripeBlock"), stripePanel = $("stripePanel"),
+      stripeAmtEl = $("stripeAmt"), stripePayBtn = $("stripePayBtn"),
+      stripePaidBox = $("stripePaidBox"), stripePaidText = $("stripePaidText"),
+      stripeNoneNote = $("stripeNoneNote");
+  function setStripeRadio(value) {
+    var r = document.querySelector('input[name="stripeToggle"][value="' + value + '"]');
+    if (r) r.checked = true;
+    stripeOn = value === "yes";
+  }
+  document.querySelectorAll('input[name="stripeToggle"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      stripeOn = document.querySelector('input[name="stripeToggle"]:checked').value === "yes";
+      if (!stripeOn) { stripePaid = false; stripePaidAmt = 0; }
+      recalc();
+      /* Selection-triggered, same pattern as Venmo: choosing the
+         Stripe option pulls its card panel up right then. */
+      if (stripeOn && !stripePanel.hidden) {
+        stripePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
   });
-  function sync(){
-    document.querySelectorAll("[data-paymethod]").forEach(function(s){ payLines[+s.getAttribute("data-paymethod")].method = s.value; });
-    document.querySelectorAll("[data-payamount]").forEach(function(s){ payLines[+s.getAttribute("data-payamount")].amount = s.value; });
+  stripePayBtn.addEventListener("click", function () {
+    var needed = round2(calcDue() - round2(paymentRows().reduce(function (s, p) { return s + (p.method === "stripe" ? 0 : p.amount); }, 0)));
+    if (needed <= 0) return;
+    stripePaidAmt = needed;
+    stripePaid = true;
+    recalc();
+    stripePaidBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  $("stripeUndoBtn").addEventListener("click", function () {
+    stripePaid = false; stripePaidAmt = 0;
+    recalc();
+  });
+  function resetStripe() {
+    stripeOn = false; stripePaid = false; stripePaidAmt = 0;
+    setStripeRadio("no");
   }
-  document.querySelectorAll("[data-paymethod],[data-payamount]").forEach(function(el){
-    el.addEventListener("input", function(){ sync(); updateDue(); });
-    el.addEventListener("change", function(){ sync(); updateDue(); });
+  /* ONE shared Stripe collection, two entry points: the toggle above,
+     or picking "Stripe" as a payment method (a shortcut that switches
+     this section on). The amount always lives in this panel and is
+     counted once — a Stripe payment row never adds its own amount. */
+  function engageStripe() {
+    if (!stripeOn) setStripeRadio("yes");
+    recalc();
+  }
+  function disengageStripeIfUnused() {
+    var anyStripeRow = paymentRows().some(function (p) { return p.method === "stripe"; });
+    if (!anyStripeRow && stripeOn) { resetStripe(); recalc(); }
+  }
+
+  /* ---------- payments list ---------- */
+  var METHODS = [
+    { v: "card",   label: "Credit/Debit Card (Clover)" },
+    { v: "cash",   label: "Cash" },
+    { v: "venmo",  label: "Venmo",  tx: true },
+    { v: "paypal", label: "PayPal", tx: true },
+    { v: "zettle", label: "Zettle" },
+    { v: "stripe", label: "Stripe (card, in this form)" },
+    { v: "na",     label: "No payment / N/A" }
+  ];
+  var payCount = 0;
+
+  function addPaymentRow() {
+    payCount++;
+    var row = document.createElement("div");
+    row.className = "pay-row";
+    var opts = METHODS.map(function (m) {
+      return '<option value="' + m.v + '">' + m.label + "</option>";
+    }).join("");
+    row.innerHTML =
+      '<div class="pay-row-head"><span class="pay-row-title">Payment ' + payCount + '</span>' +
+      '<button type="button" class="remove-btn" aria-label="Remove this payment">Remove</button></div>' +
+      '<div class="grid">' +
+        '<label class="field"><span>Method</span><select class="pay-method">' + opts + "</select></label>" +
+        '<label class="field"><span>Amount</span><span class="money"><input type="number" class="pay-amount" inputmode="decimal" step="0.01" min="0" placeholder="0.00" /></span></label>' +
+      "</div>" +
+      '<label class="field txid" hidden><span>Transaction ID</span>' +
+      '<input type="text" class="pay-txid" autocomplete="off" placeholder="PayPal / Venmo transaction ID" /></label>' +
+      '<p class="pay-stripe-note" hidden>Stripe selected — you&rsquo;ll collect this by card in the Stripe section below &darr; The amount is set there, so this row&rsquo;s amount box is off.</p>' +
+      '<div class="venmo-panel pay-venmo" hidden>' +
+        '<div class="venmo-name">SLC Ink</div>' +
+        '<div class="venmo-handle">@slcink on Venmo</div>' +
+        '<div class="venmo-qr-wrap"><img src="assets/venmo-qr.png" alt="Venmo QR code for SLC Ink (@slcink) — scan to pay" width="990" height="1044" loading="lazy" /></div>' +
+        '<a class="venmo-link" href="https://venmo.com/slcink" target="_blank" rel="noopener">venmo.com/slcink</a>' +
+        '<p class="venmo-hint">Have the client scan this code with their phone camera or the Venmo app to pay SLC Ink, then add the transaction ID above.</p>' +
+        '<button type="button" class="venmo-toggle-btn venmo-qr-toggle">Hide QR code</button>' +
+      '</div>';
+    payList.appendChild(row);
+    if (isForfeit()) {
+      var stripeOpt = row.querySelector('.pay-method option[value="stripe"]');
+      if (stripeOpt) stripeOpt.disabled = true;
+    }
+
+    var method = row.querySelector(".pay-method");
+    var amountInput = row.querySelector(".pay-amount");
+    var txid = row.querySelector(".txid");
+    var stripeNote = row.querySelector(".pay-stripe-note");
+    var venmoPanel = row.querySelector(".pay-venmo");
+    var venmoQrWrap = row.querySelector(".venmo-qr-wrap");
+    var venmoToggle = row.querySelector(".venmo-qr-toggle");
+    venmoToggle.addEventListener("click", function () {
+      var nowHidden = !venmoQrWrap.hidden;
+      venmoQrWrap.hidden = nowHidden;
+      venmoToggle.textContent = nowHidden ? "Show QR code" : "Hide QR code";
+    });
+    function syncTx(fromChange) {
+      var m = METHODS.filter(function (x) { return x.v === method.value; })[0];
+      txid.hidden = !(m && m.tx);
+      var isVenmo = method.value === "venmo";
+      var isStripe = method.value === "stripe";
+      venmoPanel.hidden = !isVenmo;
+      stripeNote.hidden = !isStripe;
+      /* A Stripe row carries no amount of its own in the totals — the
+         one Stripe collection in the section below is the amount,
+         counted once. Grey the row's amount box out to show that. */
+      amountInput.disabled = isStripe;
+      if (isVenmo && fromChange) {
+        /* Selection-triggered: choosing Venmo pulls the QR panel up
+           right then, QR visible, ready for the client to scan. */
+        venmoQrWrap.hidden = false;
+        venmoToggle.textContent = "Hide QR code";
+        recalc();
+        venmoPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (isStripe && fromChange) {
+        /* Shortcut, not a second card panel: switch the Stripe section
+           below on and jump down to it — the collection happens there,
+           in the same panel as the standalone toggle. */
+        engageStripe();
+        stripeBlock.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (!isStripe && fromChange) disengageStripeIfUnused();
+      recalc();
+    }
+    method.addEventListener("change", function () { syncTx(true); });
+    row.querySelector(".pay-amount").addEventListener("input", recalc);
+    row.querySelector(".remove-btn").addEventListener("click", function () {
+      row.remove();
+      disengageStripeIfUnused();
+      renumber();
+      recalc();
+    });
+    syncTx();
+    renumber();
+    return row;
+  }
+  function renumber() {
+    var rows = payList.querySelectorAll(".pay-row");
+    rows.forEach(function (r, i) {
+      r.querySelector(".pay-row-title").textContent = "Payment " + (i + 1);
+      r.querySelector(".remove-btn").hidden = rows.length <= 1;
+    });
+  }
+  function paymentRows() {
+    return Array.prototype.map.call(payList.querySelectorAll(".pay-row"), function (r) {
+      return {
+        method: r.querySelector(".pay-method").value,
+        amount: round2(parseFloat(r.querySelector(".pay-amount").value) || 0),
+        txid: r.querySelector(".pay-txid").value.trim()
+      };
+    });
+  }
+  addPaymentRow();
+  $("addPay").addEventListener("click", function () {
+    var row = addPaymentRow();
+    var amt = row.querySelector(".pay-amount");
+    if (amt) amt.focus();
   });
-  document.querySelectorAll("[data-payrm]").forEach(function(b){
-    b.addEventListener("click", function(){ sync(); payLines.splice(+b.getAttribute("data-payrm"), 1); renderView(); });
+
+  /* ---------- live math ---------- */
+  function calcDue() {
+    return round2(num(fCost) + num(fTip)
+      - (depOn() ? num(fDepAmt) : 0)
+      - (gcOn() ? num(fGcAmt) : 0));
+  }
+  function recalc() {
+    var due = calcDue();
+    $("dueAmt").textContent = money(due);
+    var parts = ["Cost " + money(num(fCost)), "Tip " + money(num(fTip))];
+    if (depOn()) parts.push("− Deposit " + money(num(fDepAmt)));
+    if (gcOn()) parts.push("− Gift card " + money(num(fGcAmt)));
+    $("dueBreak").textContent = parts.join("  ");
+
+    /* Stripe-method rows are excluded here: their amount is the Stripe
+       collection below, counted once via stripeVal — never twice. */
+    var paidManual = round2(paymentRows().reduce(function (s, p) { return s + (p.method === "stripe" ? 0 : p.amount); }, 0));
+    var collectable = round2(due - paidManual);
+
+    /* Stripe UI + paid sync (guarded: stripe vars initialise after the first recalc calls) */
+    var stripeVal = 0;
+    if (typeof stripePanel !== "undefined" && stripePanel) {
+      if (stripePaid) {
+        if (collectable <= 0) { stripePaid = false; stripePaidAmt = 0; }
+        else { stripePaidAmt = collectable; }
+      }
+      stripeVal = stripePaid ? stripePaidAmt : 0;
+      var nothingLeft = collectable <= 0 && !stripePaid;
+      if (nothingLeft && stripeOn) {
+        stripeOn = false;
+        var noRadio = document.querySelector('input[name="stripeToggle"][value="no"]');
+        if (noRadio) noRadio.checked = true;
+      }
+      var yesRadio = document.querySelector('input[name="stripeToggle"][value="yes"]');
+      if (yesRadio) yesRadio.disabled = nothingLeft;
+      stripeBlock.classList.toggle("is-disabled", nothingLeft);
+      stripeNoneNote.hidden = !nothingLeft;
+      stripePanel.hidden = !stripeOn;
+      var showAmt = stripePaid ? stripePaidAmt : Math.max(collectable, 0);
+      stripeAmtEl.textContent = money(showAmt);
+      stripePayBtn.textContent = "Pay " + money(showAmt) + " with Stripe — prototype, no real charge";
+      stripePayBtn.disabled = stripePaid || showAmt <= 0;
+      stripePayBtn.hidden = stripePaid;
+      stripePaidBox.hidden = !stripePaid;
+      if (stripePaid) stripePaidText.textContent = "✓ " + money(stripePaidAmt) + " collected through Stripe (simulated) — balance covered. You can submit below.";
+      var sRow = $("bStripeRow");
+      if (sRow) {
+        sRow.hidden = !(stripeOn || stripePaid);
+        $("bStripe").textContent = money(stripeVal);
+      }
+    }
+
+    var paid = round2(paidManual + stripeVal);
+    var remain = round2(due - paid);
+    $("bDue").textContent = money(due);
+    $("bPaid").textContent = money(paidManual);
+    $("bRemain").textContent = money(remain);
+    var box = $("balanceBox"), status = $("bStatus");
+    box.classList.remove("ok", "off", "over");
+    if (remain === 0) {
+      box.classList.add("ok");
+      status.textContent = stripePaid
+        ? "✓ Balanced — " + money(stripeVal) + " collected through Stripe in this form."
+        : "✓ Balanced — payments match the amount due.";
+    } else if (remain > 0) {
+      box.classList.add("off");
+      status.textContent = (typeof stripeOn !== "undefined" && stripeOn && !stripePaid)
+        ? money(remain) + " will be collected through Stripe — tap the Pay button above, or record another payment."
+        : money(remain) + " still to collect — add another payment above if it was split, or collect it by card through Stripe.";
+    } else {
+      box.classList.add("over");
+      status.textContent = "Payments are " + money(-remain) + " over the amount due — check the amounts.";
+    }
+    updateSubmitGate();
+  }
+  [fCost, fTip, fDepAmt, fGcAmt].forEach(function (el) {
+    el.addEventListener("input", recalc);
   });
-  $("addPayBtn").addEventListener("click", function(){ sync(); payLines.push({ method:"Cash", amount:"" }); renderView(); });
-  $("payCost").addEventListener("input", updateDue);
-  $("payForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var cost = parseFloat($("payCost").value) || 0;
-    recordedPayments.push({ client: $("payClient").value.trim() || "Client", service: payService, total: cost,
-      methods: payLines.filter(function(l){ return parseFloat(l.amount) > 0; }).map(function(l){ return l.method; }).join(" + ") });
-    payLines = [ { method:"Cash", amount:"" } ];
-    renderView();
+  recalc();
+
+  /* ---------- deposit forfeit mode ----------
+     Cost = deposit amount, deposit = same amount: they cancel out,
+     Payment Due is $0. Typing in either field mirrors into the other. */
+  var forfeitNote = $("forfeitNote"), tipField = $("tipField"), gcRow = $("gcRow");
+  function isForfeit() { return fSvc.value === "Dep FF"; }
+  function setRadio(name, value) {
+    var r = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (!r) return;
+    var was = r.checked;
+    r.checked = true;
+    if (!was) r.dispatchEvent(new Event("change"));
+  }
+  function applyForfeit() {
+    var ff = isForfeit();
+    forfeitNote.hidden = !ff;
+    tipField.hidden = ff;
+    gcRow.hidden = ff;
+    document.querySelectorAll('input[name="depToggle"]').forEach(function (r) { r.disabled = ff; });
+    /* No Stripe on a forfeit — there is nothing to collect. */
+    payList.querySelectorAll('.pay-method option[value="stripe"]').forEach(function (o) { o.disabled = ff; });
+    if (ff) {
+      fTip.value = "0";
+      resetStripe();
+      setRadio("gcToggle", "no");
+      setRadio("depToggle", "yes");
+      if (fCost.value) fDepAmt.value = fCost.value;
+      else if (fDepAmt.value) fCost.value = fDepAmt.value;
+      /* $0 due needs no payment: collapse to a single N/A row */
+      while (payList.children.length > 1) payList.lastElementChild.remove();
+      var firstRow = payList.querySelector(".pay-row");
+      if (firstRow) {
+        firstRow.querySelector(".pay-method").value = "na";
+        firstRow.querySelector(".pay-method").dispatchEvent(new Event("change"));
+        firstRow.querySelector(".pay-amount").value = "";
+        firstRow.querySelector(".pay-txid").value = "";
+        firstRow.querySelector(".txid").hidden = true;
+        var ffVenmo = firstRow.querySelector(".pay-venmo");
+        if (ffVenmo) ffVenmo.hidden = true;
+      }
+      renumber();
+    }
+    recalc();
+  }
+  fSvc.addEventListener("change", applyForfeit);
+  fCost.addEventListener("input", function () {
+    if (isForfeit()) { fDepAmt.value = fCost.value; recalc(); }
   });
-  updateDue();
+  fDepAmt.addEventListener("input", function () {
+    if (isForfeit()) { fCost.value = fDepAmt.value; recalc(); }
+  });
+
+  /* ---------- worked example ---------- */
+  $("loadExample").addEventListener("click", function () {
+    fDate.value = "2026-11-21";
+    fFirst.value = "Amberly"; fLast.value = "Smith";
+    fSvc.value = "Tat"; fArtist.value = "Stivens";
+    fCost.value = "200"; fTip.value = "0";
+    document.querySelector('input[name="depToggle"][value="no"]').checked = true;
+    document.querySelector('input[name="gcToggle"][value="no"]').checked = true;
+    $("depFields").hidden = true; $("gcFields").hidden = true;
+    while (payList.children.length > 1) payList.lastElementChild.remove();
+    var row = payList.querySelector(".pay-row");
+    row.querySelector(".pay-method").value = "card";
+    row.querySelector(".pay-method").dispatchEvent(new Event("change"));
+    row.querySelector(".txid").hidden = true;
+    var exVenmo = row.querySelector(".pay-venmo");
+    if (exVenmo) exVenmo.hidden = true;
+    row.querySelector(".pay-amount").value = "200";
+    fSubmittedBy.value = "Stivens";
+    resetStripe();
+    applyForfeit();
+    renumber(); recalc();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+
+  /* ---------- submit gating (hub port) ----------
+     The Record/Submit button stays disabled until the required fields are
+     filled and the payments balance the amount due exactly — the same
+     checks the submit handler runs. */
+  var pfSending = false;
+  function updateSubmitGate() {
+    var btn = $("submitBtn");
+    if (!btn || pfSending) return;
+    var requiredOk = [fDate, fSvc, fFirst, fLast, fArtist, fSubmittedBy].every(function (el) { return !!el.value; })
+      && fCost.value.trim() !== "";
+    var due = calcDue();
+    var pays = paymentRows();
+    var paidManual = round2(pays.reduce(function (s, p) { return s + (p.method === "stripe" ? 0 : p.amount); }, 0));
+    var sOn = (typeof stripeOn !== "undefined") ? stripeOn : false;
+    var sPaid = (typeof stripePaid !== "undefined") ? stripePaid : false;
+    var sp = sPaid ? stripePaidAmt : 0;
+    var paid = round2(paidManual + sp);
+    var onlyNA = pays.every(function (p) { return p.method === "na" || p.amount === 0; });
+    var hasStripeRow = pays.some(function (p) { return p.method === "stripe"; });
+    var balanced = !(hasStripeRow && !sPaid) && !(sOn && !sPaid)
+      && (paid === due || (due <= 0 && onlyNA && paid === 0));
+    btn.disabled = !(requiredOk && balanced);
+  }
+
+  /* ---------- test submit ---------- */
+  var COLUMNS = [
+    ["A", "Date"], ["B", "Client First"], ["C", "Client Last"], ["D", "SVC"], ["E", "Artist"],
+    ["F", "Cost of service"], ["G", "Tip"], ["H", "Subtract Deposit"], ["I", "Subtract gift card"],
+    ["J", "Subtract consultation fee"], ["K", "Payment due"], ["L", "Cash"], ["M", "C_C_ (Clover card)"],
+    ["N", "Paypal"], ["O", "Venmo"], ["P", "PayPal/Venmo Transaction ID"], ["Q", "Zettle"],
+    ["R", "Deposit Number"], ["S", "Gift Card Number"], ["T", "Memo/notes"], ["U", "Stripe"]
+  ];
+
+  $("payForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var errors = [];
+    var required = [
+      [fDate, "the date"], [fSvc, "SVC"], [fFirst, "the client's first name"],
+      [fLast, "the client's last name"], [fArtist, "the artist"],
+      [fCost, "the cost of service"], [fSubmittedBy, "who is submitting this"]
+    ];
+    required.forEach(function (pair) {
+      var el = pair[0];
+      var bad = !el.value || (el === fCost && el.value.trim() === "");
+      el.classList.toggle("invalid", bad);
+      if (bad) errors.push("Add " + pair[1] + ".");
+    });
+
+    var due = calcDue();
+    var pays = paymentRows();
+    var paidManual = round2(pays.reduce(function (s, p) { return s + (p.method === "stripe" ? 0 : p.amount); }, 0));
+    var stripeVal = stripePaid ? stripePaidAmt : 0;
+    var paid = round2(paidManual + stripeVal);
+    var onlyNA = pays.every(function (p) { return p.method === "na" || p.amount === 0; });
+    var hasStripeRow = pays.some(function (p) { return p.method === "stripe"; });
+    if (hasStripeRow && !stripePaid) {
+      errors.push("A payment above is set to Stripe but the card hasn't been collected yet — scroll down to the Stripe section at the end of “How they paid” and tap the Pay button there, or change that payment's method.");
+    } else if (stripeOn && !stripePaid) {
+      errors.push("Stripe collection is turned on but not collected yet — tap \u201CPay " + money(round2(due - paidManual)) + " with Stripe\u201D above, or turn Stripe off.");
+    } else if (!(paid === due || (due <= 0 && onlyNA && paid === 0))) {
+      errors.push("Payments entered (" + money(paid) + ") don't equal the payment due (" + money(due) + "). Fix the payment amounts before submitting.");
+    }
+
+    var errBox = $("formError");
+    if (errors.length) {
+      errBox.innerHTML = "Not ready yet:" + "<ul><li>" + errors.join("</li><li>") + "</li></ul>";
+      errBox.classList.add("show");
+      errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    errBox.classList.remove("show");
+
+    /* ---------- build the payload for the TEST backend ---------- */
+    var submitBtn = $("submitBtn");
+    var submitLabel = submitBtn.textContent;
+    function showFileError(msg) {
+      errBox.textContent = "The backend couldn't file this: " + msg + " — nothing was written. Check your connection and try again.";
+      errBox.classList.add("show");
+      errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    var METHOD_MAP = { cash: "cash", card: "clover", paypal: "paypal", venmo: "venmo", zettle: "zettle", stripe: "stripe", na: "na" };
+    var payloadPayments = [];
+    pays.forEach(function (p) {
+      /* A Stripe payment row carries no amount of its own — the one
+         Stripe collection in the section below is the amount, added
+         once after this loop. Skip the row here so it isn't doubled. */
+      if (p.method === "stripe") return;
+      payloadPayments.push({ method: METHOD_MAP[p.method] || p.method, amount: p.amount, txId: p.txid || "" });
+    });
+    if (stripePaid && stripeVal > 0) {
+      payloadPayments.push({ method: "stripe", amount: round2(stripeVal), txId: "" });
+    }
+    var payload = {
+      date: fDate.value,
+      firstName: fFirst.value.trim(),
+      lastName: fLast.value.trim(),
+      svc: fSvc.value,
+      artist: fArtist.value,
+      cost: round2(num(fCost)),
+      tip: round2(num(fTip)),
+      deposit: { applied: depOn(), number: fDepNum.value.trim(), amount: round2(num(fDepAmt)) },
+      giftCard: { applied: gcOn(), number: fGcNum.value.trim(), amount: round2(num(fGcAmt)) },
+      paymentDue: due,
+      payments: payloadPayments,
+      memo: fMemo.value,
+      submittedBy: fSubmittedBy.value
+    };
+    pfSending = true; submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    /* map split payments into sheet columns */
+    var byCol = { cash: 0, card: 0, paypal: 0, venmo: 0, zettle: 0 };
+    var txids = [];
+    pays.forEach(function (p) {
+      if (byCol.hasOwnProperty(p.method)) byCol[p.method] += p.amount;
+      if ((p.method === "paypal" || p.method === "venmo") && p.txid) txids.push(p.txid);
+    });
+    /* Stripe gets its OWN column (U) — never column M C_C_. Nancy can see all Clover
+       payments directly, but she cannot see Stripe ones, so they must stay separate.
+       Column M below therefore contains only actual Clover card payments. */
+    var memoOut = fMemo.value.trim();
+    if (stripePaid && stripeVal > 0) {
+      var stripeNote = "Stripe: " + money(stripeVal) + " collected in form";
+      memoOut = memoOut ? memoOut + " — " + stripeNote : stripeNote;
+    }
+    function cell(n) { return n ? n.toFixed(2) : ""; }
+    var dparts = fDate.value.split("-");
+    var dateOut = dparts.length === 3 ? dparts[1] + "/" + dparts[2] + "/" + dparts[0] : fDate.value;
+    var artistOut = fArtist.value;
+    var values = [
+      dateOut,
+      fFirst.value.trim(),
+      fLast.value.trim(),
+      fSvc.value,
+      artistOut,
+      cell(round2(num(fCost))),
+      cell(round2(num(fTip))),
+      depOn() ? cell(-round2(num(fDepAmt))) : "",
+      gcOn() ? cell(-round2(num(fGcAmt))) : "",
+      "",
+      due === 0 ? "0.00" : cell(due),
+      cell(round2(byCol.cash)),
+      cell(round2(byCol.card)),
+      cell(round2(byCol.paypal)),
+      cell(round2(byCol.venmo)),
+      txids.join("; "),
+      cell(round2(byCol.zettle)),
+      depOn() ? fDepNum.value.trim() : "",
+      gcOn() ? fGcNum.value.trim() : "",
+      memoOut,
+      (stripePaid && stripeVal > 0) ? cell(round2(stripeVal)) : ""
+    ];
+
+    var tbl = $("previewTable");
+    tbl.innerHTML = values.map(function (v, i) {
+      var isNew = COLUMNS[i][0] === "U";
+      return "<tr" + (isNew ? " class='new-col'" : "") + "><td class='col-letter'>" + COLUMNS[i][0] + "</td><td class='col-name'>" +
+        COLUMNS[i][1] + (isNew ? "<span class='new-badge'>Proposed — new</span>" : "") + "</td><td class='col-val" + (v === "" ? " empty" : "") + "'>" +
+        (v === "" ? "— blank —" : v.replace(/</g, "&lt;")) + "</td></tr>";
+    }).join("");
+
+    $("successLine").textContent =
+      fFirst.value.trim() + " " + fLast.value.trim() + " · " + fSvc.options[fSvc.selectedIndex].text + " with " + fArtist.value +
+      " · " + money(due) + " collected" + (stripePaid && stripeVal > 0 ? " (including " + money(stripeVal) + " through Stripe in this form)" : "") + " · filed by " + fSubmittedBy.value + ".";
+    var pStripe = $("previewStripeNote");
+    if (stripePaid && stripeVal > 0) {
+      pStripe.hidden = false;
+      pStripe.textContent = "Stripe: " + money(stripeVal) + " collected in form — shown in its own column U \u201CStripe\u201D above (proposed new column), separate from column M C_C_ (Clover card only), so Nancy can tell Stripe payments from Clover payments. It is also noted in column T (Memo/notes) as a backup identifier. No real Stripe charge was made — the Stripe collection in this form is simulated; only the amount is recorded in Column U.";
+    } else {
+      pStripe.hidden = true;
+      pStripe.textContent = "";
+    }
+    /* ---------- POST to the TEST backend (Apps Script) ---------- */
+    fetch("https://script.google.com/macros/s/AKfycbx9KyHkffPs-lO9zBjeeV3LAKURQ6Ief_X4wAx1FbwFZHVR3jhS4fczRJrOIl_4XHjm/exec", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (resp) { return resp.json(); })
+    .then(function (data) {
+      submitBtn.textContent = submitLabel;
+      pfSending = false; updateSubmitGate();
+      if (data && data.ok) {
+        var link = String(data.pdfLink || "");
+        $("filedLine").innerHTML = "Filed to the TEST payroll sheet ✓ — PDF: " +
+          (link
+            ? '<a href="' + link.replace(/"/g, "%22") + '" target="_blank" rel="noopener">' + link.replace(/</g, "&lt;") + "</a>"
+            : "(no PDF link returned)");
+        try {
+          var svcText = fSvc.options[fSvc.selectedIndex].text;
+          var mLabels = { cash: "Cash", clover: "Clover", paypal: "PayPal", venmo: "Venmo", zettle: "Zettle", stripe: "Stripe", na: "No payment" };
+          var mList = payloadPayments.filter(function (p) { return p.amount > 0; }).map(function (p) { return mLabels[p.method] || p.method; });
+          recordedPayments.push({ client: payload.firstName + " " + payload.lastName, service: svcText, total: round2(payload.cost + payload.tip), methods: mList.join(" + ") || "No payment" });
+        } catch (e) {}
+        var result = $("result");
+        result.hidden = false;
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        showFileError((data && data.error) ? data.error : "unknown error");
+      }
+    })
+    .catch(function (err) {
+      submitBtn.textContent = submitLabel;
+      pfSending = false; updateSubmitGate();
+      showFileError(err && err.message ? err.message : "network error");
+    });
+  });
+
+  /* ---------- reset ---------- */
+  $("againBtn").addEventListener("click", function () {
+    $("payForm").reset();
+    while (payList.children.length > 1) payList.lastElementChild.remove();
+    var row = payList.querySelector(".pay-row");
+    row.querySelector(".pay-method").value = "card";
+    row.querySelector(".pay-method").dispatchEvent(new Event("change"));
+    row.querySelector(".pay-amount").value = "";
+    row.querySelector(".pay-txid").value = "";
+    row.querySelector(".txid").hidden = true;
+    var rsVenmo = row.querySelector(".pay-venmo");
+    if (rsVenmo) rsVenmo.hidden = true;
+    document.querySelector('input[name="depToggle"][value="no"]').checked = true;
+    document.querySelector('input[name="gcToggle"][value="no"]').checked = true;
+    $("depFields").hidden = true; $("gcFields").hidden = true;
+    resetStripe();
+    fTip.value = "0";
+    setToday();
+    applyForfeit();
+    $("result").hidden = true;
+    $("previewStripeNote").hidden = true;
+    $("formError").classList.remove("show");
+    renumber(); recalc();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  [fDate, fSvc, fFirst, fLast, fArtist, fCost, fSubmittedBy].forEach(function (el) {
+    el.addEventListener("input", updateSubmitGate);
+    el.addEventListener("change", updateSubmitGate);
+  });
+  updateSubmitGate();
+
 }
 
 /* ================= Artist: Touch-Ups ================= */
