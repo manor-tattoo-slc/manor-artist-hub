@@ -324,6 +324,26 @@
   .gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
   .page-preview-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .page-preview-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+
+  .gal-sec{font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);font-family:"Source Sans 3",sans-serif;margin:22px 0 2px}
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+  .gal-card{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbf7ec}
+  .gal-img{position:relative}
+  .gal-img img{width:100%;height:180px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+  .gal-num{position:absolute;top:8px;left:8px;background:var(--dark);color:#f6efdc;font-weight:800;font-size:13px;border-radius:999px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+  .gal-cover{position:absolute;left:8px;bottom:8px;background:var(--gold);color:#221a05;font-weight:800;font-size:12px;border-radius:999px;padding:4px 9px}
+  .gal-cap{font-weight:700;font-size:14.5px;margin:9px 2px}
+  .gal-controls{display:flex;flex-wrap:wrap;gap:6px}
+  .gal-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 11px;font-size:13.5px;font-weight:700;min-height:2.6rem}
+  .gal-btn:hover{border-color:var(--gold-deep)}
+  .gal-btn:disabled{opacity:.38;cursor:not-allowed}
+  .gal-btn.danger{color:var(--bad);border-color:#eec2b8}
+  .gal-msg{background:var(--gold-soft);border:1px solid #e2d194;color:#5c4405;border-radius:10px;padding:11px 13px;font-weight:600}
+  .gal-portrait{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .gal-portrait img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+  .gal-preview-item{margin:0}
+  .gal-preview-item figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:5px}
+  @media (max-width:560px){ .gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .gal-img img{height:145px} .gal-card{padding:7px} .gal-btn{font-size:12.5px;padding:6px 9px} }
   .tagline{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold-deep);font-size:16.5px}
   .table-scroll{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
@@ -2366,18 +2386,155 @@ function wireTouchups(){
 }
 
 /* ================= Artist: My Page ================= */
+/* Beta gallery manager: the artist controls their own 12 website photos.
+   Nothing here leaves the browser — chosen files preview from local object
+   URLs only. The real publish connection comes with the other connections
+   at the end; no network calls are made from this view. */
+var MY_GALLERY_MAX = 12;
+var myGallery = [
+  ["assets/work/luz-1.jpg","Orchid, daffodil & lily — color floral"],
+  ["assets/work/luz-2.jpg","Fine-line marigolds"],
+  ["assets/work/luz-3.jpg","Field mouse with florals — color"],
+  ["assets/work/luz-4.jpg","Floral butterfly — color"],
+  ["assets/work/luz-5.jpg","Fine-line lioness"],
+  ["assets/work/luz-6.jpg","Stained-glass dragonfly"],
+  ["assets/work/luz-color-turtle-wildflower-tattoo-salt-lake-city.jpg","Turtle in wildflowers — color"],
+  ["assets/work/luz-matching-wildflower-bouquet-tattoos-salt-lake-city.jpg","Matching wildflower bouquets — color"],
+  ["assets/work/luz-fine-line-woman-watercolor-floral-tattoo-salt-lake-city.jpg","Fine-line woman with watercolor florals"],
+  ["assets/work/luz-patience-butterfly-fine-line-tattoo-salt-lake-city.jpg","“Patience” butterfly — fine line"],
+  ["assets/work/luz-small-color-sunflower-tattoo-salt-lake-city.jpg","Small sunflower — color"],
+  ["assets/work/luz-hummingbird-daisies-butterflies-tattoo-salt-lake-city.jpg","Hummingbird, daisies & butterflies — color"]
+].map(function(p){ return { src:p[0], caption:p[1] }; });
+var myPortrait = "assets/portraits/luz.jpg";
+var myGalleryMsg = "";
+var myGalleryPreviewAll = false;
+var myReplaceIndex = -1;
+var myDragIndex = -1;
+
+function myGalleryAlt(p){ return "Tattoo work by Luz: " + p.caption; }
+function myGalleryCard(p, i){
+  return '<article class="gal-card" draggable="true" data-gal-card="' + i + '">' +
+    '<div class="gal-img"><img src="' + esc(p.src) + '" alt="' + esc(myGalleryAlt(p)) + '">' +
+      '<span class="gal-num">' + (i + 1) + "</span>" +
+      (i === 0 ? '<span class="gal-cover">Artists-page cover</span>' : "") + "</div>" +
+    '<p class="gal-cap">' + esc(p.caption) + "</p>" +
+    '<div class="gal-controls">' +
+      '<button type="button" class="gal-btn" data-gal="earlier" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ' aria-label="Move photo ' + (i + 1) + ' earlier">← Earlier</button>' +
+      '<button type="button" class="gal-btn" data-gal="later" data-i="' + i + '"' + (i === myGallery.length - 1 ? " disabled" : "") + ' aria-label="Move photo ' + (i + 1) + ' later">Later →</button>' +
+      '<button type="button" class="gal-btn" data-gal="pin" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">Pin to top</button>" +
+      '<button type="button" class="gal-btn" data-gal="replace" data-i="' + i + '">Replace</button>' +
+      '<button type="button" class="gal-btn danger" data-gal="delete" data-i="' + i + '">Delete</button>' +
+    "</div></article>";
+}
+function myGallerySection(title, note, from, to){
+  var cards = myGallery.slice(from, to).map(function(p, j){ return myGalleryCard(p, from + j); }).join("");
+  return '<h3 class="gal-sec">' + title + '</h3><p class="sub">' + note + "</p>" +
+    (cards ? '<div class="gal-grid">' + cards + "</div>" : '<p class="foot-note">No photos here yet.</p>');
+}
 function viewMyPage(){
-  var gallery = ["luz-1","luz-2","luz-3","luz-4","luz-5","luz-6"].map(function(p, i){
-    return '<img src="assets/work/' + p + '.jpg" alt="Tattoo work by Luz, piece ' + (i + 1) + '">';
+  var preview = myGallery.slice(0, myGalleryPreviewAll ? myGallery.length : 6).map(function(p){
+    return '<figure class="gal-preview-item"><img src="' + esc(p.src) + '" alt="' + esc(myGalleryAlt(p)) + '"><figcaption>' + esc(p.caption) + "</figcaption></figure>";
   }).join("");
-  return '<div class="view-head"><h1>My Page</h1><p>This is how your page looks on the public website. The office keeps pages up to date — send them new healed photos or a bio change and they\'ll post it.</p></div>' +
-    '<section class="panel"><div class="page-preview-head"><img src="assets/portraits/luz.jpg" alt="Portrait of Luz">' +
+  var full = myGallery.length >= MY_GALLERY_MAX;
+  return '<div class="view-head"><h1>My Page <span class="beta">Beta</span></h1><p>Your page on the public website — and your gallery is yours to arrange. Upload, delete, replace, and move photos until the page looks the way you want.</p></div>' +
+    '<section class="panel"><div class="page-preview-head"><img src="' + esc(myPortrait) + '" alt="Portrait of Luz">' +
       '<div><h2 style="font-size:27px">Luz</h2><span class="tagline">' + TAGLINES.Luz + '</span>' +
       '<div class="chips">' + LUZ_STYLES.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("") + '<span class="chip">Text consultations only</span></div></div></div>' +
-      '<p style="margin:16px 0 0">' + LUZ_BIO + "</p>" +
-      '<h3 class="sec" style="font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);margin:20px 0 0">Gallery — work photos</h3>' +
-      '<div class="gallery">' + gallery + "</div>" +
-      '<p class="foot-note">Your portrait sits at the top of your page so clients can recognize you when they come in. The gallery stays work-only.</p></section>';
+      '<p style="margin:16px 0 0">' + LUZ_BIO + "</p></section>" +
+
+    '<section class="panel"><h2>Portrait photo</h2>' +
+      '<p class="sub">Separate from your 12 gallery photos. It sits at the top of your page so clients can recognize you when they come in; the gallery stays work-only.</p>' +
+      '<div class="gal-portrait"><img src="' + esc(myPortrait) + '" alt="Portrait of Luz">' +
+      '<button type="button" class="btn" id="galPortraitBtn">Change portrait</button></div>' +
+      '<input type="file" id="galPortraitInput" accept="image/*" hidden></section>' +
+
+    '<section class="panel"><h2>Your website gallery</h2>' +
+      '<p class="sub"><strong>' + myGallery.length + " of " + MY_GALLERY_MAX + ' photos.</strong> This is the exact order clients see. Photo 1 is also your cover on the Artists page. Use Earlier / Later or Pin to top on a phone; on a computer you can also drag photos.</p>' +
+      (myGalleryMsg ? '<p class="gal-msg" id="galMsg" role="status">' + esc(myGalleryMsg) + "</p>" : "") +
+      '<div class="btn-row" style="margin:0 0 6px"><button type="button" class="btn primary" id="galUploadBtn">Upload photos</button>' +
+      (full ? '<span class="foot-note" style="margin:0">Gallery is full — delete a photo first, or use Replace on the one you want to swap. Nothing rotates out behind your back.</span>' : "") + "</div>" +
+      '<input type="file" id="galUploadInput" accept="image/*" multiple hidden>' +
+      '<input type="file" id="galReplaceInput" accept="image/*" hidden>' +
+      myGallerySection("Shown first", "Photos 1–6 — what clients see as soon as your page opens.", 0, 6) +
+      myGallerySection("Show more", "Photos 7–12 — revealed when a client taps Show more work.", 6, 12) +
+      '<div class="btn-row"><button type="button" class="btn burg" id="galSaveBtn">Save changes</button></div>' +
+      '<p class="foot-note">Beta: photos you pick preview on this device only — nothing is uploaded or stored yet.</p></section>' +
+
+    '<section class="panel"><h2>Live preview</h2>' +
+      '<p class="sub">How your gallery order looks on your page right now.</p>' +
+      '<div class="gallery gal-preview">' + preview + "</div>" +
+      (myGallery.length > 6 ? '<div class="btn-row"><button type="button" class="btn" id="galPreviewMore">' + (myGalleryPreviewAll ? "Show less" : "Show more work") + "</button></div>" : "") +
+      "</section>";
+}
+function myGalleryRefresh(msg){ myGalleryMsg = msg || ""; renderView(); }
+function myGalleryMove(from, to){
+  if (from < 0 || from >= myGallery.length || to < 0 || to >= myGallery.length || from === to) return false;
+  var p = myGallery.splice(from, 1)[0];
+  myGallery.splice(to, 0, p);
+  return true;
+}
+function wireMyPage(){
+  document.querySelectorAll("[data-gal]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = Number(b.getAttribute("data-i")), act = b.getAttribute("data-gal");
+      if (act === "earlier" && myGalleryMove(i, i - 1)) myGalleryRefresh("Photo moved earlier — it is now photo " + i + ".");
+      else if (act === "later" && myGalleryMove(i, i + 1)) myGalleryRefresh("Photo moved later — it is now photo " + (i + 2) + ".");
+      else if (act === "pin" && myGalleryMove(i, 0)) myGalleryRefresh("Pinned to the top. This photo is now photo 1 and your Artists-page cover.");
+      else if (act === "delete"){
+        myGallery.splice(i, 1);
+        myGalleryRefresh("Photo deleted from your gallery. You have " + myGallery.length + " of " + MY_GALLERY_MAX + " photos, so there is room to upload.");
+      }
+      else if (act === "replace"){ myReplaceIndex = i; $("galReplaceInput").click(); }
+    });
+  });
+  document.querySelectorAll("[data-gal-card]").forEach(function(card){
+    card.addEventListener("dragstart", function(){ myDragIndex = Number(card.getAttribute("data-gal-card")); });
+    card.addEventListener("dragover", function(e){ e.preventDefault(); });
+    card.addEventListener("drop", function(e){
+      e.preventDefault();
+      var to = Number(card.getAttribute("data-gal-card"));
+      if (myGalleryMove(myDragIndex, to)) myGalleryRefresh("Photo moved to position " + (to + 1) + ".");
+      myDragIndex = -1;
+    });
+  });
+  $("galUploadBtn").addEventListener("click", function(){ $("galUploadInput").click(); });
+  $("galUploadInput").addEventListener("change", function(e){
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    var room = MY_GALLERY_MAX - myGallery.length;
+    if (room <= 0){
+      myGalleryRefresh("Your gallery already has 12 photos, so nothing was added and nothing was rotated out. Delete a photo first, or use Replace on the photo you want to swap.");
+      return;
+    }
+    files.slice(0, room).forEach(function(f){
+      myGallery.push({ src:URL.createObjectURL(f), caption:"New work by Luz" });
+    });
+    myGalleryRefresh(files.length > room
+      ? "Added " + room + (room === 1 ? " photo" : " photos") + " to fill your 12. The rest were not added — delete or replace a photo to make room."
+      : "Added " + files.length + (files.length === 1 ? " photo" : " photos") + " at the end of your gallery. Move or pin them wherever you want.");
+  });
+  $("galReplaceInput").addEventListener("change", function(e){
+    var f = (e.target.files || [])[0];
+    e.target.value = "";
+    if (!f || myReplaceIndex < 0 || myReplaceIndex >= myGallery.length) return;
+    myGallery[myReplaceIndex] = { src:URL.createObjectURL(f), caption:"New work by Luz" };
+    var n = myReplaceIndex + 1; myReplaceIndex = -1;
+    myGalleryRefresh("Photo " + n + " replaced. Its place in the order did not change.");
+  });
+  $("galPortraitBtn").addEventListener("click", function(){ $("galPortraitInput").click(); });
+  $("galPortraitInput").addEventListener("change", function(e){
+    var f = (e.target.files || [])[0];
+    e.target.value = "";
+    if (!f) return;
+    myPortrait = URL.createObjectURL(f);
+    myGalleryRefresh("Portrait updated in the preview. It does not count toward your 12 gallery photos.");
+  });
+  var more = $("galPreviewMore");
+  if (more) more.addEventListener("click", function(){ myGalleryPreviewAll = !myGalleryPreviewAll; renderView(); });
+  $("galSaveBtn").addEventListener("click", function(){
+    myGalleryRefresh("Beta: this is exactly how saving will work, but the real publish connection comes at the end, with the other system connections. Nothing was uploaded, stored, or sent.");
+  });
 }
 
 /* ================= Artist: My Earnings ================= */
@@ -2806,7 +2963,7 @@ function renderView(){
     else if (view === "messages"){ html = viewArtistMessages(); wire = wireArtistMessages; }
     else if (view === "payment"){ html = viewPayment(); wire = wirePayment; }
     else if (view === "touchups"){ html = viewTouchups(); wire = wireTouchups; }
-    else if (view === "mypage"){ html = viewMyPage(); }
+    else if (view === "mypage"){ html = viewMyPage(); wire = wireMyPage; }
     else if (view === "earnings"){ html = viewEarnings(); wire = wireEarnings; }
   } else {
     if (view === "o-messages"){ html = viewMessages(); wire = wireMessages; }
