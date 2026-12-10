@@ -415,6 +415,46 @@
   .chat-only-note{font-size:13.5px;color:var(--ink-soft);background:#fbf7ec;border:1px dashed #cbbd8f;border-radius:10px;padding:9px 12px;margin-top:10px;line-height:1.4}
 
 
+  /* ---------- My Hours ---------- */
+  .hours-preview{background:var(--dark);color:#f2ead6;border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+  .hours-preview .k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+  .hours-preview .v{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin-top:3px;line-height:1.3}
+  .hours-day{display:grid;grid-template-columns:118px auto 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  .hours-day:last-of-type{border-bottom:0}
+  .hours-day .dn{font-weight:800;font-size:16px}
+  .hours-day.off .dn{color:var(--ink-soft)}
+  .hours-times{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hours-times select{padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15.5px;min-height:2.75rem}
+  .hours-times .to{color:var(--ink-soft);font-size:14px;font-weight:600}
+  .hours-off-note{color:var(--ink-soft);font-size:14.5px;font-style:italic}
+  .hours-err{color:var(--bad);font-size:13.5px;font-weight:700;width:100%}
+  .switch{position:relative;width:52px;height:30px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line);background:#e7ddc8;min-height:30px;padding:0;transition:background .15s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(30,22,8,.3);transition:left .15s}
+  .switch[aria-checked="true"]{background:var(--gold-deep);border-color:var(--gold-deep)}
+  .switch[aria-checked="true"]::after{left:25px}
+  .hours-copy-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;min-height:2.3rem;color:var(--ink-soft)}
+  .hours-copy-btn:hover{border-color:var(--gold-deep);color:var(--ink)}
+  .hours-copy-panel{background:#fbf7ec;border:1px dashed #cbbd8f;border-radius:10px;padding:12px 14px;margin:2px 0 12px}
+  .hours-copy-panel p{margin:0 0 9px;font-size:14.5px;font-weight:600}
+  .hours-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .hours-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;min-height:2.4rem}
+  .hours-chip[aria-pressed="true"]{background:var(--dark);color:#f6efdc;border-color:var(--dark)}
+  .hours-rules{margin:0;padding-left:19px;color:var(--ink-soft);font-size:15px}
+  .hours-rules li{margin-bottom:6px}
+  .hours-rules strong{color:var(--ink)}
+  .hours-saved{display:none;background:#e8f3ea;border:1px solid #b7d8bf;color:#14532d;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:600;margin-top:12px}
+  .hours-saved.show{display:block}
+  .hours-office-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+  .hours-office-row:last-child{border-bottom:0}
+  .hours-office-row .nm{font-weight:800;flex:0 0 86px}
+  .hours-office-row .hs{color:var(--ink-soft);font-size:15px}
+  @media (max-width:560px){
+    .hours-day{grid-template-columns:1fr auto;grid-template-areas:"dn sw" "times times";gap:8px 12px}
+    .hours-day .dn{grid-area:dn} .hours-day .switch{grid-area:sw}
+    .hours-day .hours-times,.hours-day .hours-off-note{grid-area:times}
+    .hours-copy-btn{margin-left:auto}
+    .hours-times select{flex:1;min-width:118px}
+  }
   @media (min-width:861px){
     .overlay{align-items:center;padding:24px}
     .sheet{border-radius:18px}
@@ -1012,11 +1052,11 @@ function markActiveThreadRead(){ var t = activeMessageThread(); if (t) t.unread 
 var ARTIST_PRIMARY = [
   ["dashboard","Dashboard","primary-dashboard"],["calendar","Calendar"],["requests","Bids"],["messages","Messages"],["payment","Payment Form"]
 ];
-var ARTIST_MORE = [ ["dashboard","Dashboard","mobile-more-item"],["touchups","Touch-Ups"],["mypage","My Page"],["earnings","My Earnings"] ];
+var ARTIST_MORE = [ ["dashboard","Dashboard","mobile-more-item"],["touchups","Touch-Ups"],["mypage","My Page"],["myhours","My Hours"],["earnings","My Earnings"] ];
 var OFFICE_PRIMARY = [
   ["o-messages","Messages"],["o-today","Calendar"],["o-pipeline","Requests"],["o-releases","Releases"],["o-payroll","Payroll","primary-payroll"]
 ];
-var OFFICE_MORE = [ ["o-payroll","Payroll","mobile-more-item"],["o-content","Content"] ];
+var OFFICE_MORE = [ ["o-payroll","Payroll","mobile-more-item"],["o-hours","Artist Hours"],["o-content","Content"] ];
 function navBadge(viewName){
   if (viewName === "requests" && role === "artist") return '<span class="nav-count" aria-label="' + openRequests().length + ' requests awaiting a bid">' + openRequests().length + "</span>";
   if (viewName === "messages" && role === "artist" && unreadArtistMessages()) return '<span class="nav-count" aria-label="' + unreadArtistMessages() + ' unread messages">' + unreadArtistMessages() + "</span>";
@@ -2953,6 +2993,192 @@ function viewContent(){
     '<section class="panel"><h2>Articles</h2><p class="sub">Published on themanortattoo.com.</p>' + arts + "</section>";
 }
 
+/* ================= Artist: My Hours =================
+   Matches the booking engine's schedule record exactly
+   (manor-booking-system lib/schedules.js), so connecting this later is
+   wiring, not redesign:
+     null                      = no set hours, open unless booked (default)
+     { days: [day x7] }        index 0 = Sunday ... 6 = Saturday
+     day = { closed, startMin, endMin }   minutes after Denver midnight,
+                                           a session must END by endMin
+   The engine has ONE window per day — no split shifts, no buffers, no
+   per-artist notice, no date exceptions. One-off blocks, breaks and time
+   off live on the artist's Google Calendar (free/busy), per Jake's
+   2026-11-12 plan. Universal rules stay universal: 12 hours' notice,
+   starts on the hour / half hour, ends by midnight.
+   Beta: everything below is local demo state. Nothing reaches live booking. */
+var HOURS_DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var HOURS_DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var HOURS_DISPLAY_ORDER = [1,2,3,4,5,6,0]; /* Monday first on screen; storage stays Sunday-first */
+function hoursDay(closed, startMin, endMin){ return closed ? {closed:true,startMin:0,endMin:0} : {closed:false,startMin:startMin,endMin:endMin}; }
+/* Demo seed for Luz only — not her real hours, and no other artist is given
+   invented hours anywhere in the hub. */
+var savedHours = { days: [
+  hoursDay(true),            /* Sun */
+  hoursDay(false, 600, 1080),/* Mon 10-6 */
+  hoursDay(false, 600, 1080),/* Tue */
+  hoursDay(false, 600, 1080),/* Wed */
+  hoursDay(false, 600, 1080),/* Thu */
+  hoursDay(false, 600, 1080),/* Fri */
+  hoursDay(false, 600, 960)  /* Sat 10-4 */
+] };
+function cloneHours(h){ return h ? { days: h.days.map(function(d){ return {closed:d.closed,startMin:d.startMin,endMin:d.endMin}; }) } : null; }
+var draftHours = cloneHours(savedHours);
+var lastSetHours = cloneHours(savedHours); /* so "set my hours" can restore the last pattern */
+var hoursCopyFrom = null, hoursCopyTargets = {}, hoursSavedFlash = false;
+
+function fmtMin(min){
+  if (min === 0 || min === 1440) return "midnight";
+  var h = Math.floor(min / 60), m = min % 60, ap = h < 12 ? "AM" : "PM", h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + (m ? ":" + String(m).padStart(2,"0") : "") + " " + ap;
+}
+function hoursSummary(h){
+  if (!h) return "No set hours — open unless booked";
+  var parts = [], off = [], run = null;
+  HOURS_DISPLAY_ORDER.forEach(function(i){
+    var d = h.days[i];
+    if (d.closed){ off.push(HOURS_DAY_SHORT[i]); if (run){ parts.push(run); run = null; } return; }
+    if (run && run.startMin === d.startMin && run.endMin === d.endMin){ run.last = i; return; }
+    if (run) parts.push(run);
+    run = { first:i, last:i, startMin:d.startMin, endMin:d.endMin };
+  });
+  if (run) parts.push(run);
+  if (!parts.length) return "Closed every day — clients can't book you online";
+  var line = parts.map(function(r){
+    var days = r.first === r.last ? HOURS_DAY_SHORT[r.first] : HOURS_DAY_SHORT[r.first] + "–" + HOURS_DAY_SHORT[r.last];
+    return days + " " + fmtMin(r.startMin) + "–" + fmtMin(r.endMin);
+  }).join(" · ");
+  return off.length ? line + " · " + off.join(", ") + " off" : line;
+}
+function hoursErrors(h){
+  var errs = {};
+  if (!h) return errs;
+  h.days.forEach(function(d, i){
+    if (!d.closed && d.startMin >= d.endMin) errs[i] = "End time needs to be after the start time.";
+  });
+  return errs;
+}
+function hoursTimeOptions(selected, isEnd){
+  var out = "";
+  for (var m = isEnd ? 30 : 0; m <= (isEnd ? 1440 : 1410); m += 30){
+    out += '<option value="' + m + '"' + (m === selected ? " selected" : "") + ">" + fmtMin(m) + "</option>";
+  }
+  return out;
+}
+function viewMyHours(){
+  var errs = hoursErrors(draftHours);
+  var head = '<div class="view-head"><h1>My Hours <span class="beta">Beta</span></h1>' +
+    "<p>Your standing weekly pattern — the hours clients can book you online. Nobody has hours imposed on them: set yours here, or leave it open and you're bookable whenever you aren't already booked.</p></div>";
+  var preview = '<div class="hours-preview"><div class="k">Clients can book you</div><div class="v">' + esc(hoursSummary(draftHours)) + "</div></div>";
+  var body;
+  if (!draftHours){
+    body = '<section class="panel"><h2>No set hours</h2>' +
+      '<p class="sub">You\'re open unless booked — your existing appointments and Google Calendar blocks are the only thing that closes a time. Plenty of artists work this way.</p>' +
+      '<div class="btn-row"><button type="button" class="btn primary" id="hoursSet">Set my hours instead</button></div></section>';
+  } else {
+    var rows = HOURS_DISPLAY_ORDER.map(function(i){
+      var d = draftHours.days[i], name = HOURS_DAY_NAMES[i];
+      var row = '<div class="hours-day' + (d.closed ? " off" : "") + '">' +
+        '<span class="dn">' + name + "</span>" +
+        '<button type="button" class="switch" role="switch" aria-checked="' + (!d.closed) + '" aria-label="' + name + ' working" data-hours-toggle="' + i + '"></button>';
+      if (d.closed){
+        row += '<span class="hours-off-note">Day off — no online bookings</span><span></span>';
+      } else {
+        row += '<span class="hours-times">' +
+          '<select aria-label="' + name + ' start" data-hours-start="' + i + '">' + hoursTimeOptions(d.startMin, false) + "</select>" +
+          '<span class="to">to</span>' +
+          '<select aria-label="' + name + ' end" data-hours-end="' + i + '">' + hoursTimeOptions(d.endMin, true) + "</select>" +
+          (errs[i] ? '<span class="hours-err">' + errs[i] + "</span>" : "") + "</span>" +
+          '<button type="button" class="hours-copy-btn" data-hours-copy="' + i + '">Copy to…</button>';
+      }
+      row += "</div>";
+      if (hoursCopyFrom === i && !d.closed){
+        row += '<div class="hours-copy-panel"><p>Copy ' + name + " (" + fmtMin(d.startMin) + "–" + fmtMin(d.endMin) + ") to:</p>" +
+          '<div class="hours-chips">' + HOURS_DISPLAY_ORDER.filter(function(j){ return j !== i; }).map(function(j){
+            return '<button type="button" class="hours-chip" aria-pressed="' + Boolean(hoursCopyTargets[j]) + '" data-hours-target="' + j + '">' + HOURS_DAY_SHORT[j] + "</button>";
+          }).join("") + "</div>" +
+          '<div class="btn-row"><button type="button" class="btn primary" id="hoursCopyApply">Copy hours</button>' +
+          '<button type="button" class="btn" id="hoursCopyCancel">Cancel</button></div></div>';
+      }
+      return row;
+    }).join("");
+    body = '<section class="panel"><h2>Your week</h2>' +
+      '<p class="sub">Demo hours shown for Luz — flip a day on or off and pick your times. A session has to <strong>end</strong> by your end time, so a 6 PM end means the last 2-hour tattoo starts at 4.</p>' +
+      rows +
+      '<div class="btn-row"><button type="button" class="btn" id="hoursClear">No set hours — open unless booked</button></div></section>';
+  }
+  var rules = '<section class="panel"><h2>How this fits together</h2><ul class="hours-rules">' +
+    "<li><strong>Here:</strong> your standing pattern, week after week.</li>" +
+    "<li><strong>Your Google Calendar:</strong> everything one-off — time off, vacations, a long lunch, leaving early Friday. Block it there and online booking respects it. No need to change your hours here for a single day.</li>" +
+    "<li><strong>Same for everyone:</strong> clients book at least 12 hours ahead, appointments start on the hour or half hour, and nothing runs past midnight.</li>" +
+    "</ul></section>";
+  var save = '<section class="panel"><div class="btn-row" style="margin-top:0">' +
+    '<button type="button" class="btn primary" id="hoursSave"' + (Object.keys(errs).length ? " disabled" : "") + ">Save my hours</button></div>" +
+    '<p class="sub" style="margin-top:10px">Beta: saving keeps your hours in this demo only. It isn\'t connected to live booking yet, so nothing clients see changes today.</p>' +
+    '<div class="hours-saved' + (hoursSavedFlash ? " show" : "") + '" id="hoursSavedMsg">Saved in this Beta ✓ — ' + esc(hoursSummary(savedHours)) + ". Live booking isn't connected yet.</div></section>";
+  return head + preview + body + rules + save;
+}
+function wireMyHours(){
+  function rerender(){ hoursSavedFlash = false; renderView(); }
+  document.querySelectorAll("[data-hours-toggle]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = Number(b.getAttribute("data-hours-toggle")), d = draftHours.days[i];
+      draftHours.days[i] = d.closed ? hoursDay(false, 600, 1080) : hoursDay(true);
+      if (hoursCopyFrom === i) hoursCopyFrom = null;
+      rerender();
+    });
+  });
+  document.querySelectorAll("[data-hours-start]").forEach(function(s){
+    s.addEventListener("change", function(){ draftHours.days[Number(s.getAttribute("data-hours-start"))].startMin = Number(s.value); rerender(); });
+  });
+  document.querySelectorAll("[data-hours-end]").forEach(function(s){
+    s.addEventListener("change", function(){ draftHours.days[Number(s.getAttribute("data-hours-end"))].endMin = Number(s.value); rerender(); });
+  });
+  document.querySelectorAll("[data-hours-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = Number(b.getAttribute("data-hours-copy"));
+      hoursCopyFrom = hoursCopyFrom === i ? null : i; hoursCopyTargets = {}; rerender();
+    });
+  });
+  document.querySelectorAll("[data-hours-target]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var j = Number(b.getAttribute("data-hours-target"));
+      hoursCopyTargets[j] = !hoursCopyTargets[j]; rerender();
+    });
+  });
+  var apply = $("hoursCopyApply");
+  if (apply) apply.addEventListener("click", function(){
+    var src = draftHours.days[hoursCopyFrom];
+    Object.keys(hoursCopyTargets).forEach(function(j){
+      if (hoursCopyTargets[j]) draftHours.days[Number(j)] = hoursDay(false, src.startMin, src.endMin);
+    });
+    hoursCopyFrom = null; hoursCopyTargets = {}; rerender();
+  });
+  var cancel = $("hoursCopyCancel");
+  if (cancel) cancel.addEventListener("click", function(){ hoursCopyFrom = null; hoursCopyTargets = {}; rerender(); });
+  var clear = $("hoursClear");
+  if (clear) clear.addEventListener("click", function(){ lastSetHours = cloneHours(draftHours); draftHours = null; hoursCopyFrom = null; rerender(); });
+  var set = $("hoursSet");
+  if (set) set.addEventListener("click", function(){ draftHours = cloneHours(lastSetHours); rerender(); });
+  var save = $("hoursSave");
+  if (save) save.addEventListener("click", function(){
+    if (Object.keys(hoursErrors(draftHours)).length) return;
+    savedHours = cloneHours(draftHours);
+    if (draftHours) lastSetHours = cloneHours(draftHours);
+    hoursSavedFlash = true; renderView();
+  });
+}
+function viewOfficeHours(){
+  var rows = ARTIST_NAMES.map(function(n){
+    var h = n === "Luz" ? savedHours : null;
+    return '<div class="hours-office-row"><span class="nm">' + n + '</span><span class="hs">' +
+      esc(hoursSummary(h)) + (n === "Luz" ? ' <span class="beta">Demo</span>' : "") + "</span></div>";
+  }).join("");
+  return '<div class="view-head"><h1>Artist Hours <span class="beta">Beta</span></h1>' +
+    "<p>Each artist's standing weekly pattern, set by the artist in their own hub. Read-only here — hours are never imposed on anyone, and one-off time off lives on their Google Calendar.</p></div>" +
+    '<section class="panel"><h2>The roster</h2><p class="sub">Beta demo state — not connected to live booking yet. Only Luz has demo hours; everyone else shows the real default.</p>' + rows + "</section>";
+}
+
 /* ================= Render & wiring ================= */
 function renderView(){
   var html = "", wire = null;
@@ -2964,6 +3190,7 @@ function renderView(){
     else if (view === "payment"){ html = viewPayment(); wire = wirePayment; }
     else if (view === "touchups"){ html = viewTouchups(); wire = wireTouchups; }
     else if (view === "mypage"){ html = viewMyPage(); wire = wireMyPage; }
+    else if (view === "myhours"){ html = viewMyHours(); wire = wireMyHours; }
     else if (view === "earnings"){ html = viewEarnings(); wire = wireEarnings; }
   } else {
     if (view === "o-messages"){ html = viewMessages(); wire = wireMessages; }
@@ -2971,6 +3198,7 @@ function renderView(){
     else if (view === "o-pipeline"){ html = viewPipeline(); }
     else if (view === "o-releases"){ html = viewReleases(); wire = wireReleases; }
     else if (view === "o-payroll"){ html = viewPayroll(); wire = wirePayroll; }
+    else if (view === "o-hours"){ html = viewOfficeHours(); }
     else if (view === "o-content"){ html = viewContent(); }
   }
   $("viewRoot").innerHTML = html;
