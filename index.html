@@ -138,37 +138,48 @@
   .cal-day-head{display:block;width:100%;text-align:left;background:none;border:0;padding:0;min-height:0;cursor:pointer}
   .cal-day-head:hover .dnum{color:var(--gold-deep)}
   .cal-day.selected{border-color:var(--burg);box-shadow:0 0 0 1px var(--burg)}
-  /* Google Calendar-style artist week view */
-  .gcal{--gcal-hour:48px;--gcal-gutter:54px;background:#11100e;color:#f2ead6;border:1px solid #332b1c;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(30,22,8,.18)}
-  .gcal-head{display:grid;grid-template-columns:var(--gcal-gutter) repeat(7,1fr);background:#171410;border-bottom:1px solid #332b1c}
-  .gcal-corner{border-right:1px solid #2b2519}
-  .gcal-day-head{background:none;border:0;border-left:1px solid #2b2519;color:#d8cdb2;padding:9px 2px 8px;min-height:0;text-align:center}
+  /* Week time-grid — Google Calendar layout, Manor styling */
+  .gcal{--gcal-hour:48px;--gcal-gutter:54px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(30,22,8,.06)}
+  .gcal-head{display:grid;grid-template-columns:var(--gcal-gutter) repeat(7,1fr);background:#fbf5e6;border-bottom:1px solid var(--line)}
+  .gcal-corner{border-right:1px solid var(--line)}
+  .gcal-day-head{background:none;border:0;border-left:1px solid var(--line);color:var(--ink);padding:9px 2px 8px;min-height:0;text-align:center}
   .gcal-day-head:first-of-type{border-left:0}
-  .gcal-day-head .dow{display:block;font-size:12px;font-weight:700;color:#b8ad94}
-  .gcal-day-head .dnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-top:2px;border-radius:50%;font-size:19px;font-weight:700;color:#f6efdc}
-  .gcal-day-head.today .dow{color:var(--gold)}
+  .gcal-day-head .dow{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .gcal-day-head .dnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-top:2px;border-radius:50%;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700;color:var(--ink)}
+  .gcal-day-head.today .dow{color:var(--gold-deep)}
   .gcal-day-head.today .dnum{background:var(--gold);color:#221a05}
-  .gcal-day-head.selected .dnum{box-shadow:inset 0 0 0 1px rgba(201,162,75,.75)}
+  .gcal-day-head.selected .dnum{box-shadow:inset 0 0 0 1.5px var(--burg)}
   .gcal-scroll{max-height:72vh;overflow:auto;overscroll-behavior:contain}
   .gcal-grid{display:grid;grid-template-columns:var(--gcal-gutter) repeat(7,1fr);height:calc(24 * var(--gcal-hour));min-height:calc(24 * var(--gcal-hour))}
-  .gcal-times{position:relative;border-right:1px solid #2b2519}
-  .gcal-time{position:absolute;right:8px;top:calc(var(--h) * var(--gcal-hour));transform:translateY(-50%);font-size:11px;font-weight:600;color:#a99c7d;white-space:nowrap}
+  .gcal-times{position:relative;border-right:1px solid var(--line);background:#fbf5e6}
+  .gcal-time{position:absolute;right:8px;top:calc(var(--h) * var(--gcal-hour));transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
   .gcal-time:first-child{transform:none}
-  .gcal-col{position:relative;border-left:1px solid #2b2519;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--gcal-hour) - 1px),#292318 calc(var(--gcal-hour) - 1px),#292318 var(--gcal-hour))}
-  .gcal-col.today{background-color:rgba(201,162,75,.045)}
-  .gcal-event{position:absolute;top:calc(var(--start-hours) * var(--gcal-hour) + 1px);height:max(24px,calc(var(--dur-hours) * var(--gcal-hour) - 2px));border:1px solid rgba(0,0,0,.45);border-radius:7px;background:#c94f38;color:#fff;text-align:left;padding:4px 6px;overflow:hidden;min-height:0;line-height:1.12;box-shadow:0 1px 4px rgba(0,0,0,.28)}
-  .gcal-event:hover{filter:brightness(1.08)}
-  .gcal-event.consult{background:#6e2434}
-  .gcal-event.unsigned{box-shadow:inset 0 0 0 2px #ffd166,0 1px 4px rgba(0,0,0,.3)}
+  .gcal-col{position:relative;border-left:1px solid #e8ddc6;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--gcal-hour) - 1px),#e8ddc6 calc(var(--gcal-hour) - 1px),#e8ddc6 var(--gcal-hour))}
+  .gcal-col.today{background-color:rgba(201,162,75,.09)}
+  .gcal-event{position:absolute;top:calc(var(--start-hours) * var(--gcal-hour) + 1px);height:max(24px,calc(var(--dur-hours) * var(--gcal-hour) - 2px));border:1px solid var(--gold);border-left:4px solid var(--gold-deep);border-radius:8px;background:var(--gold-soft);color:var(--ink);text-align:left;padding:4px 6px;overflow:hidden;min-height:0;line-height:1.12;box-shadow:0 1px 3px rgba(30,22,8,.10)}
+  .gcal-event:hover{filter:brightness(.98);border-color:var(--gold-deep)}
+  .gcal-event.consult{background:#f0dfe3;border-color:#c49aa6;border-left-color:var(--burg)}
+  .gcal-event.touchup{background:#e2efe4;border-color:#9fc3aa;border-left-color:var(--good)}
+  .gcal-event.piercing{background:#e4e8ee;border-color:#aeb9c6;border-left-color:#52657a}
+  .gcal-event.blocked{background:repeating-linear-gradient(135deg,#eee9dc 0,#eee9dc 6px,#e3dccb 6px,#e3dccb 12px);border-color:#c9bfa5;border-left-color:#8a8172;color:var(--ink-soft)}
+  .gcal-event.unsigned{box-shadow:inset 0 0 0 2px var(--bad),0 1px 3px rgba(30,22,8,.12)}
+  .cal-legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .cal-legend span{display:inline-flex;align-items:center;gap:6px}
+  .cal-legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--gold);border-left:4px solid var(--gold-deep);background:var(--gold-soft)}
+  .cal-legend .lg-consult i{background:#f0dfe3;border-color:#c49aa6;border-left-color:var(--burg)}
+  .cal-legend .lg-touchup i{background:#e2efe4;border-color:#9fc3aa;border-left-color:var(--good)}
+  .cal-legend .lg-piercing i{background:#e4e8ee;border-color:#aeb9c6;border-left-color:#52657a}
+  .cal-legend .lg-blocked i{background:#e8e1d0;border-color:#c9bfa5;border-left-color:#8a8172}
+  .cal-legend .lg-unsigned{color:var(--bad)}
   .gcal-event .who-line{display:block;font-size:12.5px;font-weight:800;overflow-wrap:anywhere}
   .gcal-event .what{display:block;font-size:11.5px;font-weight:600;margin-top:1px;overflow-wrap:anywhere}
   .gcal-event .when{display:block;font-size:10.5px;font-weight:700;opacity:.88;margin-top:2px}
-  .gcal-event .warn{display:block;font-size:10.5px;font-weight:800;color:#ffe1a1;margin-top:2px}
-  .gcal-event .warn-icon{color:#ffe1a1}
+  .gcal-event .warn{display:block;font-size:10.5px;font-weight:800;color:var(--bad);margin-top:2px}
+  .gcal-event .warn-icon{color:var(--bad)}
   .gcal-event.short .what,.gcal-event.short .when,.gcal-event.short .warn{display:none}
   .gcal-event.medium .when,.gcal-event.medium .warn{display:none}
-  .gcal-now{position:absolute;left:0;right:0;top:calc(var(--now-hours) * var(--gcal-hour));border-top:2px solid #f2ead6;z-index:4;pointer-events:none}
-  .gcal-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#f2ead6}
+  .gcal-now{position:absolute;left:0;right:0;top:calc(var(--now-hours) * var(--gcal-hour));border-top:2px solid var(--burg);z-index:4;pointer-events:none}
+  .gcal-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--burg)}
   @media (max-width:700px){
     .gcal{--gcal-hour:44px;--gcal-gutter:40px;border-radius:12px;margin-left:-8px;margin-right:-8px}
     .gcal-day-head{padding:7px 0 6px}
@@ -1188,6 +1199,14 @@ function calHourLabel(h){
   if (h === 12) return "12 PM";
   return (h % 12) + (h < 12 ? " AM" : " PM");
 }
+function calEventTypeClass(a){
+  var t = String((a.type || "") + " " + (a.title || "")).toLowerCase();
+  if (/consult/.test(t)) return " consult";
+  if (/touch[- ]?up/.test(t)) return " touchup";
+  if (/pierc/.test(t)) return " piercing";
+  if (/time off|day off|blocked|unavailable|out of shop/.test(t)) return " blocked";
+  return "";
+}
 function calGoogleWeekHTML(mon){
   var head = '<div class="gcal-head"><div class="gcal-corner"></div>';
   var cols = "";
@@ -1205,7 +1224,7 @@ function calGoogleWeekHTML(mon){
         var left = e.col * width;
         var minutes = e.end - e.start;
         var density = minutes <= 30 ? " short" : minutes <= 75 ? " medium" : "";
-        return '<button type="button" class="gcal-event' + density + (a.release === "na" ? " consult" : "") + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '"' +
+        return '<button type="button" class="gcal-event' + density + calEventTypeClass(a) + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '"' +
           ' style="--start-hours:' + (e.start / 60) + ';--dur-hours:' + ((e.end - e.start) / 60) + ';left:calc(' + left + '% + 1px);width:calc(' + width + '% - 2px)"' +
           ' aria-label="' + esc(a.time + ", " + a.client + ", " + a.title) + '">' +
           '<span class="who-line">' + (a.release === "unsigned" ? '<span class="warn-icon" aria-hidden="true">⚠ </span>' : "") + esc(a.client) + '</span>' +
@@ -1245,7 +1264,8 @@ function viewCalendar(){
     }) + '<p class="foot-note">Tap a day to open it. Dots mark appointments — a red dot (and ⚠ count) means an unsigned release that day.</p>';
   } else {
     body = calGoogleWeekHTML(calMondayOf(calCursor)) +
-      '<p class="foot-note">Google Calendar-style week: appointments sit at their actual times and their height shows how long they run. A gold outline and ⚠ mean the release is not signed yet. Tap an appointment to open the full job, or tap a date for Day view.</p>';
+      '<div class="cal-legend" aria-label="Appointment colors"><span><i></i>Tattoo</span><span class="lg-consult"><i></i>Consultation</span><span class="lg-touchup"><i></i>Touch-up</span><span class="lg-piercing"><i></i>Piercing</span><span class="lg-blocked"><i></i>Time off</span><span class="lg-unsigned">⚠ Release unsigned</span></div>' +
+      '<p class="foot-note">Appointments sit at their actual times and their height shows how long they run. Color means the appointment type; a red outline and ⚠ always mean the release is not signed yet. Tap an appointment to open the full job, or tap a date for Day view.</p>';
   }
   return head + body;
 }
