@@ -164,6 +164,9 @@
   .gcal-event .what{display:block;font-size:11.5px;font-weight:600;margin-top:1px;overflow-wrap:anywhere}
   .gcal-event .when{display:block;font-size:10.5px;font-weight:700;opacity:.88;margin-top:2px}
   .gcal-event .warn{display:block;font-size:10.5px;font-weight:800;color:#ffe1a1;margin-top:2px}
+  .gcal-event .warn-icon{color:#ffe1a1}
+  .gcal-event.short .what,.gcal-event.short .when,.gcal-event.short .warn{display:none}
+  .gcal-event.medium .when,.gcal-event.medium .warn{display:none}
   .gcal-now{position:absolute;left:0;right:0;top:calc(var(--now-hours) * var(--gcal-hour));border-top:2px solid #f2ead6;z-index:4;pointer-events:none}
   .gcal-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#f2ead6}
   @media (max-width:700px){
@@ -1200,10 +1203,12 @@ function calGoogleWeekHTML(mon){
         var a = e.appt;
         var width = 100 / e.cols;
         var left = e.col * width;
-        return '<button type="button" class="gcal-event' + (a.release === "na" ? " consult" : "") + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '"' +
+        var minutes = e.end - e.start;
+        var density = minutes <= 30 ? " short" : minutes <= 75 ? " medium" : "";
+        return '<button type="button" class="gcal-event' + density + (a.release === "na" ? " consult" : "") + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '"' +
           ' style="--start-hours:' + (e.start / 60) + ';--dur-hours:' + ((e.end - e.start) / 60) + ';left:calc(' + left + '% + 1px);width:calc(' + width + '% - 2px)"' +
           ' aria-label="' + esc(a.time + ", " + a.client + ", " + a.title) + '">' +
-          '<span class="who-line">' + esc(a.client) + '</span>' +
+          '<span class="who-line">' + (a.release === "unsigned" ? '<span class="warn-icon" aria-hidden="true">⚠ </span>' : "") + esc(a.client) + '</span>' +
           '<span class="what">' + esc(a.title) + '</span>' +
           '<span class="when">' + esc(a.time) + " · " + esc(a.dur) + "</span>" +
           (a.release === "unsigned" ? '<span class="warn">⚠ Release</span>' : "") +
