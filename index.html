@@ -138,6 +138,45 @@
   .cal-day-head{display:block;width:100%;text-align:left;background:none;border:0;padding:0;min-height:0;cursor:pointer}
   .cal-day-head:hover .dnum{color:var(--gold-deep)}
   .cal-day.selected{border-color:var(--burg);box-shadow:0 0 0 1px var(--burg)}
+  /* Google Calendar-style artist week view */
+  .gcal{--gcal-hour:48px;--gcal-gutter:54px;background:#11100e;color:#f2ead6;border:1px solid #332b1c;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(30,22,8,.18)}
+  .gcal-head{display:grid;grid-template-columns:var(--gcal-gutter) repeat(7,1fr);background:#171410;border-bottom:1px solid #332b1c}
+  .gcal-corner{border-right:1px solid #2b2519}
+  .gcal-day-head{background:none;border:0;border-left:1px solid #2b2519;color:#d8cdb2;padding:9px 2px 8px;min-height:0;text-align:center}
+  .gcal-day-head:first-of-type{border-left:0}
+  .gcal-day-head .dow{display:block;font-size:12px;font-weight:700;color:#b8ad94}
+  .gcal-day-head .dnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-top:2px;border-radius:50%;font-size:19px;font-weight:700;color:#f6efdc}
+  .gcal-day-head.today .dow{color:var(--gold)}
+  .gcal-day-head.today .dnum{background:var(--gold);color:#221a05}
+  .gcal-day-head.selected .dnum{box-shadow:inset 0 0 0 1px rgba(201,162,75,.75)}
+  .gcal-scroll{max-height:72vh;overflow:auto;overscroll-behavior:contain}
+  .gcal-grid{display:grid;grid-template-columns:var(--gcal-gutter) repeat(7,1fr);height:calc(24 * var(--gcal-hour));min-height:calc(24 * var(--gcal-hour))}
+  .gcal-times{position:relative;border-right:1px solid #2b2519}
+  .gcal-time{position:absolute;right:8px;top:calc(var(--h) * var(--gcal-hour));transform:translateY(-50%);font-size:11px;font-weight:600;color:#a99c7d;white-space:nowrap}
+  .gcal-time:first-child{transform:none}
+  .gcal-col{position:relative;border-left:1px solid #2b2519;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--gcal-hour) - 1px),#292318 calc(var(--gcal-hour) - 1px),#292318 var(--gcal-hour))}
+  .gcal-col.today{background-color:rgba(201,162,75,.045)}
+  .gcal-event{position:absolute;top:calc(var(--start-hours) * var(--gcal-hour) + 1px);height:max(24px,calc(var(--dur-hours) * var(--gcal-hour) - 2px));border:1px solid rgba(0,0,0,.45);border-radius:7px;background:#c94f38;color:#fff;text-align:left;padding:4px 6px;overflow:hidden;min-height:0;line-height:1.12;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+  .gcal-event:hover{filter:brightness(1.08)}
+  .gcal-event.consult{background:#6e2434}
+  .gcal-event.unsigned{box-shadow:inset 0 0 0 2px #ffd166,0 1px 4px rgba(0,0,0,.3)}
+  .gcal-event .who-line{display:block;font-size:12.5px;font-weight:800;overflow-wrap:anywhere}
+  .gcal-event .what{display:block;font-size:11.5px;font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+  .gcal-event .when{display:block;font-size:10.5px;font-weight:700;opacity:.88;margin-top:2px}
+  .gcal-event .warn{display:block;font-size:10.5px;font-weight:800;color:#ffe1a1;margin-top:2px}
+  .gcal-now{position:absolute;left:0;right:0;top:calc(var(--now-hours) * var(--gcal-hour));border-top:2px solid #f2ead6;z-index:4;pointer-events:none}
+  .gcal-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#f2ead6}
+  @media (max-width:700px){
+    .gcal{--gcal-hour:44px;--gcal-gutter:40px;border-radius:12px;margin-left:-8px;margin-right:-8px}
+    .gcal-day-head{padding:7px 0 6px}
+    .gcal-day-head .dow{font-size:10.5px}
+    .gcal-day-head .dnum{width:29px;height:29px;font-size:16px}
+    .gcal-time{right:5px;font-size:9.5px}
+    .gcal-event{border-radius:5px;padding:3px 4px}
+    .gcal-event .who-line{font-size:10.5px}
+    .gcal-event .what{font-size:9.5px}
+    .gcal-event .when,.gcal-event .warn{font-size:8.5px}
+  }
   /* Calendar toolbar / view switcher */
   .cal-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .cal-seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
@@ -1110,6 +1149,76 @@ function calApptBlock(a){
     (a.release === "na" ? '<br><span class="flag neutral" style="margin-top:5px">Consultation</span>' : "") +
     "</button>";
 }
+function calDurationMinutes(dur){
+  var text = String(dur || "");
+  var min = /([\d.]+)\s*min/i.exec(text);
+  if (min) return Math.max(15, +min[1]);
+  var hrs = /([\d.]+)\s*(?:hr|hrs|hour|hours)/i.exec(text);
+  return hrs ? Math.max(15, (+hrs[1]) * 60) : 60;
+}
+function calLayoutEvents(list){
+  var events = list.map(function(a){
+    var start = calParseTime(a.time);
+    return { appt:a, start:start, end:start + calDurationMinutes(a.dur), col:0, cols:1 };
+  }).sort(function(x,y){ return x.start - y.start || y.end - x.end; });
+  var group = [], groupEnd = -1;
+  function finishGroup(){
+    if (!group.length) return;
+    var ends = [];
+    group.forEach(function(e){
+      var col = 0;
+      while (col < ends.length && ends[col] > e.start) col++;
+      e.col = col; ends[col] = e.end;
+    });
+    group.forEach(function(e){ e.cols = Math.max(1, ends.length); });
+    group = []; groupEnd = -1;
+  }
+  events.forEach(function(e){
+    if (group.length && e.start >= groupEnd) finishGroup();
+    group.push(e); groupEnd = Math.max(groupEnd, e.end);
+  });
+  finishGroup();
+  return events;
+}
+function calHourLabel(h){
+  if (h === 0) return "12 AM";
+  if (h === 12) return "12 PM";
+  return (h % 12) + (h < 12 ? " AM" : " PM");
+}
+function calGoogleWeekHTML(mon){
+  var head = '<div class="gcal-head"><div class="gcal-corner"></div>';
+  var cols = "";
+  var now = new Date();
+  var nowHours = now.getHours() + now.getMinutes() / 60;
+  for (var i = 0; i < 7; i++){
+    (function(d){
+      var isToday = calSameDay(d, CAL_TODAY);
+      head += '<button type="button" class="gcal-day-head' + (isToday ? " today" : "") + (calSameDay(d, calCursor) ? " selected" : "") + '"' +
+        ' data-cal-goto="' + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + '" data-cal-scope="artist" aria-label="Open ' + calFmtDay(d) + ' in Day view">' +
+        '<span class="dow">' + DAY_SHORT[d.getDay()] + '</span><span class="dnum">' + d.getDate() + "</span></button>";
+      var events = calLayoutEvents(apptsForDate(d)).map(function(e){
+        var a = e.appt;
+        var width = 100 / e.cols;
+        var left = e.col * width;
+        return '<button type="button" class="gcal-event' + (a.release === "na" ? " consult" : "") + (a.release === "unsigned" ? " unsigned" : "") + '" data-appt="' + a.id + '"' +
+          ' style="--start-hours:' + (e.start / 60) + ';--dur-hours:' + ((e.end - e.start) / 60) + ';left:calc(' + left + '% + 1px);width:calc(' + width + '% - 2px)"' +
+          ' aria-label="' + esc(a.time + ", " + a.client + ", " + a.title) + '">' +
+          '<span class="who-line">' + esc(a.client) + '</span>' +
+          '<span class="what">' + esc(a.title) + '</span>' +
+          '<span class="when">' + esc(a.time) + " · " + esc(a.dur) + "</span>" +
+          (a.release === "unsigned" ? '<span class="warn">⚠ Release</span>' : "") +
+          "</button>";
+      }).join("");
+      cols += '<div class="gcal-col' + (isToday ? " today" : "") + '">' + events +
+        (isToday ? '<div class="gcal-now" style="--now-hours:' + nowHours + '" aria-hidden="true"></div>' : "") + "</div>";
+    })(calAddDays(mon, i));
+  }
+  head += "</div>";
+  var times = "";
+  for (var h = 0; h < 24; h++) times += '<span class="gcal-time" style="--h:' + h + '">' + calHourLabel(h) + "</span>";
+  return '<div class="gcal" aria-label="Week calendar">' + head +
+    '<div class="gcal-scroll" id="gcalScroll"><div class="gcal-grid"><div class="gcal-times">' + times + "</div>" + cols + "</div></div></div>";
+}
 function viewCalendar(){
   var head = '<div class="view-head"><h1>My Calendar</h1><p>Tap any appointment to open the full job — the conversation with that client lives right inside the appointment, along with everything from the original request and the release form. All of your client conversations are here, in your calendar.</p></div>' +
     calToolbarHTML("artist", calMode, calCursor);
@@ -1130,19 +1239,8 @@ function viewCalendar(){
       return { count: l.length, unsigned: l.filter(function(a){ return a.release === "unsigned"; }).length };
     }) + '<p class="foot-note">Tap a day to open it. Dots mark appointments — a red dot (and ⚠ count) means an unsigned release that day.</p>';
   } else {
-    var mon = calMondayOf(calCursor);
-    var days = "";
-    for (var i = 0; i < 7; i++){
-      (function(d){
-        var list = apptsForDate(d);
-        var blocks = list.length ? list.map(calApptBlock).join("") : '<p class="cal-empty">No appointments</p>';
-        days += '<div class="cal-day' + (calSameDay(d, CAL_TODAY) ? " today" : "") + (calSameDay(d, calCursor) ? " selected" : "") + '">' +
-          '<button type="button" class="cal-day-head" data-cal-goto="' + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + '" data-cal-scope="artist" aria-label="Open ' + calFmtDay(d) + ' in Day view"><h3>' + DAY_SHORT[d.getDay()] + '</h3><span class="dnum">' + d.getDate() + "</span>" +
-          (calSameDay(d, CAL_TODAY) ? ' <span class="today-tag">Today</span>' : "") + "</button>" + blocks + "</div>";
-      })(calAddDays(mon, i));
-    }
-    body = '<div class="cal-week">' + days + "</div>" +
-      '<p class="foot-note">An unsigned release shows as a red flag on the calendar block and stays there until the client signs. Tap a day\'s date to jump to its Day view.</p>';
+    body = calGoogleWeekHTML(calMondayOf(calCursor)) +
+      '<p class="foot-note">Google Calendar-style week: appointments sit at their actual times and their height shows how long they run. A gold outline and ⚠ mean the release is not signed yet. Tap an appointment to open the full job, or tap a date for Day view.</p>';
   }
   return head + body;
 }
@@ -1150,6 +1248,11 @@ function wireCalendar(){
   wireCalControls("artist",
     function(){ return { mode: calMode, cursor: calCursor }; },
     function(s){ calMode = s.mode; calCursor = s.cursor; });
+  var scroller = document.getElementById("gcalScroll");
+  if (scroller){
+    var grid = scroller.querySelector(".gcal-grid");
+    if (grid) scroller.scrollTop = Math.max(0, (grid.offsetHeight / 24) * 8 - 12);
+  }
 }
 
 /* ================= Job panel & release viewer ================= */
