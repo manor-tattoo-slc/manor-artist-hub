@@ -189,7 +189,9 @@
     .gcal-event{border-radius:5px;padding:3px 4px}
     .gcal-event .who-line{font-size:10.5px}
     .gcal-event .what{font-size:9.5px}
-    .gcal-event .when,.gcal-event .warn{font-size:8.5px}
+    .gcal-event .when{display:none}
+    .gcal-event .warn{font-size:8.5px}
+    .gcal-event.short .who-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   }
   /* Calendar toolbar / view switcher */
   .cal-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
